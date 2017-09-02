@@ -1,0 +1,145 @@
+# Compliation and Envocation of ChronusQ
+
+This wiki page contains information pertinant to the compilation and envocation
+of ChronusQ:
+
+## Prerequsites
+The following dependencies must be installed prior to compiling ChronusQ. All dependencies
+must be compiled with a C++11 enabled compiler.
+
+- C++11 compiler (see notes below on tested compilers)
+- C compiler (for LibXC)
+- Fortran compiler (for LibXC)
+- [CMake](http://cmake.org) build system.
+- [HDF5](https://support.hdfgroup.org/HDF5/)
+- [Boost C++ libraries](http://www.boost.org) (Tested 1.63+)
+- [Eigen3](http://eigen.tuxfamily.org)
+
+We refer the user to the linked documentation for the installation details of
+the packages.
+
+<br>
+<br>
+<br>
+
+
+## Tested Compilers
+The following compilers are regularily tested in the compilation of ChronusQ.
+- GCC 5.3
+- GCC 6.2
+- Intel 17.0.3
+
+For best performance on Intel CPUs, we highly recommend compiling ChronusQ with the 
+[Intel](https://software.intel.com/en-us/intel-compilers) compilers and linking to
+[MKL](https://software.intel.com/en-us/mkl) for threaded linear algebra. Note that 
+if the Intel compilers are specified, MKL will automatically be added to the compiler
+invocation.
+
+<br>
+<br>
+<br>
+
+
+## Compilation
+
+This wiki provides basic instructions for the compilation of ChronusQ. The actualy build
+instructions must be tailored to your individual system needs. Please open a GitHub issue
+if inreconsilable issues with the compilation are encountered.
+
+### Compiled dependencies
+As a part of the ChronusQ build system, a number of open source dependencies are compiled as 
+a part of the compilation procedure. This is done mainly for two reasons:
+- To ease the dependency burden of the user. 
+- To ensure proper compilation and installation of non-trivial as they are critical to the performance and usage of ChronusQ.
+
+The following dependencies will be compiled upon compilation of ChronusQ:
+- [Libint2](https://github.com/evaleev/libint/) [1] GTO integral library.
+- [LibXC](http://octopus-code.org/wiki/Libxc) [2] for exchange-correlation kernel evaluation
+- (Optionally) [OpenBLAS](http://www.openblas.net) for threaded linear algebra (only compiled if MKL is not found)
+
+If compiling ChronusQ on a system with many cores, it is possible to compile Libint2 outside of the ChronusQ
+compilation in parallel (**highly recommended**). To do so, run the following from the top directory
+
+    bin/buildlibint N
+
+Where N is the number of cores to use when compiling Libint2. The Libint2 compilation is quite extensive, and
+parallel compilation is quite handy. 
+
+**Citations:**
+
+[1] Edward F. Valeev; Libint: machine-generated library for efficient evaluation
+      of molecular integrals over Gaussians, version 2.1.0; https://github.com/evaleev/libint/; 2015
+
+[2] Miguel A. L. Marques; Micael J. T. Oliveira; and Tobias Burnus; Libxc: a
+      library of exchange and correlation functionals for density functional 
+      theory; Comput. Phys. Commun. 183, 2272 (2012) OAI: arXiv:1203.1739
+
+<br>
+<br>
+<br>
+
+
+### CMake build
+
+The compilation and Makefile generation of ChronusQ is handled through the CMake build system.
+It is recommended that ChronusQ be compiled out-of-source, i.e. in a build directory. On most
+systems with properly installed system dependencies (see above), a simple CMake invocation will suffice :
+
+    mkdir build && cd build && cmake .. && make
+
+If compilation is sucessful, a link to the ChronusQ executable `chronusq` will be placed in the build 
+directory. System installation of ChronusQ is not yet available. If this is a feature that you would like,
+please open a GitHub issue.
+
+Although simple envocation of CMake will often suffice, there are a number of influential CMake variables
+that will impact the dependencies and performance for ChronusQ. A (non-exahaustive) list of these variables
+will be listed here:
+<table style="width:100%">
+  <tr>
+    <th>Variable</th>
+    <th>Description</th>
+    <th>Example</th>
+  </tr>
+  <tr>
+    <td> CMAKE_CXX_COMPILER </td>
+    <td> Specification of the C++ compiler </td>
+    <td> -DCMAKE_CXX_COMPILER=icpc </td>
+  </tr>
+  <tr>
+    <td> CMAKE_C_COMPILER </td>
+    <td> Specification of the C compiler </td>
+    <td> -DCMAKE_C_COMPILER=icc </td>
+  </tr>
+  <tr>
+    <td> CMAKE_Fortran_COMPILER </td>
+    <td> Specification of the FORTRAN compiler </td>
+    <td> -DCMAKE_Fortran_COMPILER=gfortran </td>
+  </tr>
+  <tr>
+    <td> CMAKE_COMPILER_FLAGS </td>
+    <td> Compiler flags (optimization, etc) for specificed compiler </td>
+    <td> -DCMAKE_CXX_FLAGS='-O3 -xHost' (Intel compilers) </td>
+  </tr>
+  <tr>
+    <td> EIGEN3_ROOT </td>
+    <td> Location of (non standard) Eigen3 installation </td>
+    <td> -DEIGEN3_ROOT=$HOME/local/include/eigen3
+  </tr>
+</table>
+
+**It is highly recommended that ChronusQ is compiled with optimization flags.**
+**ChronusQ is regularly tested with both -O2 and -O3 on both the GNU and Intel compilers.**
+
+<br>
+<br>
+<br>
+
+## Envocation
+
+The envocation of ChronusQ is simple once compilation is completed:
+
+    /path/to/build/dir/chronusq x.inp
+
+Where x.inp is the ChronusQ input file. This will generate an x.out and x.bin file which contain the log file and 
+binary data file for the ChronusQ calculation. The ".inp" extension is a requirement. Please see the documentation
+on the ChronusQ input file structure for further details.
