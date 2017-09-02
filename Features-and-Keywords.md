@@ -27,10 +27,10 @@ Section entries may be generally be expressed as
 <br>
 <br>
 
-## The MOLECULE Section
+## The `MOLECULE` Section
 
-The MOLECULE input section specifies the molecular information: such as
-geometry, (approxmiate) spin multiplicity, etc. The MOLECULE section is
+The `MOLECULE` input section specifies the molecular information: such as
+geometry, (approxmiate) spin multiplicity, etc. The `MOLECULE` section is
 a required section for all ChronusQ jobs and has the following required
 keywords:
 
@@ -70,9 +70,9 @@ Example molecular specification
 
 <br><br>
 
-## The BASIS Section
+## The `BASIS` Section
 
-The BASIS section handles the basis set specification for the ChronusQ job. The BASIS
+The `BASIS` section handles the basis set specification for the ChronusQ job. The `BASIS`
 section is a required section for all ChronusQ jobs and has the following required
 keywords
 <table>
@@ -91,3 +91,92 @@ keywords
 Currently, ChronusQ only supports basis specifications through keywords. Further, it is not currently possible
 to specify multiple basis sets for different atoms. If either of these features are important for your usage of ChronusQ, please open a GitHub issue.
 
+The list of supported basis sets (9/2/2017):
+  - Pople Basis Sets:
+    - STO-3G, STO-6G, 3-21G, 4-31G, 6-31G, 6-31G(D), 6-31++G(D), 6-311G, 6-311+G(D), 6-311+G(D,P), 6-311+G(2D,P)
+  - Dunning Correlation Consistant Basis Sets:
+    - cc-pVDZ, cc-pVTZ, cc-pVQZ, cc-pV5Z, cc-pV6Z
+  - Aldrichs Basis Sets
+    - def2-SVP, def2-SVPD, def2-TZVP
+
+In addition, the `BASIS` section has the following optional keywords:
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th> 
+   </tr>
+   <tr>
+     <td> FORCECART </td>
+     <td> Boolean </td>
+     <td> Whether to force cartesian functions (spherical by default) </td>
+   </tr>
+</table>
+
+<br><br><br>
+
+## The `QM` Section
+
+The `QM` section handles the reference and ChronusQ job type specification. The `QM` section 
+is a required section for all ChronusQ jobs and has the following required keywords
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th> 
+   </tr>
+   <tr>
+     <td> REFERENCE </td>
+     <td> String </td>
+     <td> Specification of reference wave function (see notes on REFERENCE below) </td>
+   </tr>
+   <tr>
+     <td> JOB </td>
+     <td> String </td>
+     <td> ChronusQ job specification (see notes on JOB below) </td>
+   </tr>
+</table>
+<br><br>
+
+### The `REFERENCE` Keyword
+
+The `QM.REFERENCE` keyword allows for specification of the reference wave function for SCF and post-SCF
+ChronusQ calculations. ChronusQ currently supports Hartree-Fock and Kohn-Sham reference choices.
+The `REFERENCE` keyword may be constructed systematically as
+
+    REFERENCE = [ REAL/COMPLEX ] <R/U/G/X2C><HF/FUNCTIONAL>
+
+The `REAl/COMPLEX` specification is optional, and a cannonical choice will be chosen for the user should it not
+be specified (`COMPLEX` for 2-Component references, `REAL` otherwise). The second two keyword fields in the above 
+template are not optional, and may be combined freely. 
+
+`R/U/G/X2C` specifies the desired spin symmetry of the reference
+wave function: Restricted (S<sup>2</sup> eigenfunction), Unrestricted (S<sub>z</sub> eigenfunction), Generalized (2-Component, no spin symmetry), X2C ("Exact" 2-Component Relativistic, with one-body spin-orbit coupling, no spin symmetry), repectively.  
+
+`HF` will generate a Hartree-Fock wave function, and `FUNCTIONAL` is a place holder to specify a Kohn-Sham wave function with the `FUNCTIONAL` DFT functional. ChronusQ supports the following DFT functionals (9/2/2017):
+  - Pure Functionals
+    - `SLATER` (Slater LDA exchange functional)
+    - `LSDA` (`SLATER` + `VWN3` LDA correlation functional)
+    - `B88` (Becke 88 GGA exchange functional)
+    - `SVWN5` (`SLATER` + `VWN5` LDA correlation functional)
+    - `BLYP` (`B88` + `LYP` GGA correlation functional)
+    - `PBEXPBEC` ( `PBE` GGA exchange functional + `PBE` GGA correlation functional)
+  - Hybrid Functionals
+    - `B3LYP`
+    - `PBE0`
+    - `BHANDH` 
+    - `BHANDHLYP`
+
+<br>
+
+Example `REFERENCE` specification (X2C-B3LYP reference)
+
+    REFERENCE = Complex X2CB3LYP
+
+<br><br>
+
+### The `JOB` Keyword
+
+The `JOB` keyword specifies the ChronusQ job. Currently, ChronusQ supports the following job tyoes (9/2/2017)
+  - `SCF` - Runs the SCF optimization for the reference wave function
+  - `RT`  - Runs a real time propagation (See the `RT` section).
