@@ -50,7 +50,7 @@ if irreconcilable issues with the compilation are encountered.
 As a part of the ChronusQ build system, a number of open source dependencies are compiled as 
 a part of the compilation procedure. This is done mainly for two reasons:
 - To ease the dependency burden of the user. 
-- To ensure proper compilation and installation of non-trivial as they are critical to the performance and usage of ChronusQ.
+- To ensure proper compilation and installation of non-trivial dependencies as they are critical to the performance and usage of ChronusQ.
 
 The following dependencies will be compiled upon compilation of ChronusQ:
 - [Libint2](https://github.com/evaleev/libint/) [1] GTO integral library.
