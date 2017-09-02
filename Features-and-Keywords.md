@@ -27,7 +27,7 @@ Section entries may be generally be expressed as
 <br>
 <br>
 
-## The MOLECULE section
+## The MOLECULE Section
 
 The MOLECULE input section specifies the molecular information: such as
 geometry, (approxmiate) spin multiplicity, etc. The MOLECULE section is
@@ -67,4 +67,27 @@ Example molecular specification
       ATOM1  A1_X A1_Y A1_Z
       ATOM2  A2_X A2_Y A2_Z
       ATOM3  A3_X A3_Y A3_Z
+
+<br><br>
+
+## The BASIS Section
+
+The BASIS section handles the basis set specification for the ChronusQ job. The BASIS
+section is a required section for all ChronusQ jobs and has the following required
+keywords
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th> 
+   </tr>
+   <tr>
+     <td> BASIS </td>
+     <td> String </td>
+     <td> Basis set keyword </td>
+   </tr>
+</table>
+
+Currently, ChronusQ only supports basis specifications through keywords. Further, it is not currently possible
+to specify multiple basis sets for different atoms. If either of these features are important for your usage of ChronusQ, please open a GitHub issue.
 
