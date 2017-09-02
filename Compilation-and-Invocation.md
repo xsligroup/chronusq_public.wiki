@@ -7,7 +7,7 @@ of ChronusQ:
 The following dependencies must be installed prior to compiling ChronusQ. All dependencies
 must be compiled with a C++11 enabled compiler.
 
-- C++11 compiler (see notes below on tested compilers)
+- C++11 compiler (see [notes](#tested-compilers) below on tested compilers)
 - C compiler (for LibXC)
 - Fortran compiler (for LibXC)
 - [CMake](http://cmake.org) build system.
@@ -83,7 +83,7 @@ parallel compilation is quite handy.
 
 The compilation and Makefile generation of ChronusQ is handled through the CMake build system.
 It is recommended that ChronusQ be compiled out-of-source, i.e. in a build directory. On most
-systems with properly installed system dependencies (see above), a simple CMake invocation will suffice :
+systems with properly installed system dependencies (see [above](#prerequisites)), a simple CMake invocation will suffice :
 
     mkdir build && cd build && cmake .. && make
 
