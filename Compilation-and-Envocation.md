@@ -1,9 +1,9 @@
-# Compliation and Envocation of ChronusQ
+# Compilation and Invocation of ChronusQ
 
-This wiki page contains information pertinant to the compilation and envocation
+This wiki page contains information pertinent to the compilation and invocation
 of ChronusQ:
 
-## Prerequsites
+## Prerequisites
 The following dependencies must be installed prior to compiling ChronusQ. All dependencies
 must be compiled with a C++11 enabled compiler.
 
@@ -24,7 +24,7 @@ the packages.
 
 
 ## Tested Compilers
-The following compilers are regularily tested in the compilation of ChronusQ.
+The following compilers are regularly tested in the compilation of ChronusQ.
 - GCC 5.3
 - GCC 6.2
 - Intel 17.0.3
@@ -42,9 +42,9 @@ invocation.
 
 ## Compilation
 
-This wiki provides basic instructions for the compilation of ChronusQ. The actualy build
+This wiki provides basic instructions for the compilation of ChronusQ. The actual build
 instructions must be tailored to your individual system needs. Please open a GitHub issue
-if inreconsilable issues with the compilation are encountered.
+if irreconcilable issues with the compilation are encountered.
 
 ### Compiled dependencies
 As a part of the ChronusQ build system, a number of open source dependencies are compiled as 
@@ -87,12 +87,12 @@ systems with properly installed system dependencies (see above), a simple CMake 
 
     mkdir build && cd build && cmake .. && make
 
-If compilation is sucessful, a link to the ChronusQ executable `chronusq` will be placed in the build 
+If compilation is successful, a link to the ChronusQ executable `chronusq` will be placed in the build 
 directory. System installation of ChronusQ is not yet available. If this is a feature that you would like,
 please open a GitHub issue.
 
-Although simple envocation of CMake will often suffice, there are a number of influential CMake variables
-that will impact the dependencies and performance for ChronusQ. A (non-exahaustive) list of these variables
+Although simple invocation of CMake will often suffice, there are a number of influential CMake variables
+that will impact the dependencies and performance for ChronusQ. A (non-exhaustive) list of these variables
 will be listed here:
 <table style="width:100%">
   <tr>
@@ -134,9 +134,9 @@ will be listed here:
 <br>
 <br>
 
-## Envocation
+## Invocation
 
-The envocation of ChronusQ is simple once compilation is completed:
+The invocation of ChronusQ is simple once compilation is completed:
 
     /path/to/build/dir/chronusq x.inp
 

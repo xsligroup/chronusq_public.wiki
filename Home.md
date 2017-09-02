@@ -1,6 +1,6 @@
 # Welcome to the Chronus Quantum (ChronusQ) Wiki!
 
-This wiki contains information pertinant to the compilation, envocation and
+This wiki contains information pertinent to the compilation, invocation and
 feature develop of the Chronus Quantum (ChronusQ) software package. ChronusQ
 is a high-performance computational chemistry software package with a strong 
 emphasis on explicitly time-dependent and post-SCF quantum mechanical methods.
@@ -11,7 +11,7 @@ emphasis on explicitly time-dependent and post-SCF quantum mechanical methods.
 **functionality back to this new development stream.**
 
 ## Wiki Organization:
-- Compilation / Envocation
+- Compilation / Invocation
 - Features / Keywords
 - Examples
 
