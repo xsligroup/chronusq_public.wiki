@@ -177,6 +177,6 @@ Example `REFERENCE` specification (X2C-B3LYP reference)
 
 ### The `JOB` Keyword
 
-The `JOB` keyword specifies the ChronusQ job. Currently, ChronusQ supports the following job tyoes (9/2/2017)
+The `JOB` keyword specifies the ChronusQ job. Currently, ChronusQ supports the following job types (9/2/2017):
   - `SCF` - Runs the SCF optimization for the reference wave function
   - `RT`  - Runs a real time propagation (See the `RT` section).
