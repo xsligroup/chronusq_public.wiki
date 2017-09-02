@@ -141,5 +141,5 @@ The invocation of ChronusQ is simple once compilation is completed:
     /path/to/build/dir/chronusq x.inp
 
 Where x.inp is the ChronusQ input file. This will generate an x.out and x.bin file which contain the log file and 
-binary data file for the ChronusQ calculation. The ".inp" extension is a requirement. Please see the [documentation](../Features-and-Keywords#anatomy-of-the-chronusq-input-file)
+binary data file for the ChronusQ calculation. The ".inp" extension is a requirement. Please see the [documentation](../Features-and-Keywords)
 on the ChronusQ input file structure for further details.
