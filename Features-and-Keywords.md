@@ -23,6 +23,9 @@ Section entries may be generally be expressed as
       line2
       line3
 
+<br>
+<br>
+<br>
 
 ## The MOLECULE section
 
@@ -50,16 +53,18 @@ keywords:
    <tr>
      <td> GEOM </td>
      <td> Multiline String </td>
-     <td> Geometry Specification  </td>
+     <td> Geometry Specification (in Bohr)  </td>
    </tr>
 </table>
 
 <br>
-Example geometry specification
-   charge = CHARGE
-   mult = 1
-   geom:
-     ATOM1  A1_X A1_Y A1_Z
-     ATOM2  A2_X A2_Y A2_Z
-     ATOM3  A3_X A3_Y A3_Z
+Example molecular specification
+
+    [Molecule]
+    charge = CHARGE
+    mult = MULTIPLICITY
+    geom:
+      ATOM1  A1_X A1_Y A1_Z
+      ATOM2  A2_X A2_Y A2_Z
+      ATOM3  A3_X A3_Y A3_Z
 
