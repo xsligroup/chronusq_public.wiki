@@ -1,6 +1,4 @@
 
-# Under Construction!
-
 This wiki page outlines the anatomy of the ChronusQ input file
 and provides a list of the current features and associated keywords
 
