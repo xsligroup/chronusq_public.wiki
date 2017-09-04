@@ -138,7 +138,7 @@ is a required section for all ChronusQ jobs and has the following required keywo
 </table>
 <br><br>
 
-### The `REFERENCE` Keyword
+### The `QM.REFERENCE` Keyword
 
 The `QM.REFERENCE` keyword allows for specification of the reference wave function for SCF and post-SCF
 ChronusQ calculations. ChronusQ currently supports Hartree-Fock and Kohn-Sham reference choices.
@@ -175,8 +175,345 @@ Example `REFERENCE` specification (X2C-B3LYP reference)
 
 <br><br>
 
-### The `JOB` Keyword
+### The `QM.JOB` Keyword
 
 The `JOB` keyword specifies the ChronusQ job. Currently, ChronusQ supports the following job types (9/2/2017):
   - `SCF` - Runs the SCF optimization for the reference wave function
   - `RT`  - Runs a real time propagation (See the `RT` section).
+
+<br><br><br>
+
+## The `INTS` Section
+
+The `INTS` section handles the specification of parameters relevant to the evaluation / contraction of the
+operator integrals over the CGTO basis. The `INTS` section is optional, and the default parameters are
+often sufficient. The defaults are often overly conservative for some applications, and the performance 
+of e.g. the direct ERI contraction can be drastically altered by a proper toggling of these parameters.
+The `INTS` section takes the following keywords
+
+<table>
+  <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th>
+     <th> Default Value </th>
+  </tr>
+  <tr>
+    <td> ALG </td>
+    <td> String </td>
+    <td> ERI contraction algorithm (see notes on INTS.ALG below) </td>
+    <td> DIRECT </td>
+  </tr>
+  <tr>
+    <td> SCHWARTZ </td>
+    <td> Double Precision Float </td>
+    <td> Screening criteria for ERI schwartz screening </td>
+    <td> 10<sup>-12</sup> </td>
+  </tr>
+</table>
+
+<br><br>
+
+### The `INTS.ALG` Keyword
+
+ChronusQ currently supports two types of ERI contraction algorithms:
+
+  - `DIRECT`: Direct ERI contraction
+    - This is the default in ChronusQ due to the negligible memory requirement and efficiency through screening.
+      However, if the memory required to store the ERI tensor in core is readily available, the INCORE integral
+      contraction will often be much more efficient
+  - `INCORE`: In-Core ERI contraction
+    - The integral contraction is performed in-core using optimized level-3 BLAS operations. The option is wildly
+      memory intensive, but if the memory can be afforded, the option is highly efficient. If this option is chosen
+      and there is not enough memory specified (See the [notes](#the-misc-section) on the MISC section), the job will end and the amount
+      of memory required for the ERI storage will be written to the log file.
+
+<br><br><br>
+
+## The `SCF` Section
+
+The `SCF` section handles the SCF parameters for the optimization of the reference wave functions specified in
+`QM.REFERENCE`. The `SCF` section is optional, and the default parameters are often sufficient. However, as
+SCF optimizations can often be non-trivial, it may be the case that these parameters must be adjusted for the
+optimization. The `SCF` section takes the following keywords
+
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th>
+     <th> Default Value </th>
+   </tr>
+   <tr>
+     <td> ENETOL </td>
+     <td> Double Precision Float </td>
+     <td> Convergence tolerance for the change in total energy </td>
+     <td> 10<sup>-10</sup> </td>
+   </tr>
+   <tr>
+     <td> DENTOL </td>
+     <td> Double Precision Float </td>
+     <td> Convergence tolerance for the RMS change in the 1PDM </td>
+     <td> 10<sup>-8</sup> </td>
+   </tr>
+   <tr>
+     <td> MAXITER </td>
+     <td> Unsigned Integer </td>
+     <td> Maximum number of SCF iterations </td>
+     <td> 128 </td>
+   </tr>
+   <tr>
+     <td> INCFOCK </td>
+     <td> Boolean </td>
+     <td> Whether or not to perform an incremental Fock build throughout the SCF for improved screening </td>
+     <td> TRUE for DIRECT ERI contraction, FALSE otherwise </td>
+   </tr>
+   <tr>
+     <td> NINCFOCK </td>
+     <td> Unsigned Integer </td>
+     <td> Restart the incremental Fock build after NINCFOCK SCF iterations </td>
+     <td> 20 </td>
+   </tr>
+   <tr>
+     <td> DIIS </td>
+     <td> Boolean </td>
+     <td> Whether or not to perform DIIS extrapolation (CDIIS) </td>
+     <td> TRUE </td>
+   </tr>
+   <tr>
+     <td> NKEEP </td>
+     <td> Unsigned Integer </td>
+     <td> Number of previous SCF iterations to track for DIIS </td>
+     <td> 10 </td>
+   </tr>
+   <tr>
+     <td> DAMP </td>
+     <td> Boolean </td>
+     <td> Whether or not to perform Fock damping </td>
+     <td> TRUE </td>
+   </tr>
+   <tr>
+     <td> DAMPPARAM </td>
+     <td> Double Precision Float </td>
+     <td> Damping parameter </td>
+     <td> 10<sup>-7</sup> </td>
+   </tr>
+   <tr>
+     <td> DAMPERROR </td>
+     <td> Double Precision Float </td>
+     <td> Turn off Fock damping after DAMPERROR energy convergence is achieved </td>
+     <td> 10<sup>-1</sup> </td>
+   </tr>
+   <tr>
+     <td> GUESS </td>
+     <td> String </td>
+     <td> Initial guess for reference wave function. See notes on the GUESS keyword below </td>
+     <td> CORE for atoms, SAD for molecules </td>
+   </tr>
+   <tr>
+     <td> FIELD </td>
+     <td> Formatted String </td>
+     <td> Perform the SCF in the presence of a Field. See notes on the FIELD keyword below. </td>
+     <td> None </td>
+   </tr>
+</table>
+
+<br><br>
+
+### The `SCF.GUESS` Keyword
+
+ChronusQ supports several, commonly used guess types for SCF wave functions. As of 9/4/2017, these choices are
+  - CORE: The initial Fock matrix is taken to be the core hamiltonian (i.e. 1PDM = 0).
+  - SAD: The initial 1PDM is taken to be the Kronecker product of the atomic 1PDM's.
+  - RANDOM: Gaussian random noise is added to the core Hamiltonian for the initial Fock matrix (useful for 2-Component SCF)
+
+<br>
+
+### The `SCF.FIELD` Keyword
+
+ChronusQ allows for the specification of a multipole field for the optimization of the SCF reference wave function.
+One may specify such a field in the following way:
+
+    Field = <FIELD TYPE> <AMPLITUDES>
+
+For example, to perform the SCF in the presence of an electric dipole field in the X direction of magnitude 0.01 AU,
+one would specify
+
+    Field = Electric 0.01 0. 0.
+
+**Note: Currently, ChronusQ only supports Electric Dipole fields for the SCF.**
+
+<br><br><br>
+
+## The `RT` Section
+
+The `RT` section specifies the simulation parameters for the time-propagation of the reference wave function.
+The 'RT' section is required for RT jobs (`QM.JOB = RT`), and takes the following required keywords
+
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th> 
+   </tr>
+   <tr>
+     <td> TMAX </td>
+     <td> Double Precision Float </td>
+     <td> Simulation length (in AU) </td>
+   </tr>
+   <tr>
+     <td> DELTAT </td>
+     <td> Double Precision Float </td>
+     <td> Time step (in AU) </td>
+   </tr>
+</table>
+
+**Note: Currently, ChronusQ only supports the [Modified Midpoint Unitary Transformation (MMUT)](http://doi.org/10.1039/B415849K) algorithm for integration of the TDSCF equations.**
+
+**Note: Currently, ChronusQ will simply take the SCF wave function as the initial conditions for the 
+simulation**
+
+Further, the `RT` section takes the following optional keywords
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th>
+     <th> Default Value </th>
+   </tr>
+   <tr>
+     <td> IRSTRT </td>
+     <td> Unsigned Integer </td>
+     <td> Restart the MMUT after IRSTRT steps </td>
+     <td> 50 </td>
+   </tr>
+   <tr>
+     <td> FIELD </td>
+     <td> Multiline Formatted String </td>
+     <td> RT Field specification (See notes on RT.FIELD below) </td>
+     <td> None </td>
+   </tr>
+</table>
+
+<br><br>
+
+### The `RT.FIELD` Keyword
+
+The `RT.FIELD` keyword specifies a time-dependent electromagnetic perturbation for the TDSCF simulation. If the SCF
+was run without the presence of a field (See [`SCF.FIELD`](#the-scffield-keyword) keyword), absence of this keyword
+will yield a trivial propagation of the SCF wavefunction. This, it is often the case that this keyword must be specified
+to obtain meaningful simulation results.
+
+The specification of the RT field is very similar to that of the [`SCF.FIELD`](#the-scffield-keyword), with
+a few caveats: 
+
+  - One must specify a time-dependent envelope and 
+  - Multiple fields may be specified.
+
+Thus, the total field at a given time is given by
+
+    F(t) = \sum_k e_k(t) a_{kj} O_j
+
+Where `e_k` is the envelope for the `k`-th field, `O_j` is some multipole operator and `a_{kj}` is the amplitude of
+`O_j` for the `k`-th field.
+
+In general, this may be specified as
+    
+    Field:
+      <ENVELOPE> <FIELD TYPE> <AMPLITUDES>
+      <ENVELOPE> <FIELD TYPE> <AMPLITUDES>
+      <ENVELOPE> <FIELD TYPE> <AMPLITUDES>
+
+The `<FIELD TYPE>` and `<AMPLITUDES>` follow the same rules as [`SCF.FIELD`](#the-scffield-keyword). The `<ENVELOPE>`
+specification may be given (in general) as,
+
+    <ENVELOPE NAME>(<ENVELOPE PARAM>)
+
+Where `<ENVELOPE PARAM>` is a comma separated list of envelope parameters (see table). As of 9/4/2017, ChronusQ supports the following envelopes:
+
+<table>
+  <tr>
+    <th> Envelope </th>
+    <th> Description </th>
+    <th> Parameters </th>
+  </tr>
+  <tr>
+    <td> StepField </td>
+    <td> Step Function </td>
+    <td> Time On (AU), Time Off(AU)
+  </tr>
+</table>
+
+Example, Delta pulse electric field in the y-direction
+
+    FIELD:
+      StepField(0.,0.00001) Electric 0. 0.0001 0.
+
+The above will generate a single delta pulse field in the y-direction for simulations with `RT.DELTAT` > 0.00001.
+
+**Note: Currently, ChronusQ only supports Electric Dipole fields for the TDSCF.**
+
+<br><br><br>
+
+## The `MISC` Section
+
+The `MISC` section handles ChronusQ job parameters that are not directly related to the quantum mechanical
+calculation, i.e. memory, parallelism, etc. The `MISC` section is optional and takes the following keywords
+
+<table>
+ <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th>
+     <th> Default Value </th>
+   </tr>
+  <tr>
+    <td> MEM </td>
+    <td> String </td>
+    <td> Amount of memory to allocate for the ChronusQ job. See notes on MISC.MEM below </td>
+    <td> 100 MB </td>
+  </tr>
+  <tr>
+    <td> MEMBLK </td>
+    <td> Unsigned Integer </td>
+    <td> Memory pool segregation length (see notes on MISC.MEM) in bytes </td>
+    <td> 256 </td>
+  </tr>
+  <tr>
+     <td> NSMP </td>
+     <td> Unsigned Integer </td>
+     <td> Number of OpenMP threads to use in the ChronusQ job </td>
+     <td> 1 (Serial) </td>
+  </tr>
+</table>
+
+<br><br>
+
+### The `MISC.MEM` Keyword
+
+ChronusQ utilizes a custom built memory manager (built on top of `boost::simple_segregated_storage`) for all
+major memory allocations. This is done for a number of reasons:
+
+  - Pool memory allocation is often much more efficient than dynamic allocation from the operating system.
+    The ChronusQ memory manager allocates a large pool of memory (of specified length), and then performs
+    subsequent memory allocations through a segregation of that memory allocation. Thus ChronusQ only
+    asks for a large amount of memory from the operating system once, and then performs all allocations
+    out of that allocation internally.
+
+  - Although the cluster computing paradigm allows for other-user-agnostic calculations (i.e. the resources allocated
+    for that user are allocated for that user alone, without the risk of other users' jobs interfering), dynamic memory
+    allocation can be a problem on shared research/development machines on which many people are working. The reason for
+    this is as such: quantum chemical calculations are often not memory intensive at the beginning of a calculation and
+    become much more so (i.e. post-SCF, etc) later in the calculation. In the case of complete, dynamic memory allocation,
+    there may be enough memory for a user's job when the SCF runs, but then when the user's job asks for more memory
+    later in the calculation, there may not be enough memory on the system for the subsequent calculations, especially
+    if other user's are running jobs with similar memory requirements. Thus pool memory allocation overcomes this hurdle
+    by allocating all of the memory up front, so if there is enough memory allocation for the maximum memory requirement
+    of the job, that job is guaranteed to not run out of memory due to the presence of other calculations on the same
+    machine. Thus, as ChronusQ is meant to run on both clusters and development machines, we have chosen a Pool memory
+    allocation paradigm.
+
+One may specify the amount of memory for the ChronusQ job by specifying
+    
+    mem = N <B/KB/MB/GB/TB>
+
