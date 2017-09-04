@@ -51,7 +51,7 @@ keywords:
    <tr>
      <td> GEOM </td>
      <td> Multiline String </td>
-     <td> Geometry Specification (in Bohr)  </td>
+     <td> Geometry Specification (in Angstroms)  </td>
    </tr>
 </table>
 
