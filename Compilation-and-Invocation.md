@@ -125,6 +125,11 @@ will be listed here:
     <td> Location of (non standard) Eigen3 installation </td>
     <td> -DEIGEN3_ROOT=$HOME/local/include/eigen3
   </tr>
+  <tr>
+    <td> BOOST_ROOT </td>
+    <td> Location of (non standard) Boost installation root (both include and lib) </td>
+    <td> -DBOOST_ROOT=/path/to/boost
+  </tr>
 </table>
 
 **It is highly recommended that ChronusQ is compiled with optimization flags.**
