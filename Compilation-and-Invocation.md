@@ -130,10 +130,34 @@ will be listed here:
     <td> Location of (non standard) Boost installation root (both include and lib) </td>
     <td> -DBOOST_ROOT=/path/to/boost
   </tr>
+  <tr>
+    <td> OPENBLAS_TARGET </td>
+    <td> Explicit specification of CPU TARGET for OpenBLAS </td>
+    <td> -DOPENBLAS_TARGET=HASWELL (Haswell / AVX2 + FMA enabled CPUs) </td>
+  </tr>
 </table>
 
 **It is highly recommended that ChronusQ is compiled with optimization flags.**
 **ChronusQ is regularly tested with both -O2 and -O3 on both the GNU and Intel compilers.**
+
+<br>
+<br>
+<br>
+
+## Known Problems
+
+* **OpenBLAS fails to detect CPU target**
+  * See [#9](https://github.com/liresearchgroup/chronusq_public/issues/9) for details (Partially addessed in [a6a99971274](https://github.com/liresearchgroup/chronusq_public/commit/a6a99971274f5541c7e936e3ab8de9f37d54d98b))
+  * Solution: Explicitly set OPENBLAS_TARGET in CMake invocation. To get things working
+    it will often suffice to set OPENBLAS_TARGET=GENERIC, but this will be suboptimial
+    many (if not all) modern CPUs. See the [OpenBLAS](https://github.com/xianyi/OpenBLAS/wiki) documentation
+    for more details on how to properly set this variable for your microarchitecture.
+
+* **`chronusq` link fails on HDF5 for _cxx11baisic_string**
+  * See [#10](https://github.com/liresearchgroup/chronusq_public/issues/10) for details.
+  * Solution: HDF5 (or at least the C++ interface) must be compiled with C++11 enabled. This is not the default
+    for most comilers (pre GCC 6.1), so a package manager installed HDF5 **will not** handle this by default.
+    Either update your system compiler or manually compile HDF5 with C++11 enabled.
 
 <br>
 <br>
