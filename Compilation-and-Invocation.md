@@ -155,9 +155,13 @@ will be listed here:
 
 * **`chronusq` link fails on HDF5 for _cxx11baisic_string**
   * See [#10](https://github.com/liresearchgroup/chronusq_public/issues/10) for details.
-  * Solution: HDF5 (or at least the C++ interface) must be compiled with C++11 enabled. This is not the default
-    for most comilers (pre GCC 6.1), so a package manager installed HDF5 **will not** handle this by default.
-    Either update your system compiler or manually compile HDF5 with C++11 enabled.
+  * Solution: There are several solutions to this problem. 
+    1. If it is possible to recompile HDF5 locally with `-std=c++11` in the compiler flags, this will solve the issue. 
+       This problem stems from the fact that standard compilation of HDF5 with GCC < 6.1 will not enable this by default
+       (including package manager binaries). 
+    2. If reinstalling HDF5 is not practical (i.e. cluster usage, etc), you may recompile all of ChronusQ with 
+      `_GLIBCXX_USE_CXX11_ABI=0`. This can be accomplished by adding `-DCMAKE_CXX_FLAGS='-D_GLIBCXX_USE_CXX11_ABI=0'`
+      to your CMake invocation.
 
 <br>
 <br>
