@@ -131,6 +131,11 @@ will be listed here:
     <td> -DBOOST_ROOT=/path/to/boost
   </tr>
   <tr>
+    <td> HDF5_ROOT </td>
+    <td> Location of (non standard) HDF5 installation root (both include and lib) </td>
+    <td> -DHDF5_ROOT=/path/to/hdf5
+  </tr>
+  <tr>
     <td> OPENBLAS_TARGET </td>
     <td> Explicit specification of CPU TARGET for OpenBLAS </td>
     <td> -DOPENBLAS_TARGET=HASWELL (Haswell / AVX2 + FMA enabled CPUs) </td>
@@ -158,7 +163,14 @@ will be listed here:
   * Solution: There are several solutions to this problem. 
     1. If it is possible to recompile HDF5 locally with `-std=c++11` in the compiler flags, this will solve the issue. 
        This problem stems from the fact that standard compilation of HDF5 with GCC < 6.1 will not enable this by default
-       (including package manager binaries). 
+       (including package manager binaries). When compiling from scratch, the following configure line will enable the
+       necessary features of HDF5 to be compatible with ChronusQ (`HDF_INSTALL_PREFIX` is to be replaced with a user
+       specified installation prefix)
+
+           CXXFLAGS='-std=c++11' ./configure --prefix=$HDF_INSTALL_PREFIX --enable-fortran --enable-cxx --enable-hl
+
+       Once installed, ChronusQ should be configured with `-DHDF5_ROOT=$HDF_INSTALL_PREFIX`
+
     2. If reinstalling HDF5 is not practical (i.e. cluster usage, etc), you may recompile all of ChronusQ with 
       `_GLIBCXX_USE_CXX11_ABI=0`. This can be accomplished by adding `-DCMAKE_CXX_FLAGS='-D_GLIBCXX_USE_CXX11_ABI=0'`
       to your CMake invocation.
