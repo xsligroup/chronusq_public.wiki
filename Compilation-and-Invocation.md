@@ -167,7 +167,7 @@ will be listed here:
        necessary features of HDF5 to be compatible with ChronusQ (`HDF_INSTALL_PREFIX` is to be replaced with a user
        specified installation prefix)
 
-           CXXFLAGS='-std=c++11' ./configure --prefix=$HDF_INSTALL_PREFIX --enable-fortran --enable-cxx --enable-hl
+           CXXFLAGS='-std=c++11' ./configure --prefix=$HDF_INSTALL_PREFIX --enable-fortran --enable-cxx --enable-hl --with-default-plugindir=$HDF_INSTALL_PREFIX/lib/plugin
 
        Once installed, ChronusQ should be configured with `-DHDF5_ROOT=$HDF_INSTALL_PREFIX`
 
