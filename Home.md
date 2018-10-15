@@ -22,11 +22,11 @@ emphasis on explicitly time-dependent and post-SCF quantum mechanical methods.
 In any publication that involve calculations performed by the Chronus Quantum (ChronusQ)
 software package, please use the following BibTeX entry
 
-    @misc{chronusq_beta,
-      author = {Xiaosong Li and Edward F. Valeev and David Williams-Young and Alessio Petrone 
-        and Joshua Goings and Joesph Kasper and Feizhi Ding and Hongbin Liu and  
-        Shichao Sun and Patrick Lestrange},
-      title = {Chronus Quantum, Beta Version},
-      note = {\url{http://www.chronusquantum.org}},
-      year = {2017}
-    }
+  @misc{chronusq_beta0.2,
+    author = {Xiaosong Li and Edward Valeev and David Williams-Young and Alessio Petrone and 
+      Shichao Sun and Torin Stetina and Andrew Wildman and Joshua Goings and Joseph Kasper and 
+      Feizhi Ding and Patrick Lestrange},
+    title = {Chronus Quantum, Beta 0.2 Version},
+    note = {\url{http://www.chronusquantum.org}},
+    year = {2018}
+  }
