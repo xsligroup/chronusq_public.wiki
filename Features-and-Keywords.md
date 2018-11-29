@@ -109,7 +109,18 @@ In addition, the `BASIS` section has the following optional keywords:
      <td> Boolean </td>
      <td> Whether to force cartesian functions (spherical by default) </td>
    </tr>
+     <tr>
+     <td> BASISTYPE </td>
+     <td> String </td>
+     <td> GTO / GIAO basis set </td>
+   </tr>
 </table>
+<br><br>
+
+## GIAO Basis Sets
+
+As of 0.2.1, ChronusQ has support for GIAO basis in both the SCF and RT modules. One may set the
+magnitude of the static magnetic field using the ```SCF.FIELD``` keyword
 
 <br><br><br>
 
@@ -145,7 +156,7 @@ The `REFERENCE` keyword may be constructed systematically as
     REFERENCE = [ REAL/COMPLEX ] <R/U/G/X2C><HF/FUNCTIONAL>
 
 The `REAl/COMPLEX` specification is optional, and a cannonical choice will be chosen for the user should it not
-be specified (`COMPLEX` for 2-Component references, `REAL` otherwise). The second two keyword fields in the above 
+be specified (`COMPLEX` for 2-Component / GIAO references, `REAL` otherwise). The second two keyword fields in the above 
 template are not optional, and may be combined freely. 
 
 `R/U/G/X2C` specifies the desired spin symmetry of the reference
@@ -176,8 +187,9 @@ Example `REFERENCE` specification (X2C-B3LYP reference)
 ### The `QM.JOB` Keyword
 
 The `JOB` keyword specifies the ChronusQ job. Currently, ChronusQ supports the following job types (9/2/2017):
-  - `SCF` - Runs the SCF optimization for the reference wave function
-  - `RT`  - Runs a real time propagation (See the `RT` section).
+  - `SCF`  - Runs the SCF optimization for the reference wave function
+  - `RT`   - Runs a real time propagation (See the `RT` section).
+  - `RESP` - Runs a response job (See the `Resp` section
 
 <br><br><br>
 
@@ -339,7 +351,12 @@ one would specify
 
     Field = Electric 0.01 0. 0.
 
-**Note: Currently, ChronusQ only supports Electric Dipole fields for the SCF.**
+To perform the SCF in the presence of a magnetic dipole field (GIAOs must be enabled) in the Y direction of magnitude 0.01 AU,
+one would specify
+
+    Field = Magnetic 0. 0.01 0.
+
+**Note: Currently, ChronusQ only supports Electric/Magnetic Dipole fields for the SCF.**
 
 <br><br><br>
 
@@ -453,7 +470,173 @@ The above will generate a single delta pulse field in the y-direction for simula
 
 <br><br><br>
 
-## The `MISC` Section
+
+
+## The `RESP` Section
+
+The `RESP` section handles job parameters for response calculations in ChronusQ. The `RESP` section is 
+optional for response jobs (`QM.JOB = RESP`) and takes the following optional keywords
+
+<table>
+   <tr>
+     <th> Keyword </th> 
+     <th> Type </th>
+     <th> Description </th>
+     <th> Default Value </th>
+   </tr>
+  <tr> 
+    <td> TYPE </td>
+    <td> String </td>
+    <td> The response job type. See notes on RESP.TYPE below. </td>
+    <td> RESIDUE </td>
+  </tr>
+  <tr>
+    <td> PROPAGATOR </td>
+    <td> String </td>
+    <td> Quantum propagator to use for the response job. See notes on RESP.PROPAGATOR below </td>
+    <td> PARTICLEHOLE </td>
+  </tr>
+  <tr>
+    <td> CONV </td>
+    <td> Double </td>
+    <td> Residual convergence critera for iterative response job. </td>
+    <td> 1e-10 </td>
+  </tr>
+  <tr>
+    <td> MAXITER </td>
+    <td> Int </td>
+    <td> Maximum number of iterations for iterative response job </td>
+    <td> 500 </td>
+  </tr>
+  <tr>
+    <td> FULLMAT </td>
+    <td> Boolean </td>
+    <td> Whether or not to build the full propagator in memory </td>
+    <td> TRUE </td>
+  </tr>
+  <tr>
+    <td> DOFULL </td>
+    <td> Boolean </td>
+    <td> Whether or not to do the "full" problem, i.e. with (Sca)LAPACK. Implies FULLMAT if true </td>
+    <td> TRUE </td>
+  </tr>
+  <tr>
+    <td> DAMP </td>
+    <td> Double </td>
+    <td> Damping parameter for FDR jobs (see RESP.TYPE keyword). </td>
+    <td> 0.0 </td>
+  </tr>
+  <tr>
+    <td> DAMP </td>
+    <td> Double </td>
+    <td> Damping parameter for FDR jobs (see RESP.TYPE keyword). </td>
+    <td> 0.0 </td>
+  </tr>
+  <tr>
+    <td> NROOTS </td>
+    <td> Integer </td>
+    <td> Number of desired roots for a RESIDUE job (see RESP.TYPE keyword). Only used if DOFULL=FALSE </td>
+    <td> 3 </td>
+  </tr>
+  <tr>
+    <td> DEMIN </td>
+    <td> Double </td>
+    <td> Minimum energy for a RESIDUE job (see RESP.TYPE keyword). Only used if DOFULL=FALSE </td>
+    <td> 0.0 </td>
+  </tr>
+  <tr>
+    <td> AOPS </td>
+    <td> String </td>
+    <td> Output observable operators. See Response Operators section below </td>
+    <td> ALLOPS </td>
+  </tr>
+  <tr>
+    <td> BOPS </td>
+    <td> String </td>
+    <td> Input perturbation operators. See Response Operators section below </td>
+    <td> EDL </td>
+  </tr>
+  <tr>
+    <td> BFREQ </td>
+    <td> Double Array </td>
+    <td> Frequencies for applied BOPs </td>
+    <td> 0.0 </td>
+  </tr>
+</table>
+
+<br><br>
+
+### The `RESP.TYPE` Keyword
+
+ChronusQ Supports two types of response jobs: RESIDUE and FDR.
+
+#### RESIDUE Response Jobs
+
+RESIDUE response jobs diagonalize the Hamiltonian (related to the propagator) to obtain the electronically
+excited states
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\large&space;\mathbf{H}\mathbf{X}&space;=&space;\mathbf{SX}\Omega" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\large&space;\mathbf{H}\mathbf{X}&space;=&space;\mathbf{SX}\Omega" title="\large \mathbf{H}\mathbf{X} = \mathbf{SX}\Omega" /></a>
+
+If `RESP.DOFULL=FALSE`, ChronusQ used [GPLHR](https://arxiv.org/abs/1506.06829) to perform the iterative diagonalization. GPLHR is used because of its robustness for accessing the spectral interior of the Hamiltonian.
+
+
+
+#### FDR Response Jobs
+
+FDR (Frequency Dependent Response) response jobs solve the linear inverse propagator problem for input perturbations (B) and output observables (A) (See notes on Response operators below) at a particular frequency.
+
+<a href="https://www.codecogs.com/eqnedit.php?latex=\large&space;\langle\langle&space;\mathscr{A};&space;\mathscr{B}&space;\rangle&space;\rangle_\omega&space;=&space;\mathbf{A}^*&space;(\mathbf{H}&space;-&space;\omega\mathbf{S})^{-1}\mathbf{B}" target="_blank"><img src="https://latex.codecogs.com/gif.latex?\large&space;\langle\langle&space;\mathscr{A};&space;\mathscr{B}&space;\rangle&space;\rangle_\omega&space;=&space;\mathbf{A}^*&space;(\mathbf{H}&space;-&space;\omega\mathbf{S})^{-1}\mathbf{B}" title="\large \langle\langle \mathscr{A}; \mathscr{B} \rangle \rangle_\omega = \mathbf{A}^* (\mathbf{H} - \omega\mathbf{S})^{-1}\mathbf{B}" /></a>
+
+If `RESP.DAMP` is set to a parameter "n", the perturbing frequency is replaced with "w + in".
+
+<br><br>
+
+### Response Operators
+
+The `RESP` module accepts the following input and ouput operators for response jobs
+
+<table>
+  <tr>
+    <th> Keyword <\th>
+    <th> Operator> </th>
+  </tr>
+  <tr>
+    <td> EDL </td>
+    <td> Electric Dipole (Length gauge) </td>
+  </tr>
+  <tr>
+    <td> EQL </td>
+    <td> Electric Quadrupole (Length gauge) </td>
+  </tr>
+  <tr>
+    <td> EOL </td>
+    <td> Electric Octupole (Length gauge) </td>
+  </tr>
+  <tr>
+    <td> EDV </td>
+    <td> Electric Dipole (Velocity gauge) </td>
+  </tr>
+  <tr>
+    <td> EQV </td>
+    <td> Electric Quadrupole (Velocity gauge) </td>
+  </tr>
+  <tr>
+    <td> EOV </td>
+    <td> Electric Octupole (Velocity gauge) </td>
+  </tr>
+  <tr>
+    <td> MD </td>
+    <td> Magnetic Dipole </td>
+  </tr>
+  <tr>
+    <td> MQ </td>
+    <td> Magnetic Quadrupole </td>
+  </tr>
+</table>
+
+<br><br><br>
+
+### The `MISC` Section
 
 The `MISC` section handles ChronusQ job parameters that are not directly related to the quantum mechanical
 calculation, i.e. memory, parallelism, etc. The `MISC` section is optional and takes the following keywords
@@ -468,19 +651,19 @@ calculation, i.e. memory, parallelism, etc. The `MISC` section is optional and t
   <tr>
     <td> MEM </td>
     <td> String </td>
-    <td> Amount of memory to allocate for the ChronusQ job. See notes on MISC.MEM below </td>
+    <td> Amount of memory to allocate for the ChronusQ job per MPI rank. See notes on MISC.MEM below </td>
     <td> 100 MB </td>
   </tr>
   <tr>
     <td> MEMBLK </td>
     <td> Unsigned Integer </td>
-    <td> Memory pool segregation length (see notes on MISC.MEM) in bytes </td>
+    <td> Memory pool segregation length (see notes on MISC.MEM) in bytes  </td>
     <td> 256 </td>
   </tr>
   <tr>
      <td> NSMP </td>
      <td> Unsigned Integer </td>
-     <td> Number of OpenMP threads to use in the ChronusQ job </td>
+     <td> Number of OpenMP threads to use in the ChronusQ job per MPI rank </td>
      <td> 1 (Serial) </td>
   </tr>
 </table>
@@ -489,8 +672,7 @@ calculation, i.e. memory, parallelism, etc. The `MISC` section is optional and t
 
 ### The `MISC.MEM` Keyword
 
-ChronusQ utilizes a custom built memory manager (built on top of `boost::simple_segregated_storage`) for all
-major memory allocations. This is done for a number of reasons:
+ChronusQ utilizes a custom built memory manager for all major memory allocations. This is done for a number of reasons:
 
   - Pool memory allocation is often much more efficient than dynamic allocation from the operating system.
     The ChronusQ memory manager allocates a large pool of memory (of specified length), and then performs
