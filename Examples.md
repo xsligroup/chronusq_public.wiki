@@ -101,7 +101,7 @@ basis = sto-3g
 ```
 
 ## SCF in a Uniform Static Magnetic Field
-*Stretched H<sub>2</sub>* - Generalized Hartree-Fock (Complex) using GIAO integrals from a minimal STO-3G basis. A random guess was used for the SCF, and a large uniform magnetic field (0.1 a.u.) was applied in the `-z` direction.
+*Stretched H<sub>2</sub>* - Generalized Hartree-Fock (Complex) using GIAO integrals from a minimal STO-3G basis. A random guess was used for the SCF, and a large uniform magnetic field (0.1 a.u.) was applied in the `-z` direction. Additionally, integrals are built in-core and not directly.
 ```
 [Molecule]
 charge = 0
