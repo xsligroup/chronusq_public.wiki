@@ -10,9 +10,8 @@ must be compiled with a C++11 enabled compiler.
 - C++11 compiler (see [notes](#tested-compilers) below on tested compilers)
 - C compiler (for LibXC)
 - Fortran compiler (for LibXC)
-- [CMake](http://cmake.org) build system.
+- [CMake](http://cmake.org) build system (Version 3.11+).
 - [HDF5](https://support.hdfgroup.org/HDF5/)
-- [Boost C++ libraries](http://www.boost.org) (Tested 1.63+)
 - [Eigen3](http://eigen.tuxfamily.org)
 
 We refer the user to the linked documentation for the installation details of
@@ -25,9 +24,11 @@ the packages.
 
 ## Tested Compilers
 The following compilers are regularly tested in the compilation of ChronusQ.
-- GCC 5.3
-- GCC 6.2
-- Intel 17.0.3
+- GCC 6.2+
+- Intel 17.0+
+
+Compilation with Clang and PGI are known to cause problems and are not currently
+supported. If support is desired, open an issue on the GitHub page.
 
 For best performance on Intel CPUs, we highly recommend compiling ChronusQ with the 
 [Intel](https://software.intel.com/en-us/intel-compilers) compilers and linking to
@@ -55,7 +56,14 @@ a part of the compilation procedure. This is done mainly for two reasons:
 The following dependencies will be compiled upon compilation of ChronusQ:
 - [Libint2](https://github.com/evaleev/libint/) [1] GTO integral library.
 - [LibXC](http://octopus-code.org/wiki/Libxc) [2] for exchange-correlation kernel evaluation
-- (Optionally) [OpenBLAS](http://www.openblas.net) for threaded linear algebra (only compiled if MKL is not found)
+- [GTest](https://github.com/abseil/googletest) Unit testing framework.
+- (Optionally with GCC) [OpenBLAS](http://www.openblas.net) for threaded linear algebra (only compiled if MKL is not found)
+
+(Optionally if MPI is enabled)
+- [ScaLAPACK](http://www.netlib.org/scalapack/) Distributed linear algebra
+- [MXX](https://github.com/patflick/mxx) C++11 MPI interface
+- [CXXBLACS](https://github.com/wavefunction91/CXXBLACS) C++11 BLACS interface
+
 
 If compiling ChronusQ on a system with many cores, it is possible to compile Libint2 outside of the ChronusQ
 compilation in parallel (**highly recommended**). To do so, run the following from the top directory
@@ -64,6 +72,11 @@ compilation in parallel (**highly recommended**). To do so, run the following fr
 
 Where N is the number of cores to use when compiling Libint2. The Libint2 compilation is quite extensive, and
 parallel compilation is quite handy. 
+
+
+In the case where the Libint version has been updated between version of ChronusQ, we provide a utility script to clean the Libint2 installation. From the top directory
+
+    bin/cleanlibint
 
 **Citations:**
 
@@ -79,9 +92,20 @@ parallel compilation is quite handy.
 <br>
 
 
+### MPI Bindings
+
+As of ChronusQ v.0.2.0, MPI is supported throughout the code. See CMake build for information on how to
+enable these bindings. As of 0.2.0, the following MPI libraries have been tested
+
+- MPICH 3.2.1
+- IMPI
+- CRAY-MPICH 7.7.0
+
+ChronusQ does not support OpenMPI.
+
 ### CMake build
 
-The compilation and Makefile generation of ChronusQ is handled through the CMake build system.
+The compilation and Makefile generation of ChronusQ is handled through the CMake build system (version 3.11+).
 It is recommended that ChronusQ be compiled out-of-source, i.e. in a build directory. On most
 systems with properly installed system dependencies (see [above](#prerequisites)), a simple CMake invocation will suffice :
 
@@ -116,6 +140,26 @@ will be listed here:
     <td> -DCMAKE_Fortran_COMPILER=gfortran </td>
   </tr>
   <tr>
+    <td> CQ_ENABLE_MPI </td>
+    <td> Enable MPI bindings </td>
+    <td> -DCQ_ENABLE_MPI=ON </td>
+  </tr>
+  <tr>
+    <td> MPI_CXX_COMPILER </td>
+    <td> Specification of the MPI C++ compiler </td>
+    <td> -DMPI_CXX_COMPILER=mpicxx </td>
+  </tr>
+  <tr>
+    <td> MPI_C_COMPILER </td>
+    <td> Specification of the MPI C compiler </td>
+    <td> -DMPI_C_COMPILER=mpicc </td>
+  </tr>
+  <tr>
+    <td> MPI_Fortran_COMPILER </td>
+    <td> Specification of the MPI FORTRAN compiler </td>
+    <td> -DMPI_Fortran_COMPILER=mpifort </td>
+  </tr>
+  <tr>
     <td> CMAKE_COMPILER_FLAGS </td>
     <td> Compiler flags (optimization, etc) for specificed compiler </td>
     <td> -DCMAKE_CXX_FLAGS='-O3 -xHost' (Intel compilers) </td>
@@ -124,11 +168,6 @@ will be listed here:
     <td> EIGEN3_ROOT </td>
     <td> Location of (non standard) Eigen3 installation </td>
     <td> -DEIGEN3_ROOT=$HOME/local/include/eigen3
-  </tr>
-  <tr>
-    <td> BOOST_ROOT </td>
-    <td> Location of (non standard) Boost installation root (both include and lib) </td>
-    <td> -DBOOST_ROOT=/path/to/boost
   </tr>
   <tr>
     <td> HDF5_ROOT </td>
@@ -188,3 +227,8 @@ The invocation of ChronusQ is simple once compilation is completed:
 Where x.inp is the ChronusQ input file. This will generate an x.out and x.bin file which contain the log file and 
 binary data file for the ChronusQ calculation. The ".inp" extension is a requirement. Please see the [documentation](https://github.com/liresearchgroup/chronusq_public/wiki/Features-and-Keywords#anatomy-of-the-chronusq-input-file)
 on the ChronusQ input file structure for further details.
+
+If MPI is enabled, you must invoke ChronusQ with the appropriate MPI launcher. For MPICH, the following will
+run x.inp on 2 MPI ranks
+
+    mpirun -n 2 /path/to/build/dir/chronusq x.inp
