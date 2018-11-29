@@ -167,7 +167,7 @@ will be listed here:
   <tr>
     <td> EIGEN3_ROOT </td>
     <td> Location of (non standard) Eigen3 installation </td>
-    <td> -DEIGEN3_ROOT=$HOME/local/include/eigen3
+    <td> -DEIGEN3_ROOT=$HOME/local/include/eigen3 </td>
   </tr>
   <tr>
     <td> HDF5_ROOT </td>
