@@ -1,5 +1,5 @@
 ## Single Point SCF Calculation
-Water - Restricted B3LYP with the cc-pVTZ basis using 4 OpenMP threads and 256MB of memory.
+*Water* - Restricted B3LYP with the cc-pVTZ basis using 4 OpenMP threads and 256MB of memory.
 ```
 [Molecule]
 charge = 0
@@ -24,7 +24,7 @@ mem = 256MB
 <br><br>
 
 ## Real-time Time-dependent (RT-TDHF/TDDFT) Calculation
-Triplet O<sub>2</sub> - Unrestricted Hartree-Fock with the 6-31g(d) basis. Total time propagation time is 1.0 a.u. with a 0.05 a.u. time step for integration. An Electric field delta kick with a 0.001 a.u strength is applied on the `y` cartesian axis at time 0.
+*Triplet O<sub>2</sub>* - Unrestricted Hartree-Fock with the 6-31g(d) basis. Total time propagation time is 1.0 a.u. with a 0.05 a.u. time step for integration. An Electric field delta kick with a 0.001 a.u strength is applied on the `y` cartesian axis at time 0.
 ```
 [Molecule]
 charge = 0
@@ -50,7 +50,7 @@ FIELD:
 <br><br>
 
 ## Linear Response (LR-TDHF/TDDFT) Calculation
-Water - Restricted LSDA with a cc-pVDZ basis. Linear response TDDFT iteratively solves for the first 10 excited eigenroots.
+*Water* - Restricted LSDA with a cc-pVDZ basis. Linear response TDDFT iteratively solves for the first 10 excited eigenroots.
 ```
 [Molecule]
 charge = 0
@@ -77,7 +77,7 @@ basis = cc-pVDZ
 <br><br>
 
 ## Relativistic SCF using the eXact 2-Component Method (X2C)
-Methanol - X2C Hartree Fock (Complex) with a minimal STO-3G basis. Relativistic effects are included variatonally in the 1-electron Hamiltonian.
+*Methanol* - X2C Hartree Fock (Complex) with a minimal STO-3G basis. Relativistic effects are included variatonally in the 1-electron Hamiltonian.
 ```
 [Molecule]
 charge = 0
@@ -101,7 +101,7 @@ basis = sto-3g
 ```
 
 ## SCF in a Uniform Static Magnetic Field
-Stretched H<sub>2</sub> - Generalized Hartree-Fock (Complex) using GIAO integrals with a minimal STO-3G basis
+*Stretched H<sub>2</sub>* - Generalized Hartree-Fock (Complex) using GIAO integrals from a minimal STO-3G basis. A random guess was used for the SCF, and a large uniform magnetic field (0.1 a.u.) was applied in the `-z` direction.
 ```
 [Molecule]
 charge = 0
@@ -116,7 +116,6 @@ job = SCF
 
 [SCF]
 guess = random
-incfock = false
 field = Magnetic 0.0 0.0 -0.1
 
 [BASIS]
