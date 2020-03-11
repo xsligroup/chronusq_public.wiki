@@ -32,6 +32,13 @@ geometry, (approxmiate) spin multiplicity, etc. The `MOLECULE` section is
 a required section for all ChronusQ jobs and has the following required
 keywords:
 
+| Keyword | Type | Description |
+| ------ | ------ | ----------- |
+| `CHARGE` | Signed Integer | Overall molecular charge (in electrons) |
+| `MULT` | Unsigned Integer | Approximate spin multiplicity |
+| `GEOM` | Multiline String | Geometry Specification (in Angstroms) |
+
+<!--
 <table>
    <tr>
      <th> Keyword </th> 
@@ -54,7 +61,7 @@ keywords:
      <td> Geometry Specification (in Angstroms)  </td>
    </tr>
 </table>
-
+-->
 <br>
 Example molecular specification
 
