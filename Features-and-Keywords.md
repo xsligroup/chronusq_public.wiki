@@ -38,30 +38,7 @@ keywords:
 | `MULT` | Unsigned Integer | Approximate spin multiplicity |
 | `GEOM` | Multiline String | Geometry Specification (in Angstroms) |
 
-<!--
-<table>
-   <tr>
-     <th> Keyword </th> 
-     <th> Type </th>
-     <th> Description </th> 
-   </tr>
-   <tr>
-     <td> CHARGE </td>
-     <td> Signed Integer </td>
-     <td> Overall molecular charge (in electrons) </td>
-   </tr>
-   <tr>
-     <td> MULT </td>
-     <td> Unsigned Integer </td>
-     <td> Approximate spin multiplicity  </td>
-   </tr>
-   <tr>
-     <td> GEOM </td>
-     <td> Multiline String </td>
-     <td> Geometry Specification (in Angstroms)  </td>
-   </tr>
-</table>
--->
+
 <br>
 Example molecular specification
 
