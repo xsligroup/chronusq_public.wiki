@@ -218,6 +218,37 @@ will be listed here:
 <br>
 <br>
 
+## Compiling on Mac
+
+*Temporary*: Checkout the mac_fix branch.
+
+### Mac environment
+
+You will need a version of `HDF5`, `gfortran`, `Eigen3`, and `libomp` in addition to the clang compiler on Mac. Depending on the method you used to install these, you may need to add the library directories to `LIBRARY_PATH` for successful linking. (e.g. if you get an error such as `ld: library not found for -lomp` you need to add the path to `libomp.a` to your `LIBRARY_PATH`)
+
+These instructions have been validated using HDF5 1.10.6, gcc 9.3.0 (for gfortran - the package is called `gcc9`), eigen3 3.3.7, and libomp 9.0.1 installed from the [MacPorts package management system](https://www.macports.org/)
+
+### Mac CMake commands
+
+The following provides an example of the CMake commands necessary to build on Mac using the packages noted above:
+
+```
+cmake \
+      -DCMAKE_C_COMPILER=clang\
+      -DCMAKE_CXX_COMPILER=clang++\
+      -DCMAKE_Fortran_COMPILER=gfortran-mp-9\
+      -DEIGEN3_INCLUDE_DIR=/opt/local/include/eigen3\
+      -DCMAKE_BUILD_TYPE=Release\
+      -DCMAKE_CXX_FLAGS="-O3"\
+      -DOPENBLAS_TARGET=SANDYBRIDGE\
+      -DOpenMP_CXX_FLAGS="-I/opt/local/include/libomp -Xpreprocessor -fopenmp"\
+      ..
+```
+
+Note that `OPENBLAS_TARGET` must be `SANDYBRIDGE` even if your processor supports a Haswell or greater instruction set. We do not know why this is at this point.
+
+The `/opt/local` paths are the include directories for the MacPorts installed software.
+
 ## Invocation
 
 The invocation of ChronusQ is simple once compilation is completed:
