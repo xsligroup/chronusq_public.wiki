@@ -220,8 +220,6 @@ will be listed here:
 
 ## Compiling on Mac
 
-*Temporary*: Checkout the mac_fix branch.
-
 ### Mac environment
 
 You will need a version of `HDF5`, `gfortran`, `Eigen3`, and `libomp` in addition to the clang compiler on Mac. Depending on the method you used to install these, you may need to add the library directories to `LIBRARY_PATH` for successful linking. (e.g. if you get an error such as `ld: library not found for -lomp` you need to add the path to `libomp.a` to your `LIBRARY_PATH`)
@@ -241,6 +239,7 @@ cmake \
       -DCMAKE_BUILD_TYPE=Release\
       -DCMAKE_CXX_FLAGS="-O3"\
       -DOPENBLAS_TARGET=SANDYBRIDGE\
+      -DCQ_EXTERNAL_OPENMP=On\
       -DOpenMP_CXX_FLAGS="-I/opt/local/include/libomp -Xpreprocessor -fopenmp"\
       ..
 ```
