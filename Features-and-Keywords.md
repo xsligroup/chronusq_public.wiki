@@ -55,23 +55,18 @@ Example molecular specification
 ## The `BASIS` Section
 
 The `BASIS` section handles the basis set specification for the ChronusQ job. The `BASIS`
-section is a required section for all ChronusQ jobs and has the following required
-keywords
-<table>
-   <tr>
-     <th> Keyword </th> 
-     <th> Type </th>
-     <th> Description </th> 
-   </tr>
-   <tr>
-     <td> BASIS </td>
-     <td> String </td>
-     <td> Basis set keyword </td>
-   </tr>
-</table>
+section is a required section for all ChronusQ jobs and must include either the `BASIS` keyword or the
+`DEFINEBASIS` and `BASISDEF` keyword pair.
 
-Currently, ChronusQ only supports basis specifications through keywords. Further, it is not currently possible
-to specify multiple basis sets for different atoms. If either of these features are important for your usage of ChronusQ, please open a GitHub issue.
+| Keyword | Type | Description |
+| ------ | ------ | ----------- |
+| `BASIS` | String | Basis set keyword or path |
+| `DEFINEBASIS` | Boolean | Whether or not to read the basis definition from the input file |
+| `BASISDEF` | Multiline string | Definition of a basis in Gaussian94 format |
+
+The `BASIS` keyword may specify a supported basis set (see below) or a path to a file containing a Gaussian94 formatted basis set defintion. Note that when specifying a path rather than a keyword, the path is case sensitive.
+Currently, it is not possible
+to specify multiple basis sets for different atoms. If this feature is important for your usage of ChronusQ, please [open an issue](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues).
 
 The list of supported basis sets (9/2/2017):
   - Pople Basis Sets:
