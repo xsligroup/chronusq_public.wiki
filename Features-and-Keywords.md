@@ -64,9 +64,8 @@ section is a required section for all ChronusQ jobs and must include either the 
 | `DEFINEBASIS` | Boolean | Whether or not to read the basis definition from the input file |
 | `BASISDEF` | Multiline string | Definition of a basis in Gaussian94 format |
 
-The `BASIS` keyword may specify a supported basis set (see below) or a path to a file containing a Gaussian94 formatted basis set defintion. Note that when specifying a path rather than a keyword, the path is case sensitive.
-Currently, it is not possible
-to specify multiple basis sets for different atoms. If this feature is important for your usage of ChronusQ, please [open an issue](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues).
+The `BASIS` keyword may specify a supported basis set (see below) or a path to a file containing a Gaussian94 formatted basis set definition. Note that when specifying a path rather than a keyword, the path is case sensitive.
+Currently, multiple basis sets cannot be used for the same atom type. If this feature is important for your usage of ChronusQ, please [open an issue](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues).
 
 The list of supported basis sets (9/2/2017):
   - Pople Basis Sets:
