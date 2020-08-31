@@ -36,8 +36,19 @@ keywords:
 | ------ | ------ | ----------- |
 | `CHARGE` | Signed Integer | Overall molecular charge (in electrons) |
 | `MULT` | Unsigned Integer | Approximate spin multiplicity |
-| `GEOM` | Multiline String | Geometry Specification (in Angstroms) |
+| `READGEOM` | String | Location of geometry specification (see `MOLECULE.READGEOM` section below) |
+| `GEOM` | Multiline String | Geometry specification from input file (in Angstroms) |
 
+### The `MOLECULE.READGEOM` Keyword
+
+ChronusQ currently supports two locations for geometry specification: the ChronusQ input and a Gaussian fchk file
+
+  - `INPUTFILE`: Geometry specification in ChronusQ input file (see example below)
+    - This is the default in ChronusQ.
+    - The `GEOM` keyword must also be specified.
+  - `FCHK`: Geometry specification in fhck file from the Gaussian software package
+    - The `GEOM` keyword will be ignored.
+    - Atoms are assumed to be the default isotope.
 
 <br>
 Example molecular specification
@@ -310,10 +321,15 @@ optimization. The `SCF` section takes the following keywords
 
 ### The `SCF.GUESS` Keyword
 
-ChronusQ supports several, commonly used guess types for SCF wave functions. As of 9/4/2017, these choices are
+ChronusQ supports several, commonly used guess types for SCF wave functions. As of 8/31/2020, these choices are
   - CORE: The initial Fock matrix is taken to be the core hamiltonian (i.e. 1PDM = 0).
   - SAD: The initial 1PDM is taken to be the Kronecker product of the atomic 1PDM's.
   - RANDOM: Gaussian random noise is added to the core Hamiltonian for the initial Fock matrix (useful for 2-Component SCF)
+  - READMO: Read MO coefficients from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
+  - READDEN: Read 1PDM from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
+  - FCHKMO: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and the recommended Gaussian IOp per basis set is given below.
+          
+          *  For Dunning correlation-consistant basis sets (e.g., cc-pVDZ): IOp(3/60=-1) 
 
 <br>
 
