@@ -315,6 +315,12 @@ optimization. The `SCF` section takes the following keywords
      <td> Perform the SCF in the presence of a Field. See notes on the FIELD keyword below. </td>
      <td> None </td>
    </tr>
+   <tr>
+     <td> ALG </td>
+     <td> String </td>
+     <td> Algorithm for SCF. See notes on the ALG keyword below. </td>
+     <td> CONVENTIONAL </td>
+   </tr>
 </table>
 
 <br><br>
@@ -351,6 +357,15 @@ one would specify
     Field = Magnetic 0. 0.01 0.
 
 **Note: Currently, ChronusQ only supports Electric/Magnetic Dipole fields for the SCF.**
+
+<br>
+
+### The `SCF.ALG` Keyword
+
+ChronusQ supports several types of SCF algorithm options. As of 8/31/2020, these choices are
+  - CONVENTIONAL: 
+  - NR: 
+  - SKIP: Skips the SCF cycles completely. Useful for analyzing the quality of an SCF guess or for saving time when a post-SCF treatment is desired. 
 
 <br><br><br>
 
