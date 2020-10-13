@@ -1,26 +1,41 @@
-# Welcome to the Chronus Quantum (ChronusQ) Wiki!
+<!-- --- title: Overview and Features --> 
 
-This wiki contains information pertinent to the compilation, invocation and
-feature develop of the Chronus Quantum (ChronusQ) software package. ChronusQ
-is a high-performance computational chemistry software package with a strong 
-emphasis on explicitly time-dependent and post-SCF quantum mechanical methods.
+# Welcome to the documentation for Chronus Quantum!
+<div align="center">
+<img src="uploads/82cb03b3eaff8592f8a05694e6df94a1/cq_logo.png" alt="cq_logo" width="300" class="center"/>
+</div>
+<div align="justify">
+Chronus Quantum is an <i>ab initio</i> computational chemistry software package that focuses on explicitly time-dependent and unconventional post-SCF quantum mechanical methods. Here you can learn about all of the features that are publicly supported, as well as more technical information, such as how to compile and run the program.
+</div>
 
-**Note: As of 9/1/2017, ChronusQ has been completely rewritten and replaced with**
-**an improved git repository. As of this date, there will be no focus on backwards**
-**compatibility with previous versions. We thank you for your patience as we add**
-**functionality back to this new development stream.**
+## Get the code
 
-## Wiki Organization:
-- [Compilation / Invocation](Compilation and Invocation)
-- [Features / Keywords](Features and Keywords)
-- [Examples](Examples)
+There are two main ways to start using Chronus Quantum:
+1. Build from [source code](https://urania.chem.washington.edu/chronusq/chronusq_public)
+2. Docker image (Coming Soon!)
 
-<br><br><br>
+More detailed information on building Chronus Quantum can be found in the [**Getting ChronusQ**](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/compilation) section
 
-## Citing ChronusQ
+## Features
 
-In any publication that involve calculations performed by the Chronus Quantum (ChronusQ)
-software package, please use the following BibTeX entries
+Highlighted features include:
+
+- Restricted, Unrestricted, and Generalized Hartree-Fock (HF) and Density Functional Theory (DFT) wavefunctions
+- Relativistic calculations with the Exact Two Component (X2C) approach
+- Hamiltonians including various electric or magnetic fields using gauge-including atomic orbitals
+- Real-time electronic dynamics (RT-TDHF/TDDFT)
+- Response theory calculations (LR-TDHF/TDDFT)
+- High-performance design employing SMP and MPI parallelism
+
+For more features, visit the "Input Sections" section of this wiki!
+
+## Examples
+
+Example input and relevant output from ChronusQ calculations may be found in the [**Examples**](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/examples/sections) section of this wiki
+
+## Citations
+
+In any publication that involve calculations performed by the Chronus Quantum (ChronusQ) software package, please use the following BibTeX entries.
 
 ```
 @article{Li2019_e1436,                                                          
