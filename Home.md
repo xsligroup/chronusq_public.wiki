@@ -47,13 +47,17 @@ In any publication that involve calculations performed by the Chronus Quantum (C
   publisher={Wiley Online Library}                                              
 }                                                                               
                                                                                 
-@misc{chronusq_beta,                                                            
-  author = {Xiaosong Li and David Williams-Young and Edward F. Valeev           
-    and Alessio Petrone  and Shichao Sun and Torin Stetina                      
-    and Andrew Wildman and Joshua Goings and Joesph Kasper                      
-    and Feizhi Ding and Patrick Lestrange and Hongbin Liu},                     
-  title = {{C}hronus {Q}uantum, Beta Version},                                  
+@misc{chronusq_beta,                             
+  title={{C}hronus {Q}uantum, Beta Version},  
+  author={Xiaosong Li and David Williams-Young and Edward Valeev
+    and Eugene DePrince III and Sharon Hammes-Schiffer
+    and Qiming Sun and Alessio Petrone and Andrew Wildman
+    and Hang Hu and Tianyuan Zhang and Torin Stetina 
+    and Adam Grofe and Brandon Cooper and Chad Hoyer
+    and Hongbin Liu and Joshua Goings and Lauren Koulias
+    and Lixin Lu and Luning Zhao and Shichao Sun 
+    and Xiaolin Liu},                                      
   note = {\url{http://www.chronusquantum.org}},                                 
   year = {2020}                                                                 
-}  
+}    
 ```
