@@ -33,6 +33,10 @@ For more features, visit the "Input Sections" section of this wiki!
 
 Example input and relevant output from ChronusQ calculations may be found in the [**Examples**](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/examples/sections) section of this wiki
 
+## Help
+
+For help using Chronus Quantum, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this form](https://forms.gle/nXefR4B7Dbs9tVHk7).
+
 ## Citations
 
 In any publication that involve calculations performed by the Chronus Quantum (ChronusQ) software package, please use the following BibTeX entries.
