@@ -2,6 +2,10 @@
 
 [[_TOC_]]
 
+#### More questions?
+
+If you have a question about Chronus Quantum that is not answered here, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this form](https://forms.gle/nXefR4B7Dbs9tVHk7).
+
 #### Why isn't ChronusQ accepting my geometry input?
 
 The most common issue with this (and all multi-line string sections) is that one or more of the data lines aren't indented from the keyword line. For example, this molecular geometry input will successfully parse in ChronusQ:
