@@ -35,7 +35,7 @@ Example input and relevant output from ChronusQ calculations may be found in the
 
 ## Help
 
-For help using Chronus Quantum, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this form](https://forms.gle/nXefR4B7Dbs9tVHk7).
+For help using Chronus Quantum, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this link](https://join.slack.com/t/chronusq/shared_invite/zt-iaazekuf-WKFw45e4oxOp439Cn3wcEg). If this link is not working, please contact ligroup at uw dot edu.
 
 ## Citations
 
