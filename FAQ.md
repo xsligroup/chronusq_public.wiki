@@ -4,7 +4,7 @@
 
 #### More questions?
 
-If you have a question about Chronus Quantum that is not answered here, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this form](https://forms.gle/nXefR4B7Dbs9tVHk7).
+If you have a question about Chronus Quantum that is not answered here, ask on the [ChronusQ Slack workspace](https://chronusq.slack.com)! If you are not yet part of the workspace, you can get an invitation from [this link](https://join.slack.com/t/chronusq/shared_invite/zt-iaazekuf-WKFw45e4oxOp439Cn3wcEg). If this link is not working, please contact ligroup at uw dot edu.
 
 #### Why isn't ChronusQ accepting my geometry input?
 
