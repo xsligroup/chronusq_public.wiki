@@ -16,7 +16,7 @@ required for response jobs (`QM.JOB = RESP`) and takes the following optional ke
 | `DOFULL` | Boolean | Whether or not to do the "full" problem, i.e. with (Sca)LAPACK. Implies FULLMAT if true | `TRUE` |
 | `FULLMAT` | Boolean | Whether or not to build the full propagator in memory | `TRUE` | 
 | `NROOTS` | Integer | Number of desired roots for a RESIDUE job (see RESP.TYPE keyword). Only used if `DOFULL=FALSE` | $`3`$ |
-| `DEMIN` | Double precision float | Minimum energy for a RESIDUE job (see RESP.TYPE keyword). Only used if DOFULL=FALSE | $`0.0`$ |
+| `DEMIN` | Double precision float | Minimum energy (in a.u.) for a RESIDUE job (see RESP.TYPE keyword). Only used if DOFULL=FALSE | $`0.0`$ |
 | `MAXITER` | Integer | Maximum number of iterations for iterative response job | $`500`$ |
 | `AOPS` | String | Output observable operators | `ALLOPS` |
 | `BOPS` | String | Input perturbation operators | `EDL` |
