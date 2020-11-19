@@ -32,15 +32,17 @@ To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] sect
 
 ## Keywords
 
-| Keyword | Type | Description | Default |
-| ------- | ---- | ----------- | ------- |
-| `TYPE` | String | A specific Coupled-cluster method | `CCSD` |
-| `USEDIIS` | Bool | Use DIIS in CC iterations or not | `TRUE` |
-| `NDIIS` | Integer | Number of DIIS vectors kept | $8$ |
-| `ETOL` | Double precision float | Criterion of energy convergence in CC iterations | $`10^{-8}`$ |
-| `TTOL` | Double precision float | Criterion of amplitude convergence in CC iterations | $`10^{-6}`$ |
-| `MAXITER` | Integer | Maximum number of CC iterations | `1000` |
-| `NTHREADS` | Integer | Total number of threads used in CC iterations | `4` |
+| Keyword | Type | Description | Default |Required? |
+| ------- | ---- | ----------- | ------- |--------- |
+| `TYPE` | String | A specific Coupled-cluster method | `CCSD` | Yes |
+| `USEDIIS` | Bool | Use DIIS in CC iterations or not | `TRUE` | No |
+| `NDIIS` | Integer | Number of DIIS vectors kept | $8$ | No |
+| `ETOL` | Double precision float | Criterion of energy convergence in CC iterations | $`10^{-8}`$ | No |
+| `TTOL` | Double precision float | Criterion of amplitude convergence in CC iterations | $`10^{-6}`$ | No |
+| `MAXITER` | Integer | Maximum number of CC iterations | `1000` | No |
+| `NTHREADS` | Integer | Total number of threads used in CC iterations | `4` | No |
+
+
 ### The `TYPE` Keyword
 
 ChronusQ currently only supports Coupled-cluster of singles and doubles(CCSD):
