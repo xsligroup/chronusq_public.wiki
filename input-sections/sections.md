@@ -10,3 +10,4 @@
 - [RT](input-sections/rt): Options to control real time electron dynamics procedure
 - [Response](input-sections/response): Options to control response theory procedures
 - [Misc](input-sections/misc): Options to specify computational model (parallelism, memory)
+- [CC](input-sections/CC): Options to control Coupled-cluster calculations
