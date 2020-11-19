@@ -36,7 +36,7 @@ To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] sect
 | ------- | ---- | ----------- | ------- |--------- |
 | `TYPE` | String | A specific Coupled-cluster method | `CCSD` | Yes |
 | `USEDIIS` | Bool | Use DIIS in CC iterations or not | `TRUE` | No |
-| `NDIIS` | Integer | Number of DIIS vectors kept | $8$ | No |
+| `NDIIS` | Integer | Number of DIIS vectors kept | 8 | No |
 | `ETOL` | Double precision float | Criterion of energy convergence in CC iterations | $`10^{-8}`$ | No |
 | `TTOL` | Double precision float | Criterion of amplitude convergence in CC iterations | $`10^{-6}`$ | No |
 | `MAXITER` | Integer | Maximum number of CC iterations | `1000` | No |
