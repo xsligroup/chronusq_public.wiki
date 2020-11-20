@@ -62,12 +62,6 @@ job = CC
 TYPE = CCSD
 NTHREADS = 24
 
-[BASIS]
-basis = sto-3g
-
-[SCF]
-INCFOCK = off
-
 [INTS]
 ALG = INCORE
 ```
@@ -82,12 +76,6 @@ job = CC
 [CC]
 TYPE = CCSD
 NTHREADS = 24
-
-[BASIS]
-basis = sto-3g
-
-[SCF]
-INCFOCK = off
 
 [INTS]
 ALG = INCORE
