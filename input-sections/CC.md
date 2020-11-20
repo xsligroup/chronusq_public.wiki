@@ -39,7 +39,7 @@ To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] sect
 | `ETOL` | Double precision float | Criterion of energy convergence in CC iterations | $`10^{-8}`$ | No |
 | `TTOL` | Double precision float | Criterion of amplitude convergence in CC iterations | $`10^{-6}`$ | No |
 | `MAXITER` | Integer | Maximum number of CC iterations | `1000` | No |
-| `NTHREADS` | Integer | Total number of threads used by MADNESS | `4` | No |
+| `NTHREADS` | Integer | Total number of threads used by MADNESS | `MISC.NSMP` | No |
 
 
 ### The `TYPE` Keyword
