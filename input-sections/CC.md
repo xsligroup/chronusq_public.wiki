@@ -4,7 +4,7 @@
 
 ## Details
 
-The `CC` section handles parameters for GHF/X2C-CCSD calculations. To use CC code, Chronusq must be compiled with TiledArray[1]. Currently, only gcc compiler with mpi was tested. Suppose you have gcc-compiled libint2 at ~/libint2 and all the prerequisites, the following commands show how to compile CQ with TiledArray.
+The `CC` section handles parameters for GHF/X2C-CCSD calculations. To use CC code, Chronusq must be compiled with TiledArray[1]. Currently, only the GCC compiler with mpi was tested. If you have all the prerequisites, the following commands show how to compile CQ with TiledArray. 
 
 ```
 git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
@@ -18,7 +18,6 @@ cmake \
       -DCMAKE_C_COMPILER=mpicc\
       -DCMAKE_Fortran_COMPILER=mpif90\
       -DCMAKE_BUILD_TYPE=Release\
-      -DLibint2_ROOT=~/libint2\
       ..
 make -j 12
 ```
