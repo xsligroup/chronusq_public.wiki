@@ -39,15 +39,11 @@ To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] sect
 | `ETOL` | Double precision float | Criterion of energy convergence in CC iterations | $`10^{-8}`$ | No |
 | `TTOL` | Double precision float | Criterion of amplitude convergence in CC iterations | $`10^{-6}`$ | No |
 | `MAXITER` | Integer | Maximum number of CC iterations | `1000` | No |
-| `NTHREADS` | Integer | Total number of threads used by MADNESS | `MISC.NSMP` | No |
 
 
 ### The `TYPE` Keyword
 
 ChronusQ currently only supports Coupled-cluster of singles and doubles(CCSD):
-
-### The `NTHREADS` Keyword
-NTHREADS is the total number of threads used by MADNESS[2], MADNESS runtime will use NTHREADS-1 threads. 
 
 ## Example
 
@@ -60,7 +56,6 @@ job = CC
 
 [CC]
 TYPE = CCSD
-NTHREADS = 24
 
 [INTS]
 ALG = INCORE
@@ -75,7 +70,6 @@ job = CC
 
 [CC]
 TYPE = CCSD
-NTHREADS = 24
 
 [INTS]
 ALG = INCORE
