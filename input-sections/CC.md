@@ -4,30 +4,30 @@
 
 ## Details
 
-The `CC` section handles parameters for GHF/X2C-CCSD calculations. To use CC code, Chronusq must be compiled with TiledArray[1]. Currently, only the GCC compiler with mpi was tested. If you have all the prerequisites, the following commands show how to compile CQ with TiledArray. 
+The `CC` section handles parameters for coupled cluster (CC) calculations. This is a required section for coupled cluster jobs. Currently, only two-component wavefunctions (GHF/X2CHF) with the singles and doubles approximation are implemented.
+
+To run a GHF/X2C-CCSD calculation, `Job = CC` must be specified in the `[QM]` section and `ALG = INCORE` must be set in the `[INTS]` section.
+
+## Compilation notes
+
+To use CC code, ChronusQ must be compiled with TiledArray[1]. Currently, only the GCC compiler with MPICH is tested. There is a known issue trying to use the Intel compilers - work is underway to resolve this issue. If you have all the prerequisites, the following commands show how to compile ChronusQ with TiledArray. 
 
 ```
 git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
 mkdir chronusq_public/build && cd chronusq_public/build
 cmake \
-      -DCMAKE_CXX_FLAGS="-O3"\
-      -DCQ_ENABLE_MPI=ON\
-      -DCQ_SCALAPACK_LIBRARIES="$SCALAPACK_LIBRARY_DIR/libscalapack.a"\
-      -DCQ_ENABLE_TA=ON\
-      -DCMAKE_CXX_COMPILER=mpicxx\
-      -DCMAKE_C_COMPILER=mpicc\
-      -DCMAKE_Fortran_COMPILER=mpif90\
-      -DCMAKE_BUILD_TYPE=Release\
+      -DCMAKE_CXX_FLAGS="-O3" \
+      -DCQ_ENABLE_MPI=ON \
+      -DCQ_ENABLE_TA=ON \
+      -DCMAKE_CXX_COMPILER=mpicxx \
+      -DCMAKE_C_COMPILER=mpicc \
+      -DCMAKE_Fortran_COMPILER=mpif90 \
+      -DCMAKE_BUILD_TYPE=Release \
       ..
 make -j 12
 ```
 
-To run tests:
-
-```
-make test
-```
-To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] section and "ALG = INCORE" must be set in the [INTS] section.
+If you need to point to a particular ScaLAPACK library, use the CMake variable `CQ_SCALAPACK_LIBRARIES` to point to the particular library file you wish to use. (e.g. `${HOME}/local/lib/libscalapack.a`)
 
 ## Keywords
 
@@ -43,36 +43,36 @@ To run a GHF/X2C-CCSD calculation, "job = CC" must be specified in the [QM] sect
 
 ### The `TYPE` Keyword
 
-ChronusQ currently only supports Coupled-cluster of singles and doubles(CCSD):
+ChronusQ currently only supports coupled cluster singles and doubles (`CCSD`).
 
-## Example
+## Examples
 
-### GHF_CCSD
-
-```
-[QM]
-reference = GHF
-job = CC
-
-[CC]
-TYPE = CCSD
-
-[INTS]
-ALG = INCORE
-```
-
-### X2C_CCSD
+### GHF CCSD
 
 ```
 [QM]
-reference = X2CHF
-job = CC
+Reference = GHF
+Job = CC
 
 [CC]
-TYPE = CCSD
+Type = CCSD
 
 [INTS]
-ALG = INCORE
+Alg = INCORE
+```
+
+### X2C CCSD
+
+```
+[QM]
+Reference = X2CHF
+Job = CC
+
+[CC]
+Type = CCSD
+
+[INTS]
+Alg = INCORE
 ```
 
 ## Citations
