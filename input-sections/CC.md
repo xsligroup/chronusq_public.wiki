@@ -10,7 +10,7 @@ To run a GHF/X2C-CCSD calculation, `Job = CC` must be specified in the `[QM]` se
 
 ## Compilation notes
 
-To use CC code, ChronusQ must be compiled with TiledArray[1]. Currently, only the GCC compiler with MPICH is tested. There is a known issue trying to use the Intel compilers - work is underway to resolve this issue. If you have all the prerequisites, the following commands show how to compile ChronusQ with TiledArray. 
+To use CC code, ChronusQ must be compiled with TiledArray.[^1] Currently, only the GCC compiler with MPICH is tested. There is a known issue trying to use the Intel compilers - work is underway to resolve this issue. If you have all the prerequisites, the following commands show how to compile ChronusQ with TiledArray. 
 
 ```
 git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
@@ -77,5 +77,4 @@ Alg = INCORE
 
 ## Citations
 
-[1] "TiledArray: A general-purpose scalable block-sparse tensor framework", Justus A. Calvin and Edward F. Valeev, https://github.com/valeevgroup/tiledarray
-[2] Multiresolution Adaptive Numerical Environment for Scientific Simulation, https://github.com/m-a-d-n-e-s-s/madness
+[^1]: "TiledArray: A general-purpose scalable block-sparse tensor framework", Justus A. Calvin and Edward F. Valeev, https://github.com/valeevgroup/tiledarray
