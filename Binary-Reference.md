@@ -123,6 +123,7 @@ The following datasets are available in the `RT` group. They are created during 
 ## The `CC` Group
 
 The following datasets are available in the `CC` group. They are created during the course of Coupled-cluster calculations. This group is populated in ChronusQ `CC` calculations. 
+
 | Dataset Name | Description | Dimension |
 | ------------ | ----------- | --------- |
 | `CORRELATION_ENERGY` | The CC correlation energy | $`1`$ |
