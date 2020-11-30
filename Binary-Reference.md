@@ -119,3 +119,11 @@ The following datasets are available in the `RT` group. They are created during 
 | `LEN_ELEC_DIPOLE_FIELD` | External electric dipole field in the length gauge at each step | $`\mathrm{NS},3`$ |
 | `TD_1PDM_<SPIN>` | Spin component of the time-dependent one particle density matrix in the AO basis at the last saved step | $`\mathrm{NB},\mathrm{NB}`$ |
 | `TD_1PDM_ORTHO_<SPIN>` | Spin component of the time-dependent one particle density matrix in the orthonormalized AO basis at the last saved step | $`\mathrm{NB},\mathrm{NB}`$ |
+
+## The `CC` Group
+
+The following datasets are available in the `CC` group. They are created during the course of Coupled-cluster calculations. This group is populated in ChronusQ `CC` calculations. 
+| Dataset Name | Description | Dimension |
+| ------------ | ----------- | --------- |
+| `CORRELATION_ENERGY` | The CC correlation energy | $`1`$ |
+| `T_NORM` | The norm of CC amplitudes | $`1`$  |
