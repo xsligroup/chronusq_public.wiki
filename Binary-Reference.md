@@ -127,3 +127,4 @@ The following datasets are available in the `CC` group. They are created during 
 | ------------ | ----------- | --------- |
 | `CORRELATION_ENERGY` | The CC correlation energy | $`1`$ |
 | `T_NORM` | The norm of CC amplitudes | $`1`$  |
+
