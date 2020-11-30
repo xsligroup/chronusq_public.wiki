@@ -19,6 +19,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [SCF](input-sections/scf) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [RT](input-sections/rt) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Response](input-sections/response) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [CC](input-sections/cc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Misc](input-sections/misc) <br>
 
 #### [FAQ](faq)
