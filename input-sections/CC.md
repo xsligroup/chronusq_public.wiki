@@ -77,6 +77,5 @@ Alg = INCORE
 
 ## Citations
 
-[1] "TiledArray: A general-purpose scalable block-sparse tensor framework", Justus A. Calvin and Edward F. Valeev, https://github.com/valeevgroup/tiledarray .
-
+[1] "TiledArray: A general-purpose scalable block-sparse tensor framework", Justus A. Calvin and Edward F. Valeev, https://github.com/valeevgroup/tiledarray
 [2] Multiresolution Adaptive Numerical Environment for Scientific Simulation, https://github.com/m-a-d-n-e-s-s/madness
