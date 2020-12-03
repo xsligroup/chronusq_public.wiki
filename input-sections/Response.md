@@ -4,7 +4,7 @@
 
 ## Details
 
-The `RESP` section handles job parameters for response calculations in ChronusQ. The `RESP` section is 
+The `RESP` section handles job parameters for response calculations in ChronusQ. It is strongly recommended to use a stable reference wave function for any 2-component response calculation. The `RESP` section is 
 required for response jobs (`QM.JOB = RESP`) and takes the following optional keywords
 
 ## Keywords
