@@ -14,7 +14,7 @@ docker pull -t uwligroup/chronusq:tag
 ```
 Once you successfully download the Chronus Quantum image, you can simply run it through:
 ```
-docker run -v local_dir:/home/chronusq input_file.inp
+docker run -v local_dir:/home/chronusq uwligroup/chronusq input_file.inp
 ```
 
 `-v` means mounting a local directory `local_dir` to `/home/chronusq` in the image. To specify a local directory, you can either substitute `local_dir` with a path or with `${PWD}` if `input_file.inp` is located in the same directory where you execute `docker run`. 
