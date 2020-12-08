@@ -15,7 +15,7 @@ If you need a specific version, use `-t` and specify a valid version tag:
 docker pull -t uwligroup/chronusq:tag
 ```
 
-To run the docker image, see [running ChronusQ](invocation#docker-image).
+To run the docker image, see [running ChronusQ](running-chronusq#docker-image).
 
 
 **Note that the ChronusQ Docker images are not compiled with MPI, so currently CCSD is disabled in those images.**
@@ -38,7 +38,7 @@ To install, you then run
 cmake --build . --target install
 ```
 
-To run ChronusQ after installation from source, see [running ChronusQ](invocation#compiled-from-source).
+To run ChronusQ after installation from source, see [running ChronusQ](running-chronusq#compiled-from-source).
 
 <br>
 
