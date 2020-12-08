@@ -32,12 +32,12 @@ Next, we decide the use the `6-31g(d)` Pople basis set in the `[BASIS]` section.
 
 Finally, we define the resources we want to use in the `[MISC]` section. Since this is a small system, we only use a single cpu core `nsmp = 1` and 100 megabytes of memory, `mem = 100 MB`. (By default 256 MB of memory is requested)
 
-Now we are ready to run this job using ChronusQ. For more details on the input file format please visit the [Input Sections wiki page](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/input-sections/overview).
+Now we are ready to run this job using ChronusQ. For more details on the input file format please visit the [Input Sections wiki page](input-sections/overview).
 <br/><br/>
 
 ## Running ChronusQ
 
-As explained in the [Running ChronusQ wiki page](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/invocation), we can run this job from in the command line with
+As explained in the [Running ChronusQ wiki page](invocation), we can run this job from in the command line with
 ```
 ./chronusq water.inp
 ```
