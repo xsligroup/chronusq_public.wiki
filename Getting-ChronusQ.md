@@ -17,6 +17,9 @@ docker pull -t uwligroup/chronusq:tag
 
 To run the docker image, see [running ChronusQ](invocation#docker-image).
 
+
+**Note that the ChronusQ Docker images are not compiled with MPI, so currently CCSD is disabled in those images.**
+
 <br>
 
 # Compilation from Source
