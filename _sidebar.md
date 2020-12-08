@@ -2,7 +2,7 @@
 
 <!--<br>-->
 
-#### [Getting ChronusQ](compilation)
+#### [Getting ChronusQ](Getting-ChronusQ)
 
 #### [Running ChronusQ](Running-ChronusQ)
 
