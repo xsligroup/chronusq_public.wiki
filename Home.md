@@ -31,7 +31,7 @@ For more features, visit the "Input Sections" section of this wiki!
 
 ## Examples
 
-Example input and relevant output from ChronusQ calculations may be found in the [**Examples**](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/examples/sections) section of this wiki
+Example input and relevant output from ChronusQ calculations may be found in the [**Examples**](examples/sections) section of this wiki
 
 ## Help
 
