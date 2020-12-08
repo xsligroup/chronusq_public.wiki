@@ -11,11 +11,11 @@ docker run -v <local_dir>:/home/chronusq uwligroup/chronusq <input_file>
 
 `-v` means mounting a local directory (`<local_dir>`) to `/home/chronusq` in the image. For example, if you had an input file named `input_file.inp` in a directory called "/home/myusername/test_cq", you would run:
 ```
-docker run -v /home/myusername/test_cq:/home/chronusq input_file.inp
+docker run -v /home/myusername/test_cq:/home/chronusq uwligroup/chronusq input_file.inp
 ```
-If you are running `docker run` in the _same_ directory as the input file, you can replace the local_dir with the current directory, simplifying the invocation to
+If you are running `docker run` in the _same_ directory as the input file, you can replace the `<local_dir>` with the current directory, simplifying the invocation to
 ```
-docker run -v ${PWD}:/home/chronusq input_file.inp
+docker run -v ${PWD}:/home/chronusq uwligroup/chronusq input_file.inp
 ```
 
 `-t` is available if you intend to execute docker images from a specific version.
