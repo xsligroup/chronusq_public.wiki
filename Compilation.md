@@ -1,8 +1,28 @@
-**Currently, the only way to use ChronusQ is to compile it manually. Work is in progress to provide precompiled versions for general use.**
-
 ## Table of Contents
 
 [[_TOC_]]
+
+## Precompiled Docker Image
+
+With [Docker Desktop](https://www.docker.com/get-started) installed on your local machine, you can pull the Chronusq Quantum images using: 
+```
+docker pull uwligroup/chronusq
+```
+If you need a specific version, use `-t` and specify a valid version tag:
+```
+docker pull -t uwligroup/chronusq:tag
+```
+Once you successfully download the Chronus Quantum image, you can simply run it through:
+```
+docker run -v local_dir:/home/chronusq input_file.inp
+```
+
+`-v` means mounting a local directory `local_dir` to `/home/chronusq` in the image. To specify a local directory, you can either substitute `local_dir` with a path or with `${PWD}` if `input_file.inp` is located in the same directory where you execute `docker run`. 
+
+`-t` is available if you intend to execute docker images from a specific version.
+
+**Note that the ChronusQ Docker images are not compiled with MPI, so currently CCSD is disabled in those images.**
+
 
 ## Quickstart
 
