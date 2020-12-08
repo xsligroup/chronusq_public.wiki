@@ -6,7 +6,7 @@ For our purposes, we will can use MOR in ChronusQ to compute the one-electron ab
 ```
 where $`{\boldsymbol \alpha}(\tilde{\omega})`$ is the dynamic polarizabilty tensor, and $`\tilde{\omega} = \omega + i \eta`$, where $`\eta`$ is a small positive damping factor to numerically converge resonant excitations.  
 
-Luckily, we can use a frequency dependent response (FDR) calculation to compute $`{\boldsymbol \alpha}(\tilde{\omega})`$, which is detailed in the example: [Frequency Dependent TDHF](https://urania.chem.washington.edu/awild/wiki-testing/-/wikis/examples/Frequency-Dependent-Response-TDHF). 
+Luckily, we can use a frequency dependent response (FDR) calculation to compute $`{\boldsymbol \alpha}(\tilde{\omega})`$, which is detailed in the example: [Frequency Dependent TDHF](examples/Frequency-Dependent-Response-TDHF). 
 
 ## Input
 The MOR absorption cross section job only requires a small modification to the input file in the Frequency dependent TDHF example. 
