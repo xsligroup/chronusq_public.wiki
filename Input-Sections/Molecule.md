@@ -45,6 +45,19 @@ ChronusQ currently supports reading geometry specification from a Gaussian forma
     - The `GEOM` keyword will be ignored.
     - Atoms are assumed to be the default isotope.
 
+### User-Specified Nuclear Charge
+
+When `READGEOM=INPUTFILE`, the user has the option of specifying atomic nuclear charges in the `GEOM` entry. This can be done by adding parentheses after the atomic symbol containing the nuclear charge value. Below is the example given in the `GEOM` Keyword section, but now one H atom has Z=0.5.
+
+```
+geom:
+  N        -0.00000    0.00000    0.00000
+  H(0.5)    1.01733   -0.06831   -0.01031
+  H        -0.31160   -0.66357    0.70776
+  H        -0.31160   -0.38951   -0.89427
+```
+ 
+
 ## Example
 
 ```
