@@ -14,7 +14,7 @@ The `INTS` section handles the specification of parameters relevant to the evalu
 | `SCHWARTZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
 | `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `CDRI_THRESHOLD` | Double precision float | Criterion for inclusion in Cholesky decomposition based RI | $`10^{-4}`$ |
-| `FINITE_NUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
+| `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
 
 ### The `ALG` Keyword
 
@@ -48,7 +48,7 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
 - `CHOLESKY`
   - Form an auxiliary basis on the fly from a Cholesky decomposition. The criterion for vectors that are kept by this method is given by the `CDRI_THRESHOLD` keyword.
 
-### The `FINITE_NUCLEI` Keyword
+### The `FINITENUCLEI` Keyword
 
 In some relativistic methods, (e.g. scalar-only relativistic corrections or the exact two component method) using point nuclei can introduce singularities in the working equations. In these cases, it is recommended to use finite, sharply peaked charge distributions. ChronusQ will use a Gaussian to approximate the charge distribution for atom $`X`$ according to the following formula:[^4]
 ```math
@@ -60,7 +60,7 @@ Where the exponent is given by
 ```
 and $`A_X`$ is the atomic mass of atom $`X`$.
 
-The options for `FINITE_NUCLEI` are
+The options for `FINITENUCLEI` are
 
 - `DEFAULT` (*Default*)
   - Chooses either point or finite nuclear charge distributions based on the Hamiltionian
