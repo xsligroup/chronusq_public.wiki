@@ -37,10 +37,7 @@ The `GUESS` keyword defines the method for producing the initial one-particle re
 2. `SAD`: Use the **S**uperposition of **A**tomic **D**ensities method
 3. `READMO`: Read MO coefficients from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
 4. `READDEN`: Read 1PDM from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
-5. `FCHKMO`: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and the recommended Gaussian IOp per basis set is given below.
-
-    - For Dunning correlation-consistant basis sets (e.g., cc-pVDZ): IOp(3/60=-1)
-
+5. `FCHKMO`: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and we recommend using the following Gaussian IOp: IOp(3/60=-1).
 
 ### The `FIELD` Keyword
 
