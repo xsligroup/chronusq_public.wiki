@@ -49,7 +49,7 @@ guess=readmo
 swapmo:
  2 3
 ```
-Note that the swaps are applied _sequentially_. That means that the following example will not change the orbital ordering. 
+Note that the swaps are applied _sequentially_. That means that the following example will result in the original orbital ordering. 
 ```
 [SCF]
 guess=readmo
