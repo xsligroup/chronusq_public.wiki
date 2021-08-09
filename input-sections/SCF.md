@@ -49,7 +49,15 @@ guess=readmo
 swapmo:
  2 3
 ```
-Note that the swaps are applied _sequentially_. For the unrestricted case, the beta MOs can also be swapped. Below is an example that swaps two sets of alpha MOs (denoted A) and one set of beta MOs (denoted B). If no indication of spin is used, alpha (denoted A) will be assumed.
+Note that the swaps are applied _sequentially_. That means that the following example will not change the orbital ordering. 
+```
+[SCF]
+guess=readmo
+swapmo:
+ 2 3
+ 2 3
+```
+For the unrestricted case, the beta MOs can also be swapped. Below is an example that swaps two sets of alpha MOs (denoted A) and one set of beta MOs (denoted B). If no indication of spin is used, alpha (denoted A) will be assumed.
 ```
 [SCF]
 guess=readmo
