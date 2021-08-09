@@ -28,6 +28,8 @@ optimization.
 | `DAMPPARAM` | Double precision float | Damping parameter | $`0.7`$ |
 | `DAMPERROR` | Double precision float | Energy difference after which to turn off Fock damping | $`10^{-3}`$ |
 | `PRINTMOS` | Boolean | Whether or not to print MO coefficients after SCF procedure | `FALSE` |
+| `SWAPMO` | Multiline string | Swap ordering of MOs for `SCF.GUESS=READMO` | None |
+
 
 
 ### The `GUESS` Keyword
@@ -39,7 +41,24 @@ The `GUESS` keyword defines the method for producing the initial one-particle re
 4. `READDEN`: Read 1PDM from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
 5. `FCHKMO`: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and we recommend using the following Gaussian IOp: IOp(3/60=-1).
 
-### The `FIELD` Keyword
+### The `SWAPMO` Keyword
+The `SWAPMO` keyword is an optional keyword to be used in conjunction with `SCF.GUESS=READMO`. It swaps the ordering of MOs, which can be useful when trying to converge to a specific state. Below is a basic example that swaps the ordering of MOs 2 and 3.
+```
+[SCF]
+guess=readmo
+swapmo:
+ 2 3
+```
+Note that the swaps are applied _sequentially_. For the unrestricted case, the beta MOs can also be swapped. Below is an example that swaps two sets of alpha MOs (denoted A) and one set of beta MOs (denoted B). If no indication of spin is used, alpha (denoted A) will be assumed.
+```
+[SCF]
+guess=readmo
+swapmo:
+ 2 3 A
+ 4 5 A
+ 2 3 B
+```
+
 
 ### The `ALG` Keyword
 The `ALG` keyword specifies the algorithm used for the SCF procedure. Currently `CONVENTIONAL` first-order optimization is the default. Second-order methods like Newton-Raphson will be implemented in the near future. Additionally, `SKIP` skips the SCF cycles completely. This can be useful for analyzing the quality of an SCF guess or for saving time when a post-SCF treatment is desired.
