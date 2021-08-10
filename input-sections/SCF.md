@@ -68,6 +68,13 @@ swapmo:
 ```
 
 
+### The `FIELD` Keyword
+The `FIELD` keyword specifies the static external field to be applied to the molecule. Currently, only electric or magnetic fields in the dipole approximation are supported. The format of the `FIELD` keyword is:
+```
+FIELD = FieldType Ix Iy Iz
+```
+where FieldType is one of `ELECTRIC` or `MAGNETIC`, and `Ix`/`Iy`/`Iz` are the intensities of the applied field in each cartesian direction in a.u.
+
 ### The `ALG` Keyword
 The `ALG` keyword specifies the algorithm used for the SCF procedure. Currently `CONVENTIONAL` first-order optimization is the default. Second-order methods like Newton-Raphson will be implemented in the near future. Additionally, `SKIP` skips the SCF cycles completely. This can be useful for analyzing the quality of an SCF guess or for saving time when a post-SCF treatment is desired.
 
