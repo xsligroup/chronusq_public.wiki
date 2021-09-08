@@ -13,8 +13,14 @@ The `INTS` section handles the specification of parameters relevant to the evalu
 | `ALG` | String | ERI contraction algorithm | `DIRECT` |
 | `SCHWARTZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
 | `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` |
-| `CDRI_THRESHOLD` | Double precision float | Criterion for inclusion in Cholesky decomposition based RI | $`10^{-4}`$ |
+| `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
+| `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
+| `SSSS` | Boolean | Include the SSSS Dirac-Coulumb terms in four-component calculation | `FALSE` |
+| `GAUNT` | Boolean | Include Gaunt terms in four-component calculation | `FALSE` |
+| `GAUGE` | Boolean | Include Gauge terms in four-component calculation  | `FALSE` |
+| `BREIT` | Boolean | `DC` + `GAUNT` + `GAUGE` | `FALSE` |
+| `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
 
 ### The `ALG` Keyword
 
@@ -68,6 +74,21 @@ The options for `FINITENUCLEI` are
   - Turns on finite nuclei
 - `FALSE`
   - Turns off finite nuclei
+
+### The `LIBCINT` Keyword
+
+Libcint library has native support to general contraction basis sets. It is also able to compute integrals necessary in four-component calculations.
+
+The options for `LIBCINT` are
+
+- `FALSE` (*Default*)
+  - Use libint library
+- `TRUE`
+  - Use libcint library
+
+### Four-component integral keywords
+
+`BARECOULOMB`, `DIRACCOULOMB`, `SSSS`, `GAUNT`, `GAUGE` and `BREIT`. See description in the `Keywords` section.
 
 ## Example
 
