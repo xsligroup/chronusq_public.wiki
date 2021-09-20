@@ -41,7 +41,7 @@ ChronusQ can accept a limited number of command line arguments following the inv
 | `-o` | Output file |
 | `-b` | Binary file |
 | `-z` | Old binary file to copy |
-| `-s` | Formatted checkpoint file |
+| `-s` | Scratch file |
 
 Using a combination of these flags, you can customize where you want any of your output to go. This can be particularly helpful if you want to redirect the binary file or output file to local scratch space on a cluster. For example:
 ```
