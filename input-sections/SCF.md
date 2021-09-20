@@ -38,7 +38,7 @@ The `GUESS` keyword defines the method for producing the initial one-particle re
 1. `CORE`: Use the 1PDM from the core Hamiltonian
 2. `SAD`: Use the **S**uperposition of **A**tomic **D**ensities method
 3. `READMO`: Read MO coefficients from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
-4. `READDEN`: Read 1PDM from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
+4. `READDEN`: Read 1PDM from ChronusQ restart file (specified with `-b`), old restart file (specified with `-z`), or scratch file (specified with `-s`). If restarting from 1PDM of different size or type, use `-s` to avoid errors with overwriting datasets of different size or type.
 5. `FCHKMO`: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and we recommend using the following Gaussian IOp: IOp(3/60=-1).
 
 ### The `SWAPMO` Keyword
