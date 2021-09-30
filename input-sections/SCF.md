@@ -27,7 +27,7 @@ optimization.
 | `DAMP` | Boolean | Whether to damp Fock matrix changes | `TRUE` |
 | `DAMPPARAM` | Double precision float | Damping parameter | $`0.7`$ |
 | `DAMPERROR` | Double precision float | Energy difference after which to turn off Fock damping | $`10^{-3}`$ |
-| `PRINTMOS` | Boolean | Whether or not to print MO coefficients after SCF procedure | `FALSE` |
+| `PRINTMOS` | Integer | Control printing of MO information after SCF procedure | $`0`$ |
 | `SWAPMO` | Multiline string | Swap ordering of MOs for `SCF.GUESS=READMO` | None |
 
 
@@ -82,6 +82,10 @@ The `ALG` keyword specifies the algorithm used for the SCF procedure. Currently 
 The `INCFOCK` keyword is a boolean that turns on the incremental Fock build algorithm. In short, and incremental Fock build uses the difference density between the current and last SCF step to screen which electron-repulsion integrals aren't necessary to compute for certain Fock matrix elements from the coulomb and exchange matrices, speeding up the Fock build timing.
 
 `NINCFOCK` then controls which SCF step the incremental Fock build procedure starts. The default is set to $`20`$ since smaller density differences offer the greatest speed-up.
+
+### The `PRINTMOS` Keyword
+The `PRINTMOS` Keyword controls the printing of MO information, which may include MO coefficients and the analysis of the angular momentum components of each MOs. The default is `0` - not print MO information. `1` - only print MO coefficients. `2` - only print analysis of angular momentum components of MOs. `3` - do both `1` and `2`.
+
 
 ### Extrapolation Keywords
 
