@@ -67,7 +67,7 @@ swapmo:
  2 3 B
 ```
 
-Note that for four-component calculations, the MO is ordered such that the first half of MOs are negative-energy, and the second half are electronic MOs. Thus, if one wants to swap between electronic MOs, an offset of total number of negative-energy MOs should be added.
+Note that for four-component calculations, the MO is ordered such that the first half of MOs are negative-energy, and the second half are normal electronic MOs. Thus, if one wants to swap between electronic MOs, an offset of total number of negative-energy MOs should be added.
    
 
 ### The `FIELD` Keyword
