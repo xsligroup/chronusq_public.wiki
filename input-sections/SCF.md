@@ -86,7 +86,12 @@ The `INCFOCK` keyword is a boolean that turns on the incremental Fock build algo
 `NINCFOCK` then controls which SCF step the incremental Fock build procedure starts. The default is set to $`20`$ since smaller density differences offer the greatest speed-up.
 
 ### The `PRINTMOS` Keyword
-The `PRINTMOS` Keyword controls the printing of MO information, which may include MO coefficients and the analysis of the angular momentum components of each MOs. The default is `0` - not print MO information. `1` - only print MO coefficients. `2` - only print analysis of angular momentum components of MOs. `3` - do both `1` and `2`.
+The `PRINTMOS` Keyword controls the printing of MO information, which may include MO coefficients and the analysis of the angular momentum components of each MOs. This value could be 
+
+- `0` ... not print MO information. 
+- `1` ... only print MO coefficients. 
+- `2` ... only print analysis of angular momentum components of MOs. 
+- `3` ... do both `1` and `2`.
 
 ### Extrapolation Keywords
 
