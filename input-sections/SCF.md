@@ -67,6 +67,8 @@ swapmo:
  2 3 B
 ```
 
+Note that for four-component calculations, the MO is ordered such that the first half of MOs are negative-energy, and the second half are electronic MOs. Thus, if one wants to swap between electronic MOs, an offset of total number of negative-energy MOs should be added.
+   
 
 ### The `FIELD` Keyword
 The `FIELD` keyword specifies the static external field to be applied to the molecule. Currently, only electric or magnetic fields in the dipole approximation are supported. The format of the `FIELD` keyword is:
@@ -85,7 +87,6 @@ The `INCFOCK` keyword is a boolean that turns on the incremental Fock build algo
 
 ### The `PRINTMOS` Keyword
 The `PRINTMOS` Keyword controls the printing of MO information, which may include MO coefficients and the analysis of the angular momentum components of each MOs. The default is `0` - not print MO information. `1` - only print MO coefficients. `2` - only print analysis of angular momentum components of MOs. `3` - do both `1` and `2`.
-
 
 ### Extrapolation Keywords
 
