@@ -19,6 +19,8 @@ The `RT` input section includes all specifications for real-time electron dynami
 | `SAVESTEP` | Integer | Number of steps between saving to the binary file | $`50`$ | No |
 | `RESTART` | Boolean | Whether or not to restart propagation from the binary file | `FALSE` | No |
 | `SCFFIELD` | Boolean | Whether or not to use the time independent field from the SCF calculation during the RT calculation | `TRUE` | No |
+| `PRINTLEVEL` | Integer | Amount of information printed during the RT run. Higher is more. | $`1`$ | No |
+| `ORBITALPOP` | Integer | Number of steps between projection of density on initial MOs. 0 is no projection | $`0`$ | No |
 
 ### The `INTALG` Keyword
 
