@@ -11,6 +11,7 @@ The `INTS` section handles the specification of parameters relevant to the evalu
 | Keyword | Type | Description | Default |
 | ------- | ---- | ----------- | ------- |
 | `ALG` | String | ERI contraction algorithm | `DIRECT` |
+| `TPITRANSALG` | String | TPI AO to MO transformation algorithm | `N6` |
 | `SCHWARTZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
 | `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
@@ -30,6 +31,11 @@ ChronusQ currently supports two types of ERI contraction algorithms:
   * This is the default in ChronusQ due to the negligible memory requirement and efficiency through screening. However, if the memory required to store the ERI tensor in core is readily available, the INCORE integral contraction will often be much more efficient
 * `INCORE`: In-Core ERI contraction
   * The integral contraction is performed in-core using optimized level-3 BLAS operations. The option is wildly memory intensive, but if the memory can be afforded, the option is highly efficient. If this option is chosen and there is not enough memory specified, the job will end and the amount of memory required for the ERI storage will be written to the log file.
+
+### The `TPITRANSALG` Keyword
+* `N6`: can be `INCORE` or `DIRECT`. 
+  * The first half transformation uses same functions to build Fock matrix in SingleSlater. In the case with `DIRECT` algorithm, Schwartz screening will be applied with transformation.
+* `N5`: currently only `INCORE` is implemented. 
 
 ### The `SCHWARTZ` Keyword
 
