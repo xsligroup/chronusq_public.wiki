@@ -30,6 +30,14 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
 | SCFGradConv  | Double precision float | Convergence threshold for orbital gradient during orbital rotation | $`10^{-4}`$| No|
 | HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
-
 | OsciStren  | integer | Compute oscillator strength among transitions of all states to first N number of states | 0 | No|
 | GenIVO | bool | Generate improved virtual orbitals if true | false | No|
+
+
+## Keywords related to correlation space specification
+
+## Keywords related to control CI diagonalization
+
+## Keywords related to control orbital rotations
+
+## Other Keywords
