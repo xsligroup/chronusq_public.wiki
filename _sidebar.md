@@ -20,7 +20,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [RT](input-sections/rt) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Response](input-sections/response) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [CC](input-sections/cc) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](input-sections/MCSCF) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](input-sections/mcscf) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Misc](input-sections/misc) <br>
 
 #### [FAQ](faq)
