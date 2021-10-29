@@ -17,12 +17,12 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | NActE   | Integer | Number of active electrons  | N/A | Yes|
 | RAS1MaxHole   | Integer | Maximum number of holes allowed in RAS1 | N/A | if RAS|
 | RAS3MaxElec   | Integer | Maximum number of electrons allowed in RAS1 | N/A | if RAS|
-| CASOrbital | integer(s) | CAS Orbitals ids | N/A| No|
-| RAS1Orbital | integer(s) | RAS1 orbitals ids | N/A | No|
-| RAS2Orbital | integer(s) | RAS2 orbitals ids | N/A | No|
-| RAS2Orbital | integer(s) | RAS3 orbitals ids | N/A | No|
-| INOrbital | integer(s) | Inactive core orbitals ids | N/A | No|
-| FVOrbital | integer(s) | frozen virtual orbitals ids | N/A | No|
+| CASOrbital | integer(s) | CAS Orbitals IDs | N/A| No|
+| RAS1Orbital | integer(s) | RAS1 orbitals IDs | N/A | No|
+| RAS2Orbital | integer(s) | RAS2 orbitals IDs | N/A | No|
+| RAS2Orbital | integer(s) | RAS3 orbitals IDs | N/A | No|
+| INOrbital | integer(s) | Inactive core orbitals IDs | N/A | No|
+| FVOrbital | integer(s) | frozen virtual orbitals IDs | N/A | No|
 | SwapMO    | Multiline string | Swap ordering of MOs before MCSCF computations | N/A | No |
 | CIDiagAlg  | String | Diagonalization algorithm to solve CI| FullMatrix | No|
 | MaxCIIter  | integer | Maximum number of CI iterations in Davidson | 128| No|
@@ -75,11 +75,12 @@ CASOrbital = 4,6, 9-12
 will results as:
 * inactive core orbitals (7 in total) as MO 1, 2, 3, 5, 7 ,8, 13
 * active space orbitals (6 in total) as MO 4, 6, 9, 10, 11, 12
-* frozen core orbitals as MO14, 15, 16, 17, 18, 19, 20. 
+* frozen core orbitals as MO 14, 15, 16, 17, 18, 19, 20. 
 
 ### The `SwapMO` Keyword
 
-Same as [SCF.SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword), but and it's been done before the MCSCF computations.
+Same as [SCF.SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword). Unlike SCF.SwapMO is doing swapping before SCF, MCSCF.SwapMO does swapping after SCF procedure but before MCSCF computations. 
+
 
 ## Keywords to control CI diagonalization
 
