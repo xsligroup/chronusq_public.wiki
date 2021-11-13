@@ -88,10 +88,18 @@ The `INCFOCK` keyword is a boolean that turns on the incremental Fock build algo
 ### The `PRINTMOS` Keyword
 The `PRINTMOS` Keyword controls the printing of MO information, which may include MO coefficients and the analysis of the angular momentum components of each MOs. This value could be 
 
-- `0` ... not print MO information. 
-- `1` ... only print MO coefficients. 
-- `2` ... only print analysis of angular momentum components of MOs. 
-- `3` ... do both `1` and `2`.
+|`printLevel`|print MO coefficient| Analysis of Angular Moment| Group Same Element of Atoms | Sum over Alpha and Beta|
+|------------|------------|------------|------------|------------|
+|`0`| :x: | :x: |:x: |:x: |
+|`1`| :white_check_mark: | :x: |:x: |:x: |
+|`2`| :x: | :white_check_mark: |:x: |:x: |
+|`3`| :white_check_mark: | :white_check_mark: |:x: |:x: |
+|`4`| :x: | :white_check_mark: |:white_check_mark: |:x: |
+|`5`| :white_check_mark: | :white_check_mark: |:white_check_mark: |:x: |
+|`6`| :x: | :white_check_mark: |:x: |:white_check_mark: |
+|`7`| :white_check_mark: | :white_check_mark: |:x: |:white_check_mark: |
+|`8`| :x: | :white_check_mark: |:white_check_mark: |:white_check_mark: |
+|`9`| :white_check_mark: | :white_check_mark: |:white_check_mark: |:white_check_mark: |
 
 ### Extrapolation Keywords
 
