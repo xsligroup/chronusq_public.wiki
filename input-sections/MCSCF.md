@@ -125,8 +125,34 @@ Whether to generate improved virtual orbitals after MCSCF completes. Virtual blo
 
 ## Example
    
-   Under construction :construction: ...
-   
+### CAS(3,8)-CI with solving lowest 6 roots
+```
+[MCSCF]
+JobType = CASCI
+NActO = 8
+NActE = 3
+NRoots = 6
+```
+### SA6-CAS(3,8)-SCF with state averaging on lowest 6 roots
+```
+[MCSCF]
+JobType = CASSCF
+NActO = 8
+NActE = 3
+NRoots = 6
+StateAverage = true
+```
+### RAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots
+```
+[MCSCF]
+JobType = RASSCF
+NActO = 8 8 10
+NActE = 3
+NRoots = 6
+RAS1MaxHole = 2
+RAS3MaxElec = 2
+CIDiagAlg = Davidson
+```
 ## Citations
 
    Under construction :construction: ...
