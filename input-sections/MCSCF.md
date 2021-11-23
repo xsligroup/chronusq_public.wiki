@@ -117,11 +117,11 @@ Use to scale Hessian diagonal elements when doing orbital rotation, and it's onl
 
 ### The `OsciStren` KeyWord
 
-Request oscillator strength calculations between computed CI states. Input is an integer `N`, and transitions of all states to the first `N` number of states will be computed.
+Request oscillator strength calculations between computed CI states. Input is an integer `N`, and transitions of all states to the first `N` number of states will be computed. **Currently only two component calculations are supported.**
 
 ### The `GenIVO` KeyWord
 
-Whether to generate improved virtual orbitals after MCSCF completes. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form a less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in a latter MRCI or RASCI calculations. **Currently only two component calculations are supported.**
+Whether to generate improved virtual orbitals after MCSCF completes. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form a less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in a latter MRCI or RASCI calculations. 
 
 ## Example
    
