@@ -154,5 +154,5 @@ RAS3MaxElec = 2
 CIDiagAlg = Davidson
 ```
 ## Citations
-
-   Under construction :construction: ...
+[^1]: Andrew J. Jenkins, Hongbin Liu, Joseph M. Kasper, Michael J. Frisch, and Xiaosong Li (2019). [Variational Relativistic Two-Component Complete-Active-Space Self-Consistent Field Method](https://pubs.acs.org/doi/10.1021/acs.jctc.9b00011) * Journal of Chemical Theory and Computation, 2019, 15, 5, 2974–2982.
+[^2]: Hang Hu, Andrew J. Jenkins, Hongbin Liu, Joseph M. Kasper, Michael J. Frisch, and Xiaosong Li (2020). [Relativistic Two-Component Multireference Configuration Interaction Method with Tunable Correlation Space](https://pubs.acs.org/doi/10.1021/acs.jctc.9b01290) * Journal of Chemical Theory and Computation, 2020, 16, 5, 2975–2984.
