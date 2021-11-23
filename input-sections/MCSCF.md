@@ -145,7 +145,7 @@ StateAverage = true
 ### RAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots
 ```
 [MCSCF]
-JobType = RASSCF
+JobType = RASCI
 NActO = 8 8 10
 NActE = 3
 NRoots = 6
