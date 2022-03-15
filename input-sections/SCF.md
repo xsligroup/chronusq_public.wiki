@@ -15,20 +15,26 @@ optimization.
 | ------- | ---- | ----------- | ------- |
 | `GUESS` | String | Initial guess for reference wave function | `SAD` |
 | `FIELD` | Multiline string | Static external field specification in which to perform optimization | None |
-| `ALG` | String | Algorithm for SCF procedure | `CONVENTIONAL` |
+| `ALG` | String | Algorithm for SCF procedure (e.g. NR, Conventional, Skip) | `CONVENTIONAL` |
 | `ENETOL` | Double precision float | Convergence tolerance for the change in total energy | $`10^{-10}`$ |
 | `DENTOL` | Double precision float | Convergence tolerance for the root-mean-squared change in the one particle density matrix | $`10^{-8}`$ |
+| `FDCTOL` | Double precision float | Convergence tolerance for Max(Gradient) | $`10^{-8}`$ |
 | `MAXITER` | Integer | Maximum number of SCF iterations | $`128`$ |
 | `INCFOCK` | Boolean | Whether or not to perform an incremental Fock build throughout the SCF for improved screening | `TRUE` if ERI formation is `DIRECT`; `FALSE` otherwise |
 | `NINCFOCK` | Integer | Number of SCF iterations after which to start the incremental Fock build | $`20`$ |
 | `EXTRAP` | Boolean | Whether to do extrapolation of Fock matrix with DIIS and damping | `TRUE` |
-| `DIIS` | Boolean | Whether to use direct inversion of the iterative subspace extrapolation (CDIIS specifically) | `TRUE` |
-| `NKEEP` | Integer | Number of previous iterations to track for DIIS | $`10`$ |
+| `DIIS` | Boolean | Whether to use direct inversion of the iterative subspace extrapolation | `TRUE` |
+|`DIISALG` | String | Algorithm for DIIS (e.g. CDIIS, EDIIS or CEDIIS) | CEDIIS|
+|`SWITCH` | Double precision float | Tolerance of Max(Gradient) to switch from EDIIS to CDIIS in CEDIIS | 0.05 |
+| `NKEEP` | Integer | Number of previous iterations to track for DIIS/SOSCF | $`10`$ |
 | `DAMP` | Boolean | Whether to damp Fock matrix changes | `TRUE` |
 | `DAMPPARAM` | Double precision float | Damping parameter | $`0.7`$ |
 | `DAMPERROR` | Double precision float | Energy difference after which to turn off Fock damping | $`10^{-3}`$ |
 | `PRINTMOS` | Integer | Control printing of MO information after SCF procedure | $`0`$ |
 | `SWAPMO` | Multiline string | Swap ordering of MOs for `SCF.GUESS=READMO` | None |
+| `NRAPPROX` | String | Which algorithm to approximate the Hessian (e.g. FULL, BFGS, SR1, GradDescent) | BFGS |
+| `NRTRUST` | Double precision float | Maximum displacement along search direction | 0.1 |
+| `NRLEVELSHIFT` | Double precision float | Amount to add to the diagonal Hessian | 0.0|
 
 
 
@@ -103,10 +109,11 @@ The `PRINTMOS` Keyword controls the printing of MO information, which may includ
 
 ### Extrapolation Keywords
 
-Currently, ChronusQ uses the commutator direct inversion of the iterative subspace, also known as CDIIS to perform extrapolations of future Fock matrices in the SCF procedure.[^1] The commutator used is $`[\mathbf{F}, \mathbf{P}]`$ where $`\mathbf{F}`$ is the Fock matrix and $`\mathbf{P}`$ is the 1PDM.
+Currently, ChronusQ uses the direct inversion of the iterative subspace, also known as CDIIS,[^1] along with energy DIIS (EDIIS)[^2] and the combination of both (CEDIIS),[^2] to perform extrapolations of future Fock matrices in the SCF procedure. The commutator used is $`[\mathbf{F}, \mathbf{P}]`$ where $`\mathbf{F}`$ is the Fock matrix and $`\mathbf{P}`$ is the 1PDM.
 
 #### The `DIIS` and `NKEEP` Keywords
-The `DIIS` keyword is just a boolean that tells ChronusQ wether or not to perform CDIIS. The `NKEEP` keyword is an integer that decides how many previous Fock matrices are used for the extrapolation.
+The `DIIS` keyword is just a boolean that tells ChronusQ wether or not to perform DIIS. The `NKEEP` keyword is an integer that decides how many previous Fock matrices are used for the extrapolation. The `NKEEP` keyword is also used in the approximate Newton-Raphson SCF algorithms
+using quasi-Newton updates (e.g. BFGS and SR1).[^3][][^4]
 
 #### The `DAMP`, `DAMPPARAM`, and `DAMPERROR` Keywords
 Fock damping is when the Fock matrix of the previous iteration is mixed in to the current step to damp large oscillations in energy. 
@@ -127,3 +134,6 @@ dampparam = 0.5
 
 ## References
 [^1]: Pulay, P. (1982). [Improved SCF convergence acceleration.](https://doi.org/10.1002%2Fjcc.540030413) *Journal of Computational Chemistry*, 3(4), 556-560.
+[^2]: Kudin, K. N.; Scuseria, G. E.; Cancès, E. (2002). [A Black-Box Self-Consistent Field Convergence Algorithm: One Step Closer.](https://doi.org/10.1063/1.1470195) *J. Chem. Phys.* 116 (19), 8255–8261.
+[^3]: Chaban, G.; Schmidt, M. W.; Gordon, M. S. (1997). [Approximate Second Order Method for Orbital Optimization of SCF and MCSCF Wavefunctions.](https://doi.org/10.1007/s002140050241) *Theor. Chem. Acc.* 97 (1-4), 88–95. 
+[^4]: Neese, F. (2000). [Approximate Second-Order SCF Convergence for Spin Unrestricted Wavefunctions.](https://doi.org/10.1016/S0009-2614(00)00662-X) *Chem. Phys. Lett.* 2000, 325 (1-3), 93–98.
