@@ -34,8 +34,8 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
 | OsciStren  | integer | Compute oscillator strength among transitions of all states to first N number of states | 0 | No|
 | GenIVO | bool | Generate improved virtual orbitals if true | false | No|
-| `PRINTMOS` | Integer | Control printing of MO information after MCSCF procedure | $`0`$ |
-| `PRINTRDM` | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |
+| PRINTMOS | Integer | Control printing of MO information after MCSCF procedure | $`0`$ | No | 
+| PRINTRDM | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |  No|
 
 ## The `JobType` Keyword
 The `JobType` keyword basically specifies the intended computation in the input file, and keywords not related to the specified `JobType` will be ignored. Currently available `JobType`s includes:
@@ -127,10 +127,19 @@ Whether to generate improved virtual orbitals after MCSCF completes. Virtual blo
 
 ### The `PRINTMOS` Keyword
 
-This keyword functions identically to [SCF.PRINTMOS]. See SCF documentation for more details.
+The `PRINTMOS` keyword controls printing of MO information after an MCSCF calculation. This keyword functions identically to [SCF.PRINTMOS](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/SCF#the-printmos-keyword). 
 
 ### The `PRINTRDM` Keyword
 
+The `PRINTRDM` keyword controls printing of 1-electron reduced density matrix information after an MCSCF calculation. There are currently only three accepted values for now.
+
+-`MCSCF.PRINTRDM=0`: does nothing (default)\
+-`MCSCF.PRINTRDM=1`: full 1-RDMs are printed\
+-`MCSCF.PRINTRDM=2`: print large diagonal elements of real 1-RDM.
+
+If `MCSCF.PRINTRDM=2`, the code checks to see if the real value of each diagonal element of the 1-RDM is above a threshold (0.10 by default) for each state. The threshold can be set with a second optional entry (e.g., `MCSCF.PRINTRDM=2 0.2`).
+
+Below is an example of the output of `MCSCF.PRINTRDM=2`. In this example, the user will know that state 1 is dominated by orbitals 1 and 2. ![Screen_Shot_2022-01-10_at_9.27.30_PM](/uploads/5677bbc2255691b76efbd9ef6d8b7c35/Screen_Shot_2022-01-10_at_9.27.30_PM.png) 
 
 ## Example
    
