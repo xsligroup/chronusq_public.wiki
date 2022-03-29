@@ -34,6 +34,8 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
 | OsciStren  | integer | Compute oscillator strength among transitions of all states to first N number of states | 0 | No|
 | GenIVO | bool | Generate improved virtual orbitals if true | false | No|
+| `PRINTMOS` | Integer | Control printing of MO information after MCSCF procedure | $`0`$ |
+| `PRINTRDM` | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |
 
 ## The `JobType` Keyword
 The `JobType` keyword basically specifies the intended computation in the input file, and keywords not related to the specified `JobType` will be ignored. Currently available `JobType`s includes:
@@ -122,6 +124,13 @@ Request oscillator strength calculations between computed CI states. Input is an
 ### The `GenIVO` KeyWord
 
 Whether to generate improved virtual orbitals after MCSCF completes. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form a less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in a latter MRCI or RASCI calculations. 
+
+### The `PRINTMOS` Keyword
+
+This keyword functions identically to [SCF.PRINTMOS]. See SCF documentation for more details.
+
+### The `PRINTRDM` Keyword
+
 
 ## Example
    
