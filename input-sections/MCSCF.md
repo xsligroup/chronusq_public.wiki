@@ -81,7 +81,7 @@ will results as:
 
 ### The `SwapMO` Keyword
 
-Same as [SCF.SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword). Unlike SCF.SwapMO is doing swapping before SCF, MCSCF.SwapMO does swapping after SCF procedure but before MCSCF computations. 
+Same as [SCF.SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword). Unlike SCF.SwapMO, MCSCF.SwapMO does swapping after SCF procedure but before MCSCF computations. 
 
 
 ## Keywords to control CI diagonalization
