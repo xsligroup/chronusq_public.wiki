@@ -48,7 +48,7 @@ The `JobType` keyword basically specifies the intended computation in the input 
     
 ### The `NActO` and `NActE` Keywords
 
-`NActO` defines the number of active orbitals. For `CAS` jobs, it need only one number, and for `RAS` jobs, it need three numbers (separated by space) to specify number of orbitals in RAS1, RAS2, and RAS3.
+`NActO` defines the number of active orbitals. For `CAS` jobs, it need only one number, and for `RAS` jobs, it need three numbers (separated by space) to specify number of orbitals in RAS1, RAS2, and RAS3 (in that order).
 
 `NActE` defines the number of total active electrons, it only needs 1 number regardless `CAS` or `RAS` jobs. For `RAS` jobs, RAS1 and RAS3 are assumed occupied and empty at ground state configurations
 
