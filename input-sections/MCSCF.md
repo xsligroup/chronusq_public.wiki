@@ -165,7 +165,7 @@ StateAverage = true
 [MCSCF]
 JobType = RASCI
 NActO = 8 8 10
-NActE = 3
+NActE = 11
 NRoots = 6
 RAS1MaxHole = 2
 RAS3MaxElec = 2
