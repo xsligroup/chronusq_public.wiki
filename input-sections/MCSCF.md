@@ -12,7 +12,7 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | ------- | ---- | ----------- | ------- |---------|
 | JobType | String | A specific MCSCF job | N/A| Yes| 
 | NRoots  | Integer | Number of states to compute | 1 | No|
-| StateAverage | bool| Use state average density for orbital rotation if true | true | No|
+| StateAverage | bool| Use state average density for orbital rotation if true | false | No|
 | NActO   | Integer(s) | Number of active orbitals  | N/A | Yes|
 | NActE   | Integer | Number of active electrons  | N/A | Yes|
 | RAS1MaxHole   | Integer | Maximum number of holes allowed in RAS1 | N/A | if RAS|
