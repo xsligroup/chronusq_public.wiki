@@ -36,6 +36,7 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | GenIVO | bool | Generate improved virtual orbitals if true | false | No|
 | PRINTMOS | Integer | Control printing of MO information after MCSCF procedure | $`0`$ | No | 
 | PRINTRDMS | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |  No|
+| PRINTMULT | bool | Control printing of multipole moments for each state | false |  No|
 
 ## The `JobType` Keyword
 The `JobType` keyword basically specifies the intended computation in the input file, and keywords not related to the specified `JobType` will be ignored. Currently available `JobType`s includes:
