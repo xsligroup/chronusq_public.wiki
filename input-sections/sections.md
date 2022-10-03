@@ -6,6 +6,7 @@
 - [Basis](input-sections/basis): Specification of the basis used for the calculation
 - [Ints](input-sections/ints): Options to control integral computation
 - [DFTInts](input-sections/dftints): Options to control DFT grid evaluation
+- [Dymanics](input-sections/dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient
 - [SCF](input-sections/scf): Options to control SCF procedure
 - [RT](input-sections/rt): Options to control real time electron dynamics procedure
 - [Response](input-sections/response): Options to control response theory procedures
