@@ -10,7 +10,7 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 
 | Keyword | Type | Description | Default | Required? |
 | ------- | ---- | ----------- | ------- | --------- |
-| `TMAX` | Double precision float | Maximum time to which to propagate in A.U. | N/A | Yes |
+| `TMAX` | Double precision float | Maximum time for the dynamics simulation in A.U. | N/A | Yes |
 | `DELTAT` | Double precision float | Time between each propagation step in A.U. | N/A | Yes |
 | `INTALG` | String | Propagation algorithm | `MMUT` | No |
 | `FIELD` | Multiline string | Time-dependent fields during propagation | None | No |
