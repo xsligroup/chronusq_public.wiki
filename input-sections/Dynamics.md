@@ -11,16 +11,10 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 | Keyword | Type | Description | Default | Required? |
 | ------- | ---- | ----------- | ------- | --------- |
 | `TMAX` | Double precision float | Maximum time for the dynamics simulation in A.U. | N/A | Yes |
-| `DELTAT` | Double precision float | Time between each propagation step in A.U. | N/A | Yes |
-| `INTALG` | String | Propagation algorithm | `MMUT` | No |
-| `FIELD` | Multiline string | Time-dependent fields during propagation | None | No |
-| `RESTARTSTEP` | String | Algorithm to use for MMUT restart step | `MAGNUS2` | No |
-| `IRSTRT` | String | Number of steps between MMUT restart steps | $`50`$ | No | 
-| `SAVESTEP` | Integer | Number of steps between saving to the binary file | $`50`$ | No |
-| `RESTART` | Boolean | Whether or not to restart propagation from the binary file | `FALSE` | No |
-| `SCFFIELD` | Boolean | Whether or not to use the time independent field from the SCF calculation during the RT calculation | `TRUE` | No |
-| `PRINTLEVEL` | Integer | Amount of information printed during the RT run. Higher is more. | $`1`$ | No |
-| `ORBITALPOP` | Integer | Number of steps between projection of density on initial MOs. 0 is no projection | $`0`$ | No |
+| `DELTAT` | Double precision float | Time between each time we calculate the energy gradient in A.U. | N/A | Yes |
+| `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
+| `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
+
 
 ### The `INTALG` Keyword
 
