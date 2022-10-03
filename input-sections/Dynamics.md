@@ -10,8 +10,8 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 
 | Keyword | Type | Description | Default | Required? |
 | ------- | ---- | ----------- | ------- | --------- |
-| `TMAX` | Double precision float | Maximum time for the dynamics simulation in A.U. | N/A | Yes |
-| `DELTAT` | Double precision float | Time between each time we calculate the energy gradient in A.U. | N/A | Yes |
+| `TMAX` | Double precision float | Maximum time for the entire dynamics simulation in A.U. | N/A | Yes |
+| `DELTAT` | Double precision float | Time between energy gradient calculations in A.U. | N/A | Yes |
 | `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
 | `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
 
