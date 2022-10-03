@@ -121,12 +121,9 @@ TMax     = 1000.
 DeltaT   = 0.005
 SCFField = False
 ```
+-->
 
 ## References
 
-[^1]: Goings, J. J., Lestrange, P. J., & Li, X. (2018). [Real‐time time‐dependent electronic structure theory.](https://doi.org/10.1002/wcms.1341) *Wiley Interdisciplinary Reviews: Computational Molecular Science, 8*(1), e1341.
-[^2]: Li, X., Smith, S. M., Markevitch, A. N., Romanov, D. A., Levis, R. J., & Schlegel, H. B. (2005). [A time-dependent Hartree–Fock approach for studying the electronic optical response of molecules in intense fields.](https://doi.org/10.1039/B415849K) *Physical Chemistry Chemical Physics, 7*(2), 233-239.
-[^3]: Blanes, S., & Casas, F. (2017). A concise introduction to geometric numerical integration. CRC press.
-[^4]: Ding, F., Guidez, E. B., Aikens, C. M., & Li, X. (2014). [Quantum coherent plasmon in silver nanowires: A real-time TDDFT study.](https://doi.org/10.1063/1.4884388) *The Journal of chemical physics, 140*(24), 244705.
+[^1]: Li, X.; Tully, J. C.; Schlegel, H. B.; Frisch, M. J. Ab Initio Ehrenfest Dynamics. J. Chem. Phys. 2005, 123 (8), 084106. https://doi.org/10.1063/1.2008258.
 
--->
