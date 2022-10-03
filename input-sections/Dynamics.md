@@ -4,7 +4,7 @@
 
 ## Details
 
-The `RT` input section includes all specifications for real-time electron dynamics calculations. **This section is required for all calculations where `QM.JOB` is `RT`.** The defaults are suitable for most applications, although the time step and simulation length must be specified by the user.
+The `Dynamics` input section includes all specifications for BOMD or Ehrenfest Dynamics calculations. **This section is required for all calculations where `QM.JOB` is `Dynamics`.** The defaults are suitable for most applications, although the time step and simulation length must be specified by the user.
 
 ## Keywords
 
