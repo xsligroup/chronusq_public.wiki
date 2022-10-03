@@ -6,6 +6,15 @@
 
 The `Dynamics` input section includes all specifications for BOMD or Ehrenfest Dynamics calculations. **This section is required for all calculations where `QM.JOB` is `Dynamics`.** The defaults are suitable for most applications, although the time step and simulation length must be specified by the user.
 
+## Overview
+Following the approach introduced by Li and Tully,[^1] we use a triple-split time step in our Ehrenfest dynamics simulations: 
+
+- The largest time step we use is $`\Delta t_N`$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. 
+    
+- Thus, we introduce $`\Delta t_{N_q}`$, at which we move our nuclear positions using velocity verlet algorithm and recompute all of the integrals. We let $`\Delta t_N = n * \Delta t_{N_q}`$. n can be specified with the `NNUCPGRAD` keyword.
+    
+- The smallest timescale then is $`\Delta t_{q}`$. This is the timestep we use for electron (and quantum proton) dynamics. We will use this timestep to propogate our electronic and protonic density matrices. We let $`\Delta t_{N_q} = m * \Delta t_q`$. m can be specified with the `NELECPNUC` keyword.
+
 ## Keywords
 
 | Keyword | Type | Description | Default | Required? |
@@ -15,14 +24,17 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 | `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
 | `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
 
-## Overview
-Following the approach introduced by Li and Tully,[^1] we use a triple-split time step in our Ehrenfest dynamics simulations: 
+## References
 
-- The largest time step we use is $`\Delta t_N`$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. 
-    
-- Thus, we introduce $`\Delta t_{N_q}`$, at which we move our nuclear positions using velocity verlet algorithm and recompute all of the integrals.
-    
-- The smallest timescale then is $`\Delta t_{q}`$. This is the timestep we use for electron (and quantum proton) dynamics. We will use this timestep to propogate our electronic and protonic density matrices.
+[^1]: Li, X.; Tully, J. C.; Schlegel, H. B.; Frisch, M. J. Ab Initio Ehrenfest Dynamics. J. Chem. Phys. 2005, 123 (8), 084106. https://doi.org/10.1063/1.2008258.
+
+
+
+
+
+
+
+
 
 <!---
 ### The `INTALG` Keyword
@@ -122,8 +134,3 @@ DeltaT   = 0.005
 SCFField = False
 ```
 -->
-
-## References
-
-[^1]: Li, X.; Tully, J. C.; Schlegel, H. B.; Frisch, M. J. Ab Initio Ehrenfest Dynamics. J. Chem. Phys. 2005, 123 (8), 084106. https://doi.org/10.1063/1.2008258.
-
