@@ -15,6 +15,15 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 | `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
 | `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
 
+## Overview
+Following the approach introduced by Li and Tully,[^1] we use a triple-split time step in our Ehrenfest dynamics simulations: 
+
+- The largest time step we use is $\Delta t_N$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. 
+    
+- Thus, we introduce $\Delta t_{N_q}$, at which we move our nuclear positions using velocity verlet algorithm and recompute all of the integrals.
+    
+- The smallest timescale then is $\Delta t_{q}$. This is the timestep we use for electron (and quantum proton) dynamics. We will use this timestep to propogate our electronic and protonic density matrices.
+
 <!---
 ### The `INTALG` Keyword
 
