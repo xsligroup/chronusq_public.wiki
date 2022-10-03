@@ -15,7 +15,7 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 | `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
 | `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
 
-
+<!---
 ### The `INTALG` Keyword
 
 The integration algorithm used to propagate the density matrix. The currently available methods are both 2<sup>nd</sup> order integrators based on the Magnus expansion,[^1] specifically `MMUT` and `MAGNUS2`. The default algorithm is `MMUT` due to its lower cost (single Fock formation and diagonalization per step) 
@@ -119,3 +119,5 @@ SCFField = False
 [^2]: Li, X., Smith, S. M., Markevitch, A. N., Romanov, D. A., Levis, R. J., & Schlegel, H. B. (2005). [A time-dependent Hartree–Fock approach for studying the electronic optical response of molecules in intense fields.](https://doi.org/10.1039/B415849K) *Physical Chemistry Chemical Physics, 7*(2), 233-239.
 [^3]: Blanes, S., & Casas, F. (2017). A concise introduction to geometric numerical integration. CRC press.
 [^4]: Ding, F., Guidez, E. B., Aikens, C. M., & Li, X. (2014). [Quantum coherent plasmon in silver nanowires: A real-time TDDFT study.](https://doi.org/10.1063/1.4884388) *The Journal of chemical physics, 140*(24), 244705.
+
+-->
