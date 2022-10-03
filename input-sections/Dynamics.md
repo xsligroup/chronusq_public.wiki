@@ -18,7 +18,7 @@ The `Dynamics` input section includes all specifications for BOMD or Ehrenfest D
 ## Overview
 Following the approach introduced by Li and Tully,[^1] we use a triple-split time step in our Ehrenfest dynamics simulations: 
 
-- The largest time step we use is $`mathbf{\Delta t_N}`$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. 
+- The largest time step we use is $`\Delta t_N`$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. 
     
 - Thus, we introduce $\Delta t_{N_q}$, at which we move our nuclear positions using velocity verlet algorithm and recompute all of the integrals.
     
