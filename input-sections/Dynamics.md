@@ -11,9 +11,9 @@ Following the approach introduced by Li and Tully,[^1] we use a triple-split tim
 
 - The largest time step we use is $`\Delta t_N`$, at which we recompute the energy gradient. The gradient calculations are the most expensive step in the simulation, we in. It would be computationally efficient to use the same gradient to update the nuclear positions for several steps. The user can specify $`\Delta t_N`$ with the `DELTAT` keyword.
     
-- With the energy gradient, we can use velocity-verlet algorithm to move the classical nuclei. We embed several nuclear coordinates updates between consecutive gradient calculations. We introduce $`\Delta t_{N_q}`$, at which we calculate new geometry and recompute all of the integrals. We let $`\Delta t_N = n * \Delta t_{N_q}`$. The user can specify n with the `NNUCPGRAD` keyword.
+- With the energy gradient, we can use velocity-verlet algorithm to move the classical nuclei. We embed several nuclear coordinates updates between consecutive gradient calculations. We introduce $`\Delta t_{N_q}`$, at which we calculate new geometry and recompute all of the integrals. We let $`\Delta t_N = n \cdot \Delta t_{N_q}`$. The user can specify n with the `NNUCPGRAD` keyword.
     
-- The smallest timescale then is $`\Delta t_{q}`$. This is the timestep we use for electron (and quantum proton) dynamics. We will use this timestep to do real-time propogation our electronic (and quantum protonic) density matrix before the integrals are updated. We let $`\Delta t_{N_q} = m * \Delta t_q`$. The user can specify n with the `NELECPNUC` keyword.
+- The smallest timescale then is $`\Delta t_{q}`$. This is the timestep we use for electron (and quantum proton) dynamics. We will use this timestep to do real-time propogation our electronic (and quantum protonic) density matrix before the integrals are updated. We let $`\Delta t_{N_q} = m \cdot \Delta t_q`$. The user can specify n with the `NELECPNUC` keyword.
 
 ## Keywords
 
