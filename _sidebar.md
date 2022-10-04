@@ -17,6 +17,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [Ints](input-sections/ints) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [DFTInts](input-sections/dftints) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [SCF](input-sections/scf) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Dynamics](input-sections/dynamics) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [RT](input-sections/rt) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Response](input-sections/response) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [CC](input-sections/cc) <br>
