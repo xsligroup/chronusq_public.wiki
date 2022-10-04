@@ -21,7 +21,7 @@ Following the approach introduced by Li and Tully,[^1] we use a triple-split tim
 | ------- | ---- | ----------- | ------- | --------- |
 | `TMAX` | Double precision float | Maximum time for the entire dynamics simulation in A.U. | N/A | Yes |
 | `DELTAT` | Double precision float | Time between energy gradient calculations in A.U. | N/A | Yes |
-| `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`50`$ | No |
+| `NNUCPGRAD` | Integer | Number of geometry updates we do before recalculating gradient | $`10`$ | No |
 | `NELECPNUC` | Integer | Number of RT propagations we do before updating geometry | $`5`$ | No |
 
 ## References
