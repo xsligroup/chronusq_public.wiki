@@ -4,7 +4,7 @@
 
 ## Details
 
-The `DFTINTS` input section specifies details of the integration grid used in density functional theory calculations. The `DFTINTS` section is optional. ChronusQ uses a molecular grid composed of superimposed atomic grids scaled by the Becke weighting scheme.[^1] The atomic grids are products of Lebedev spherical grids[^2] for angular integration and a one dimensional Euler-Maclaurin grid[^3]<sup>,</sup>[^4] for the radial integration.
+The `DFTINT` input section specifies details of the integration grid used in density functional theory calculations. The `DFTINT` section is optional. ChronusQ uses a molecular grid composed of superimposed atomic grids scaled by the Becke weighting scheme.[^1] The atomic grids are products of Lebedev spherical grids[^2] for angular integration and a one dimensional Euler-Maclaurin grid[^3]<sup>,</sup>[^4] for the radial integration.
 
 ## Keywords
 
@@ -38,7 +38,7 @@ The `NMACRO` keyword controls the number of radial shells per parallel batch dur
 ### High accuracy grid
 
 ```
-[DFTInts]
+[DFTInt]
 NRad = 300 
 NAng = 974 
 NMacro = 12
@@ -49,7 +49,7 @@ NMacro = 12
 This is related to the "SG-1" grid[^5] but using the same Lebedev grid across all radial shells.
 
 ```
-[DFTInts]
+[DFTInt]
 NRad = 50
 NAng = 194 
 NMacro = 10
