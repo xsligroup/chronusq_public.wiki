@@ -17,6 +17,7 @@ optimization.
 | `FIELD` | Multiline string | Static external field specification in which to perform optimization | None |
 | `ALG` | String | Algorithm for SCF procedure (e.g. NR, Conventional, Skip) | `CONVENTIONAL` |
 | `ENETOL` | Double precision float | Convergence tolerance for the change in total energy | $`10^{-10}`$ |
+|`NEO` | Boolean | Whether quantum nuclei are included. See Example NEO calculation for more details |
 | `DENTOL` | Double precision float | Convergence tolerance for the root-mean-squared change in the one particle density matrix | $`10^{-8}`$ |
 | `FDCTOL` | Double precision float | Convergence tolerance for Max(Gradient) | $`10^{-8}`$ |
 | `MAXITER` | Integer | Maximum number of SCF iterations | $`128`$ |
