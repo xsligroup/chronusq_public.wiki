@@ -12,7 +12,7 @@ geom:
  H                 -3.70993020    0.05096944    0.00000000 Q
  N                 -1.49693020    0.05096944    0.00000000
 ```
-Currently, CQ only supports use of protons as quantum nuclei. With the 'Q' label present, you will also need to include a `NUCREFERENCE` keyword argument within the `[QM]` section. This can take similar arguments as electronic references, but are limited to non-relativistic calculations. For the protonic functional in a DFT calculation, electron-proton correlation functionals defined by Hammes-Schiffer[^1][][^2]
+Currently, CQ only supports use of protons as quantum nuclei. With the 'Q' label present, you will also need to include a `NUCREFERENCE` keyword argument within the `[QM]` section. This can take similar arguments as electronic references, but are limited to non-relativistic calculations. For the protonic functional in a DFT calculation, electron-proton correlation functionals defined by the Hammes-Schiffer group.[^1][][^2]
 
 ## References
 [^1]. Yang, Yang et al. [Development of a practical multicomponent density functional for electron-proton correlation to produce accurate proton densities]( https://doi.org/10.1063/1.4996038). *J. Chem. Phys.* 147, 114113.
