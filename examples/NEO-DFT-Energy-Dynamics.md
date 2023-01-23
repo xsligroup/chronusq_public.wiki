@@ -15,6 +15,6 @@ geom:
 Currently, CQ only supports use of protons as quantum nuclei. With the 'Q' label present, you will also need to include a `NUCREFERENCE` keyword argument within the `[QM]` section. This can take similar arguments as electronic references, but are limited to non-relativistic calculations. For the protonic functional in a DFT calculation, electron-proton correlation functionals defined by Hammes-Schiffer[^1][][^2]
 
 ## References
-[^1]. Yang, Yang et al. [Development of a practical multicomponent density functional for electron-proton correlation to produce accurate proton densities]( https://doi.org/10.1063/1.4996038)*J. Chem. Phys.* 147, 114113.
+[^1]. Yang, Yang et al. [Development of a practical multicomponent density functional for electron-proton correlation to produce accurate proton densities]( https://doi.org/10.1063/1.4996038). *J. Chem. Phys.* 147, 114113.
 
-[^2]. Tao Z., Yang Y., and Hammes-Schiffer, S. [Multicomponent density functional theory: Including the density gradient in the electron-proton correlation functional for hydrogen and deuterium](https://doi.org/10.1063/1.5119124) *J. Chem. Phys.* 151, 124102.
+[^2]. Tao Z., Yang Y., and Hammes-Schiffer, S. [Multicomponent density functional theory: Including the density gradient in the electron-proton correlation functional for hydrogen and deuterium](https://doi.org/10.1063/1.5119124). *J. Chem. Phys.* 151, 124102.
