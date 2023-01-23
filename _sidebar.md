@@ -28,8 +28,9 @@
 
 #### [Examples](examples/sections)
 
-&nbsp;&nbsp;&nbsp;&nbsp; [HF energy](examples/hf-energy) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [HF Energy](examples/hf-energy) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Relativistic DFT Energy](examples/Relativistic-DFT-Energy) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [NEO DFT Energy](examples/NEO-DFT-Energy) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Linear Response TDDFT](examples/Linear-Response-TDDFT) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Frequency dependent TDHF](examples/Frequency-Dependent-Response-TDHF) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Model Order Reduction of TDDFT](examples/Model-Order-Reduction-of-TDDFT) <br>
