@@ -49,7 +49,7 @@ chronusq -i molecule.inp -b /tmp/molecule.bin -o /tmp/molecule.out
 ```
 
 ### Reading in from previous job
-Let's say we want to run ChronusQ using an SCF result from a previous calculation, with the old density matrix. In the  new input file `molecule_new.inp` we can add the following keyword to the `[SCF]` section:
+Let's say we want to run ChronusQ using an SCF result from a previous calculation, with the old density matrix. In the new input file `molecule_new.inp` we can add the following keyword to the `[SCF]` section:
 ```
 [SCF]
 guess = readden
@@ -59,3 +59,6 @@ Now all we have to do is specify the old `.bin` file upon invocation of ChronusQ
 <invocation command> -i molecule_new.inp -z molecule_old.bin
 ```
 where `<invocation command>` is either `chronusq` for source builds or the `docker run` invocation for Docker images.
+
+### Different types of restart files
+If you are reading in a guess for the same type of calculation (e.g., an SCF restart), then we recommend using the `-b` or `-z` flags. The `-b` or `-z` options assume you are reading in a ChronusQ bin file of the same size and type of the current calculation. If you are reading from a .fchk file or ChronusQ bin file of different size or type, then they should be specified as a scratch file (`-s`) to avoid being written to during the ChronusQ run.
