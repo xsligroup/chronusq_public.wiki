@@ -14,6 +14,7 @@ The `INTS` section handles the specification of parameters relevant to the evalu
 | `GRADALG` | String | ERI contraction algorithm for gradient integrals| `DIRECT` |
 | `TPITRANSALG` | String | TPI AO to MO transformation algorithm | `N6` |
 | `SCHWARTZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
+| `RI` (For INTS or PINTS Section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
