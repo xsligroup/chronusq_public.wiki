@@ -26,8 +26,10 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-2}`$ |
 | `RIMINSHRINKRISIGMA` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
 | `RIMAXQUAL` | size_t | Cholesky RI max # of qualified candidates per iteration for span-factor algorithm | $`1000`$ |
-| `RIGENCONTR'| Boolean | Cholesky RI uncontract basis functions to primitives | `TRUE` |
-| `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
+| `RIGENCONTR`| Boolean | Cholesky RI uncontract basis functions to primitives | `TRUE` |
+| `RIBUILD4INDEX | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `TRUE` |
+| `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | Cholesky RI explicitly build 4-index | `FALSE`|
+| `BARECOULOMB' | Boolean | 
 | `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
 | `SSSS` | Boolean | Include the SSSS Dirac-Coulumb terms in four-component calculation | `FALSE` |
 | `GAUNT` | Boolean | Include Gaunt terms in four-component calculation | `FALSE` |
