@@ -13,6 +13,7 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | JobType | String | A specific MCSCF job | N/A| Yes| 
 | NRoots  | Integer | Number of states to compute | 1 | No|
 | StateAverage | bool| Use state average density for orbital rotation if true | false | No|
+| SAWeights | Double precision float(s) | Manually set weights for State Averaging | 1/NRoots | No |
 | NActO   | Integer(s) | Number of active orbitals  | N/A | Yes|
 | NActE   | Integer | Number of active electrons  | N/A | Yes|
 | RAS1MaxHole   | Integer | Maximum number of holes allowed in RAS1 | N/A | if RAS|
@@ -27,6 +28,7 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | CIDiagAlg  | String | Diagonalization algorithm to solve CI| FullMatrix | No|
 | MaxCIIter  | integer | Maximum number of CI iterations in Davidson | 128| No|
 | CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
+| READCI  | bool | Read in CI vectors and state energies from bin file | false | No |
 | SCFAlg  | String | Algorithm to do orbital rotation| AQ2nd | No|
 | MaxSCFIter  | integer | Maximum number of SCF iterations (orbital rotation) | 128| No|
 | SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
@@ -107,6 +109,27 @@ The `SCFAlg` keyword specifies the algorithm to do orbital rotations using Newto
 A few more options are under construction :construction: :
 * `Q2nd`: Quasi-second order method. The orbital-orbital Hessian matrix is approximated with exact diagonal terms.
 * `2nd`: Second order method. The full orbital-orbital Hessian matrix is constructed and inversed to construct rotation matrix. 
+
+### The `SAWeights` Keywords
+
+Use to manually set weights for each states required in state averaging. Default is equally weighted, i. e. 1/NRoots. The number of double(s) has to match the number of roots required. If the sum of the weights is not equal to 1, there will be a automatic normalization.
+
+Sample:
+```
+[MCSCF]
+...
+NRoots = 6
+SAweights = 0.3 0 0.3 0 0.3 0
+```
+Output:
+    State Average is ON, with weights:
+        State     0:       3.333e-01
+        State     1:       0.000e+00
+        State     2:       3.333e-01
+        State     3:       0.000e+00
+        State     4:       3.333e-01
+        State     5:       0.000e+00
+
 
 ### The `MaxSCFIter`, `SCFEneConv` and `SCFGradConv` Keywords
 
