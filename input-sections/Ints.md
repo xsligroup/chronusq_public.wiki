@@ -6,6 +6,8 @@
 
 The `INTS` section handles the specification of parameters relevant to the evaluation / contraction of the operator integrals. The `INTS` section is optional, and the default parameters are often sufficient. The defaults are often overly conservative for some applications, and the performance of e.g. the direct electron repulsion integral (ERI) contraction can be drastically altered by a proper toggling of these parameters.
 
+If the calculation is NEO, then the user has the options to specify a `PINTS` and `EPINTS` options. `PINTS`
+
 ## Keywords
 
 | Keyword | Type | Description | Default |
