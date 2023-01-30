@@ -121,6 +121,7 @@ Sample:
 NRoots = 6
 SAweights = 0.3 0 0.3 0 0.3 0
 ```
+```
 Output:
     State Average is ON, with weights:
         State     0:       3.333e-01
@@ -129,7 +130,7 @@ Output:
         State     3:       0.000e+00
         State     4:       3.333e-01
         State     5:       0.000e+00
-
+```
 
 ### The `MaxSCFIter`, `SCFEneConv` and `SCFGradConv` Keywords
 
