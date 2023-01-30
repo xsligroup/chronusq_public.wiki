@@ -23,8 +23,9 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RI` (For INTS/PINTS Section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `RI` (For EPINTS Section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
-| `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-4}`$ |
-| `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
+| `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-2}`$ |
+| `RIMINSHRINKRISIGMA` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
+| `RIMAXQUAL` | size_t | Cholesky RI max # of qualified candidates per iteration for span-factor algorithm | $`1000`$ |
 
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` |
 | `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
