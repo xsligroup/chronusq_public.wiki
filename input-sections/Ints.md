@@ -91,7 +91,7 @@ For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|p
 
 For now, CQ has 3 options to approximate (ee|pp) integrals.
 
-Option 1: Using electronic aux basis $M,N \in $ formed from (ee|ee)
+Option 1: Using electronic aux basis (using M,N as index), formed from (ee|ee)
 ```math
 \left( ee \vert pp \right) \approx \sum_M L_{ee}^{M} L_{pp}^{M}
 ````
@@ -101,6 +101,32 @@ where
 L_{ee}^M = \sum_N  \left( ee \vert N \right) \left( N \vert M \right)^{-1/2} \\
 L_{pp}^M = \sum_N  \left( pp \vert N \right) \left( N \vert M \right)^{-1/2} 
 ```
+
+Option 2: Using protonic aux basis (using R,S as index), formed from (pp|pp)
+```math
+\left( ee \vert pp \right) \approx \sum_S L_{ee}^{R} L_{pp}^{R}
+````
+
+where
+```math
+L_{ee}^R = \sum_S  \left( ee \vert S \right) \left( S \vert R \right)^{-1/2} \\
+L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2} 
+```
+
+
+Option 3: Using both electronic aux basis (using M,N as index) and protonic aux basis (using R,S as index)
+```math
+\left( ee \vert pp \right) &\approx \sum_M \sum_R L_{ee}^{M} A_{MR} L_{pp}^{R}
+````
+
+where
+```math
+L_{ee}^M = \sum_N  \left( ee \vert N \right) \left( N \vert M \right)^{-1/2} \\
+L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2} \\
+A_{MR} =  \left( M \vert N \right)^{-1/2} \left( N \vert S \right)  \left( S \vert R \right)^{-1/2} 
+```
+
+
 Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to generate this auxiliary basis. The first method is to use a predetermined auxiliary basis.[^2] The second method is to generate this basis on the fly with a Cholesky decomposition.[^3] Both approaches are available in ChronusQ, toggled by the `RI` keyword. The options are:
 
 - `FALSE` (**Default**)
