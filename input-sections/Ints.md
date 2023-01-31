@@ -116,7 +116,7 @@ L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2}
 
 Option 3: Using both electronic aux basis (using M,N as index) and protonic aux basis (using R,S as index)
 ```math
-\left( ee \vert pp \right) &\approx \sum_M \sum_R L_{ee}^{M} A_{MR} L_{pp}^{R}
+\left( ee \vert pp \right) \approx \sum_M \sum_R L_{ee}^{M} A_{MR} L_{pp}^{R}
 ````
 
 where
@@ -126,12 +126,22 @@ L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2} \\
 A_{MR} =  \left( M \vert N \right)^{-1/2} \left( N \vert S \right)  \left( S \vert R \right)^{-1/2} 
 ```
 
+The user have the following options to set for (ee|pp) Cholesky decomposition.
 
-Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to generate this auxiliary basis. The first method is to use a predetermined auxiliary basis.[^2] The second method is to generate this basis on the fly with a Cholesky decomposition.[^3] Both approaches are available in ChronusQ, toggled by the `RI` keyword. The options are:
+- `AUTO` (**Default**)
+  - Check and see if there's any aux basis available from (ee|ee) and (pp|pp). If so, then use those to generate approximate (ee|pp). If there's no aux basis available, then default to 4-index.
 
-- `FALSE` (**Default**)
-  - Do not do any RI approximation method
+- `FALSE`
+  - Do not do any RI approximation method. Use 4-index
 
+- `ELEC_AUX`
+  - Use aux basis from (ee|ee) to approximate (ee|pp). If (ee|ee) is not a RI/CD object, then force generate one for this purpose. If (ee|ee) in determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
+
+- `PROT_AUX`
+  - Use aux basis from (pp|pp) to approximate (ee|pp). If (pp|pp) is not a RI/CD object, then force generate one for this purpose. If (pp|pp) in determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
+
+- `ELEC_AND_PROT_AUX`
+  - Use aux basis from (ee|ee) and (pp|pp) to approximate (ee|pp). If they are not RI/CD objects, then force generate one for this purpose. If they are determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
 
 
 ### The `FINITENUCLEI` Keyword
