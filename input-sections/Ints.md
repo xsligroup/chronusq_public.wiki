@@ -91,7 +91,7 @@ For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|p
 
 For now, CQ has 3 options to approximate (ee|pp) integrals.
 
-Option 1: Using electronic aux basis from (ee|ee)
+Option 1: Using electronic aux basis $M,N \in $ formed from (ee|ee)
 ```math
 \left( ee \vert pp \right) \approx \sum_M L_{ee}^{M} L_{pp}^{M}
 ````
