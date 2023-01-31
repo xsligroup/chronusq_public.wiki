@@ -104,7 +104,7 @@ L_{pp}^M = \sum_N  \left( pp \vert N \right) \left( N \vert M \right)^{-1/2}
 
 Option 2: Using protonic aux basis (using R,S as index), formed from (pp|pp)
 ```math
-\left( ee \vert pp \right) \approx \sum_S L_{ee}^{R} L_{pp}^{R}
+\left( ee \vert pp \right) \approx \sum_R L_{ee}^{R} L_{pp}^{R}
 ````
 
 where
