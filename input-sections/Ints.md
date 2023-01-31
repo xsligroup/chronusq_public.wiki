@@ -61,7 +61,7 @@ An upper bound to the magnitude of elements within the ERI tensor is given by:[^
 ```
 This can be used to prescreen the evaluation of $`(\mu\nu|\kappa\lambda)`$ if the left hand side of the equation is below a certain value. The `SCHWARTZ` keyword gives the user control over this cutoff value.
 
-### The `RI` Keyword
+### The `RI` Keyword for `INTS` or `PINTS` Section
 
 Because the ERI tensor is rank 4, adding more basis functions will cause the number of significant ERIs to scale as $`\mathcal{O}(n^4)`$ where $`n`$ is the number of basis functions. For large systems or large basis sets, this may be computationally intractable. In these cases, one may use an auxiliary basis fit to reproduce the four index ERIs from three and two index integrals, reducing the scaling to $`\mathcal{O}(n^3)`$:[^2]<sup>,</sup>[^3]
 ```math
@@ -84,6 +84,20 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
 - `TRADITIONAL`
   - The traditional one-step algorithm
 
+
+### The `RI` Keyword for `EPINTS` Section
+
+For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|pp) can be Cholesky decomposed, using either electronic or protonic auxiliary basis, or both at the same time.  
+
+For now, CQ has 3 options to approximate (ee|pp) integrals.
+Option 1: Using electronic aux basis from (ee|ee)
+```math
+\left( ee \vert pp \right) &\approx \sum_M L_{ee}^{M} L_{pp}^{M}
+````
+Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to generate this auxiliary basis. The first method is to use a predetermined auxiliary basis.[^2] The second method is to generate this basis on the fly with a Cholesky decomposition.[^3] Both approaches are available in ChronusQ, toggled by the `RI` keyword. The options are:
+
+- `FALSE` (**Default**)
+  - Do not do any RI approximation method
 
 
 
