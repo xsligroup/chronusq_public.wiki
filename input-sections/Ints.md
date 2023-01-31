@@ -92,7 +92,7 @@ For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|p
 For now, CQ has 3 options to approximate (ee|pp) integrals.
 Option 1: Using electronic aux basis from (ee|ee)
 ```math
-\left( ee \vert pp \right) &\approx \sum_M L_{ee}^{M} L_{pp}^{M}
+\left( ee \vert pp \right) \approx \sum_M L_{ee}^{M} L_{pp}^{M}
 ````
 Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to generate this auxiliary basis. The first method is to use a predetermined auxiliary basis.[^2] The second method is to generate this basis on the fly with a Cholesky decomposition.[^3] Both approaches are available in ChronusQ, toggled by the `RI` keyword. The options are:
 
