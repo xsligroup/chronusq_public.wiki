@@ -24,18 +24,20 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RI` (For EPINTS Section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
 | `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-2}`$ |
-| `RIMINSHRINKRISIGMA` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
+| `RIMINSHRINK` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
 | `RIMAXQUAL` | size_t | Cholesky RI max # of qualified candidates per iteration for span-factor algorithm | $`1000`$ |
 | `RIGENCONTR`| Boolean | Cholesky RI uncontract basis functions to primitives | `TRUE` |
 | `RIBUILD4INDEX | Boolean | Cholesky RI explicitly build 4-index | `FALSE` |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | Cholesky RI explicitly build 4-index | `FALSE`|
+| `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
 | `BARECOULOMB' | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `TRUE` |
 | `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
 | `SSSS` | Boolean | Include the SSSS Dirac-Coulumb terms in four-component calculation | `FALSE` |
+| `BREIT` | Boolean | `DC` + `GAUNT` + `GAUGE` | `FALSE` |
 | `GAUNT` | Boolean | Include Gaunt terms in four-component calculation | `FALSE` |
 | `GAUGE` | Boolean | Include Gauge terms in four-component calculation  | `FALSE` |
-| `BREIT` | Boolean | `DC` + `GAUNT` + `GAUGE` | `FALSE` |
-| `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
+
+
 
 ### The `ALG` Keyword
 
