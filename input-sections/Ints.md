@@ -73,12 +73,12 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
   - Do not do any RI approximation method
 - `AUXBASIS`
   - Use the additional basis specified in the [`DFBasis` section](input-sections/basis-and-dfbasis#the-dfbasis-section).
-- `CHOLESKY`
-  - Form an auxiliary basis on the fly from a Cholesky decomposition. The criterion for vectors that are kept by this method is given by the `CDRI_THRESHOLD` keyword.
+- `CHOLESKY` or `DYNAMICERI'
+  - Form an auxiliary basis on the fly from a Cholesky decomposition. The criterion for vectors that are kept by this method is given by the `CDRI_THRESHOLD` keyword. The default algorithm is `DYNAMICERI', put forth by Tianyuan in 2021.[^4] 
 
 ### The `FINITENUCLEI` Keyword
 
-In some relativistic methods, (e.g. scalar-only relativistic corrections or the exact two component method) using point nuclei can introduce singularities in the working equations. In these cases, it is recommended to use finite, sharply peaked charge distributions. ChronusQ will use a Gaussian to approximate the charge distribution for atom $`X`$ according to the following formula:[^4]
+In some relativistic methods, (e.g. scalar-only relativistic corrections or the exact two component method) using point nuclei can introduce singularities in the working equations. In these cases, it is recommended to use finite, sharply peaked charge distributions. ChronusQ will use a Gaussian to approximate the charge distribution for atom $`X`$ according to the following formula:[^5]
 ```math
 \rho_X = Z_X \left ( \frac{\zeta}{\pi} \right)^{\frac{3}{2}}  e^{ - \zeta R^2 } 
 ```
@@ -134,4 +134,5 @@ ri = cholesky
 [^1]: Häser, M., & Ahlrichs, R. (1989). [Improvements on the direct SCF method.](https://doi.org/10.1002/jcc.540100111) *Journal of Computational Chemistry, 10*(1), 104-111.
 [^2]: Kendall, R. A., & Früchtl, H. A. (1997). [The impact of the resolution of the identity approximate integral method on modern ab initio algorithm development.](https://doi.org/10.1007/s002140050249) *Theoretical Chemistry Accounts, 97*(1-4), 158-163.
 [^3]: Koch, H., Sánchez de Merás, A., & Pedersen, T. B. (2003). [Reduced scaling in electronic structure calculations using Cholesky decompositions.](https://doi.org/10.1063/1.1578621) *The Journal of chemical physics, 118*(21), 9481-9484.
-[^4]: Visscher, L., & Dyall, K. G. (1997). [Dirac–Fock atomic electronic structure calculations using different nuclear charge distributions.](https://doi.org/10.1006/adnd.1997.0751) *Atomic Data and Nuclear Data Tables, 67*(2), 207-224.
+[^4]: Zhang, T., & Liu, X., & Valeev, E., & Li, X. (2021) [Toward the Minimal Floating Operation Count Cholesky Decomposition of Electron Repulsion Integrals] (https://doi.org/10.1021/acs.jpca.1c02317)  *The Journal of Physical Chemistry A,125(*19), 4258–4265
+[^5]: Visscher, L., & Dyall, K. G. (1997). [Dirac–Fock atomic electronic structure calculations using different nuclear charge distributions.](https://doi.org/10.1006/adnd.1997.0751) *Atomic Data and Nuclear Data Tables, 67*(2), 207-224.
