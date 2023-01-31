@@ -73,8 +73,19 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
   - Do not do any RI approximation method
 - `AUXBASIS`
   - Use the additional basis specified in the [`DFBasis` section](input-sections/basis-and-dfbasis#the-dfbasis-section).
-- `CHOLESKY` or `DYNAMICERI'
+- `CHOLESKY` or `DYNAMICERI`
   - Form an auxiliary basis on the fly from a Cholesky decomposition. The criterion for vectors that are kept by this method is given by the `CDRI_THRESHOLD` keyword. The default algorithm is `DYNAMICERI', put forth by Tianyuan in 2021.[^4] 
+- `SPAN_FACTOR`
+  - Koch's span-factor algorithm
+- `SPAN_FACTOR_REUSE`
+  - Span-factor algorithm that reuses residual matrix from previous steps
+- `DYNAMIC_ALL`
+  - Individual ERI and CD vectors are all dynamically controlled
+- `TRADITIONAL`
+  - The traditional one-step algorithm
+
+
+
 
 ### The `FINITENUCLEI` Keyword
 
