@@ -28,7 +28,10 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | CIDiagAlg  | String | Diagonalization algorithm to solve CI| FullMatrix | No|
 | MaxCIIter  | integer | Maximum number of CI iterations in Davidson | 128| No|
 | CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
-| READCI  | bool | Read in CI vectors and state energies from bin file | false | No |
+| MaxDavidsonSpace | integer | Maximum number of Davidson sub space per root | 50 | No |
+| NDavidsonGuess | integer | Guess multiplier for Davidson solver (per root) | 3 | No |
+| EnergySpecific | Multiline string | Define high energy threshold(s) and number(s) of roots | N/A | No |
+| ReadCI  | bool | Read in CI vectors and state energies from bin file | false | No |
 | SCFAlg  | String | Algorithm to do orbital rotation| AQ2nd | No|
 | MaxSCFIter  | integer | Maximum number of SCF iterations (orbital rotation) | 128| No|
 | SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
@@ -95,9 +98,30 @@ The `CIDiagAlg` keyword specifies the algorithm to diagonalize CI Hamiltonian. A
 * `FullMatrix`: form full CI matrix in core and then use BLAS function to perform diagonalization. This option is not implemented for `RAS` jobs at this moment. 
 * `Davidson`: use davidson algorithm to iteratively diagonalize the lowest `NRoots` number of states. This is very usefully where only ground state and a few excited states are of interest in  large CI calculations. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is actually slower than `FullMatrix`.
 
-### The `MaxCIIter` and `CIConv` Keywords
+### The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords
 
-The `MaxCIIter` and `CIConv` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. 
+The `MaxCIIter`, `CIConv` and `EnergySpecific` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. As shown below in the example, each line following `EnergySpecific` keyword defines one high energy threshold (in Hartree; the first entry) above ground state and the number of roots requested (the second entry) above the specific threshold. Multiple energy thresholds can be set by multiple lines. Note: when energy specific setting is specified, `NRoots` keyword will define the number of low energy states requested. The total number of roots requested will be the sum of the numbers of low energy roots and roots above each energy level.
+
+Sample:
+```
+[MCSCF]
+NRoots = 2
+ENERGYSPECIFIC:
+ 18.0 18
+ 44.0 10
+```
+The output is
+```
+    Number of Roots Requested:               30
+    ......
+    Energy specific settings:
+    Energy threshold:                        1.800e+01   #Roots:18
+    Energy threshold:                        4.400e+01   #Roots:10
+    Number of low energy roots:              2
+```
+
+### The `ReadCI` Keywords
+
 
 ## Keywords to control orbital rotations
 
@@ -112,7 +136,7 @@ A few more options are under construction :construction: :
 
 ### The `SAWeights` Keywords
 
-Use to manually set weights for each states required in state averaging. Default is equally weighted, i. e. 1/NRoots. The number of double(s) has to match the number of roots required. If the sum of the weights is not equal to 1, there will be a automatic normalization.
+It is used to manually set weights for each states required in state averaging. Default is set to be equally weighted, i. e. 1/NRoots. The number of double(s) has to match the number of roots required. If the sum of the weights is not equal to 1, there will be a automatic normalization.
 
 Sample:
 ```
