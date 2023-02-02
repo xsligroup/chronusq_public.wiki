@@ -122,6 +122,7 @@ The output is
 
 ### The `ReadCI` Keywords
 
+It is used to read in CI eigenvectors and eigenvalues from bin file(s) to avoid solving the CI problem again. Please make sure the space partitions are the same and the number of roots requested to be not larger than the one used in the previous calculations (bin file).
 
 ## Keywords to control orbital rotations
 
