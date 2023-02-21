@@ -27,7 +27,8 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RIMINSHRINK` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
 | `RIMAXQUAL` | size_t | Cholesky RI max # of qualified candidates per iteration for span-factor algorithm | $`1000`$ |
 | `RIGENCONTR`| Boolean | Cholesky RI uncontract basis functions to primitives | `TRUE` |
-| `RIBUILD4INDEX | Boolean | Cholesky RI explicitly build 4-index | `FALSE` |
+| `RIBUILD4INDEX` | Boolean | Cholesky RI explicitly build 4-index | `FALSE` |
+| `RIPrintError` | Boolean | Do Error Analysis for NEO Integrals | `FALSE` |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | Cholesky RI explicitly build 4-index | `FALSE`|
 | `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
 | `BARECOULOMB` | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `FALSE` |
@@ -195,7 +196,16 @@ ri = auxbasis
 ```
 [INTS]
 alg = direct
-ri = cholesky
+ri = dynamiceri
+```
+
+### Cholesky decomposition RI with ERIs formed on the fly
+
+```
+[EPINTS]
+alg = incore
+ri = elles_and_prot_aux
+riprinterror = true
 ```
 
 ## References
