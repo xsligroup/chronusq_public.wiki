@@ -199,6 +199,23 @@ alg = direct
 ri = dynamiceri
 ```
 
+### NEO Cholesky decomposition, and obtain aux basis from (pp|pp) integrals
+```
+[INTS]
+alg = incore
+ri  = false
+ 
+[PINTS]
+alg = incore
+ri  = dynamiceri
+rithreshold = 1e-4
+ 
+[EPINTS]
+alg = incore
+#ri=auto can automatically detect what aux basis is available
+ri = auto
+```
+
 ### NEO Cholesky decomposition using aux for (ee|ee) and (pp|pp), and print out integral error
 ```
 [EPINTS]
