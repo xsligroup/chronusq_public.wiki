@@ -83,7 +83,7 @@ CASOrbital = 4,6, 9-12
 will results as:
 * inactive core orbitals (7 in total) as MO 1, 2, 3, 5, 7 ,8, 13
 * active space orbitals (6 in total) as MO 4, 6, 9, 10, 11, 12
-* frozen core orbitals as MO 14, 15, 16, 17, 18, 19, 20. 
+* frozen virtual orbitals as MO 14, 15, 16, 17, 18, 19, 20. 
 
 ### The `SwapMO` Keyword
 
