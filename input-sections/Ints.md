@@ -19,7 +19,7 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `ALG` | String | ERI contraction algorithm | `DIRECT` |
 | `GRADALG` | String | ERI contraction algorithm for gradient integrals| `DIRECT` |
 | `TPITRANSALG` | String | TPI AO to MO transformation algorithm | `N6` |
-| `SCHWARTZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
+| `SCHWARZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
 | `RI` (For INTS/PINTS Section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
 | `RI` (For EPINTS Section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
