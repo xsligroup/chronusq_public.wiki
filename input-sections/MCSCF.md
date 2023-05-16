@@ -21,7 +21,7 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | CASOrbital | integer(s) | CAS Orbitals IDs | N/A| No|
 | RAS1Orbital | integer(s) | RAS1 orbitals IDs | N/A | No|
 | RAS2Orbital | integer(s) | RAS2 orbitals IDs | N/A | No|
-| RAS2Orbital | integer(s) | RAS3 orbitals IDs | N/A | No|
+| RAS3Orbital | integer(s) | RAS3 orbitals IDs | N/A | No|
 | INOrbital | integer(s) | Inactive core orbitals IDs | N/A | No|
 | FVOrbital | integer(s) | frozen virtual orbitals IDs | N/A | No|
 | SwapMO    | Multiline string | Swap ordering of MOs before MCSCF computations | N/A | No |
