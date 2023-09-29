@@ -8,9 +8,9 @@
 
 <!--<br>-->
 
-#### [Input sections](input-sections/sections)
+#### [Input sections](sections)
 
-&nbsp;&nbsp;&nbsp;&nbsp; [Overview](input-sections/overview) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Overview](overview) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [QM](input-sections/qm) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Molecule](input-sections/molecule) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Basis and DFBasis](input-sections/basis-and-dfbasis) <br>
