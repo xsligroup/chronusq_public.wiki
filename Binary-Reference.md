@@ -1,6 +1,6 @@
 ## Table of contents
 
-[[_TOC_]]
+
 
 ## Details
 

@@ -1,6 +1,23 @@
 # Table of Contents
 
-[[_TOC_]]
+ 
+- [The `Basis` Section](#the-basis-section)
+  - [Details](#details)
+  - [Keywords](#keywords)
+    - [The `BASIS` Keyword](#the-basis-keyword)
+    - [The `BASISTYPE` Keyword](#the-basistype-keyword)
+  - [List of Built-in Basis Sets](#list-of-built-in-basis-sets)
+    - [Non-relativistic Bases](#non-relativistic-bases)
+    - [Relativistic Bases](#relativistic-bases)
+- [The `DFBasis` Section](#the-dfbasis-section)
+  - [Details](#details-1)
+  - [Keywords](#keywords-1)
+  - [List of Built-in Auxiliary Basis Sets](#list-of-built-in-auxiliary-basis-sets)
+- [Examples](#examples)
+  - [Built-in Basis](#built-in-basis)
+  - [Basis on Filesystem](#basis-on-filesystem)
+  - [Basis Specified in Input File](#basis-specified-in-input-file)
+
 
 # The `Basis` Section
 

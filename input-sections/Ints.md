@@ -1,6 +1,23 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `ALG` Keyword](#the-alg-keyword)
+  - [The `TPITRANSALG` Keyword](#the-tpitransalg-keyword)
+  - [The `SCHWARTZ` Keyword](#the-schwartz-keyword)
+  - [The `RI` Keyword for `INTS` or `PINTS` Section](#the-ri-keyword-for-ints-or-pints-section)
+  - [The `RI` Keyword for `EPINTS` Section](#the-ri-keyword-for-epints-section)
+  - [The `FINITENUCLEI` Keyword](#the-finitenuclei-keyword)
+  - [The `LIBCINT` Keyword](#the-libcint-keyword)
+  - [Four-component integral keywords](#four-component-integral-keywords)
+- [Example](#example)
+  - [Auxiliary basis RI with all ERIs stored](#auxiliary-basis-ri-with-all-eris-stored)
+  - [Cholesky decomposition RI with ERIs formed on the fly](#cholesky-decomposition-ri-with-eris-formed-on-the-fly)
+  - [NEO Cholesky decomposition, and obtain aux basis from (pp|pp) integrals](#neo-cholesky-decomposition-and-obtain-aux-basis-from-pppp-integrals)
+  - [NEO Cholesky decomposition using aux for (ee|ee) and (pp|pp), and print out integral error](#neo-cholesky-decomposition-using-aux-for-eeee-and-pppp-and-print-out-integral-error)
+- [References](#references)
+
 
 ## Details
 

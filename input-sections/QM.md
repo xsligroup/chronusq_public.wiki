@@ -1,6 +1,20 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `REFERENCE` Keyword](#the-reference-keyword)
+    - [DFT Functionals](#dft-functionals)
+  - [The `JOB` Keyword](#the-job-keyword)
+  - [The `X2CTYPE` Keyword](#the-x2ctype-keyword)
+  - [The `ATOMICX2C` Keyword](#the-atomicx2c-keyword)
+  - [The `SPINORBITSCALING` Keyword](#the-spinorbitscaling-keyword)
+- [Examples](#examples)
+  - [Restricted Hartree-Fock Energy](#restricted-hartree-fock-energy)
+  - [Unrestricted Kohn-Sham (B3LYP) Response](#unrestricted-kohn-sham-b3lyp-response)
+  - [Complex Generalized Kohn-Sham (LSDA) Energy](#complex-generalized-kohn-sham-lsda-energy)
+  - [Relativistic Kohn-Sham (BHandH) Electron Dynamics](#relativistic-kohn-sham-bhandh-electron-dynamics)
+
 
 ## Details
 

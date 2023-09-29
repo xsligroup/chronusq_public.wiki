@@ -1,6 +1,11 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Docker Image](#docker-image)
+- [Compiled from source](#compiled-from-source)
+- [Command line flags](#command-line-flags)
+  - [Reading in from previous job](#reading-in-from-previous-job)
+  - [Different types of restart files](#different-types-of-restart-files)
 
 ## Docker Image
 

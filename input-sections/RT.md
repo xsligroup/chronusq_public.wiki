@@ -1,6 +1,17 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `INTALG` Keyword](#the-intalg-keyword)
+  - [The `FIELD` Keyword](#the-field-keyword)
+  - [The `RESTARTSTEP` and `IRSTRT` Keywords](#the-restartstep-and-irstrt-keywords)
+  - [The `RESTART` Keyword](#the-restart-keyword)
+- [Examples](#examples)
+  - [Propagation after a "delta kick"](#propagation-after-a-delta-kick)
+  - [Propagation after SCF in a field](#propagation-after-scf-in-a-field)
+- [References](#references)
+
 
 ## Details
 

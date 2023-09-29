@@ -1,6 +1,26 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `TYPE` Keyword](#the-type-keyword)
+  - [The `PROPAGATOR` Keyword](#the-propagator-keyword)
+  - [Iterative Keywords](#iterative-keywords)
+    - [Full Diagonalization](#full-diagonalization)
+    - [Iterative Diagonalization](#iterative-diagonalization)
+  - [Frequency Dependent Response / Model Order Reduction](#frequency-dependent-response--model-order-reduction)
+    - [Response Operators](#response-operators)
+    - [The `DAMP` Keyword](#the-damp-keyword)
+    - [The `BFREQ` Keyword](#the-bfreq-keyword)
+  - [Fine Control of Diagonalization](#fine-control-of-diagonalization)
+    - [GPLHR Parameters](#gplhr-parameters)
+    - [MPI Options](#mpi-options)
+- [Examples](#examples)
+  - [Residue Response](#residue-response)
+  - [Damped FDR (All observables to electric dipole perturbation, iterative)](#damped-fdr-all-observables-to-electric-dipole-perturbation-iterative)
+  - [Damped MOR (Electric dipole response to electric dipole perturbations)](#damped-mor-electric-dipole-response-to-electric-dipole-perturbations)
+- [References](#references)
+
 
 ## Details
 

@@ -1,6 +1,20 @@
 # Table of Contents
 
-[[_TOC_]]
+ 
+- [Docker Image](#docker-image)
+- [Compilation from Source](#compilation-from-source)
+  - [Quickstart Compilation](#quickstart-compilation)
+  - [Prerequisites](#prerequisites)
+    - [Required external dependencies](#required-external-dependencies)
+    - [ChronusQ installed dependencies](#chronusq-installed-dependencies)
+    - [Libint2 for ChronusQ](#libint2-for-chronusq)
+  - [MPI enabled build](#mpi-enabled-build)
+    - [Prerequisites](#prerequisites-1)
+    - [CMake invocation](#cmake-invocation)
+  - [CMake options](#cmake-options)
+  - [Tested Toolchains](#tested-toolchains)
+  - [Citations](#citations)
+
 
 <br>
 

@@ -1,6 +1,16 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Table of contents](#table-of-contents)
+- [Details](#details)
+- [Compilation notes](#compilation-notes)
+- [Keywords](#keywords)
+  - [The `TYPE` Keyword](#the-type-keyword)
+- [Examples](#examples)
+  - [GHF CCSD](#ghf-ccsd)
+  - [X2C CCSD](#x2c-ccsd)
+- [Citations](#citations)
+
 
 ## Details
 

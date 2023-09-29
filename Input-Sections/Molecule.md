@@ -1,6 +1,13 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `GEOM` Keyword](#the-geom-keyword)
+  - [The `READGEOM` Keyword](#the-readgeom-keyword)
+  - [User-Specified Nuclear Charge](#user-specified-nuclear-charge)
+- [Example](#example)
+
 
 ## Details
 

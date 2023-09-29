@@ -1,6 +1,16 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `NANG` Keyword](#the-nang-keyword)
+  - [The `NRAD` Keyword](#the-nrad-keyword)
+  - [The `NMACRO` Keyword](#the-nmacro-keyword)
+- [Example](#example)
+  - [High accuracy grid](#high-accuracy-grid)
+  - [Small grid](#small-grid)
+- [References](#references)
+
 
 ## Details
 

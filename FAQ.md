@@ -1,6 +1,10 @@
 #### Table of contents
 
-[[_TOC_]]
+ 
+- [More questions?](#more-questions)
+- [Why isn't ChronusQ accepting my geometry input?](#why-isnt-chronusq-accepting-my-geometry-input)
+- [Why does OpenBLAS fail to detect CPU target?](#why-does-openblas-fail-to-detect-cpu-target)
+- [Why does `chronusq` linking fail on HDF5 for \_cxx11basic\_string?](#why-does-chronusq-linking-fail-on-hdf5-for-_cxx11basic_string)
 
 #### More questions?
 

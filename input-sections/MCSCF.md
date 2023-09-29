@@ -1,6 +1,34 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords Summary](#keywords-summary)
+- [The `JobType` Keyword](#the-jobtype-keyword)
+- [Keywords to partition correlation space](#keywords-to-partition-correlation-space)
+  - [The `NActO` and `NActE` Keywords](#the-nacto-and-nacte-keywords)
+  - [The `RAS1MaxHole` and `RAS3MaxElec` Keywords](#the-ras1maxhole-and-ras3maxelec-keywords)
+  - [The `*Orbital` Keywords](#the-orbital-keywords)
+  - [The `SwapMO` Keyword](#the-swapmo-keyword)
+- [Keywords to control CI diagonalization](#keywords-to-control-ci-diagonalization)
+  - [The `CIDiagAlg` Keyword](#the-cidiagalg-keyword)
+  - [The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords](#the-maxciiter-ciconv-and-energyspecific-keywords)
+  - [The `ReadCI` Keywords](#the-readci-keywords)
+- [Keywords to control orbital rotations](#keywords-to-control-orbital-rotations)
+  - [The `SCFAlg` Keyword](#the-scfalg-keyword)
+  - [The `SAWeights` Keywords](#the-saweights-keywords)
+  - [The `MaxSCFIter`, `SCFEneConv` and `SCFGradConv` Keywords](#the-maxscfiter-scfeneconv-and-scfgradconv-keywords)
+  - [The `HessDiagScale` Keyword](#the-hessdiagscale-keyword)
+- [Other Keywords](#other-keywords)
+  - [The `OsciStren` KeyWord](#the-oscistren-keyword)
+  - [The `GenIVO` KeyWord](#the-genivo-keyword)
+  - [The `PRINTMOS` Keyword](#the-printmos-keyword)
+  - [The `PRINTRDMS` Keyword](#the-printrdms-keyword)
+- [Example](#example)
+  - [CAS(3,8)-CI with solving lowest 6 roots](#cas38-ci-with-solving-lowest-6-roots)
+  - [SA6-CAS(3,8)-SCF with state averaging on lowest 6 roots](#sa6-cas38-scf-with-state-averaging-on-lowest-6-roots)
+  - [RAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots](#ras1126-28210-cisd-with-solving-lowest-6-roots)
+- [Citations](#citations)
+
 
 ## Details
 

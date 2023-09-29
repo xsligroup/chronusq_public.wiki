@@ -1,6 +1,14 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `MEM` Keyword](#the-mem-keyword)
+  - [The `NSMP` Keyword](#the-nsmp-keyword)
+- [Example](#example)
+  - [Large memory, large number of threads](#large-memory-large-number-of-threads)
+  - [Small memory footprint, serial](#small-memory-footprint-serial)
+
 
 ## Details
 

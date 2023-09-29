@@ -1,6 +1,20 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Details](#details)
+- [Keywords](#keywords)
+  - [The `GUESS` Keyword](#the-guess-keyword)
+  - [The `SWAPMO` Keyword](#the-swapmo-keyword)
+  - [The `FIELD` Keyword](#the-field-keyword)
+  - [The `ALG` Keyword](#the-alg-keyword)
+  - [The `INCFOCK` and `NINCFOCK` Keywords](#the-incfock-and-nincfock-keywords)
+  - [The `PRINTMOS` Keyword](#the-printmos-keyword)
+  - [Extrapolation Keywords](#extrapolation-keywords)
+    - [The `DIIS` and `NKEEP` Keywords](#the-diis-and-nkeep-keywords)
+    - [The `DAMP`, `DAMPPARAM`, and `DAMPERROR` Keywords](#the-damp-dampparam-and-damperror-keywords)
+- [Example](#example)
+- [References](#references)
+
 
 ## Details
 

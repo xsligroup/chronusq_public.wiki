@@ -1,6 +1,10 @@
 ## Table of contents
 
-[[_TOC_]]
+ 
+- [Input specification](#input-specification)
+- [Supported sections](#supported-sections)
+- [Example](#example)
+
 
 ## Input specification
 
