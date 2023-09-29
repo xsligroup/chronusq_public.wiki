@@ -1,5 +1,4 @@
 ## Table of contents
-
  
 - [Details](#details)
 - [Keywords Summary](#keywords-summary)

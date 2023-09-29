@@ -1,5 +1,4 @@
 ## Table of contents
-
  
 - [Input specification](#input-specification)
 - [Supported sections](#supported-sections)

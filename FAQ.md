@@ -1,5 +1,4 @@
 #### Table of contents
-
  
 - [More questions?](#more-questions)
 - [Why isn't ChronusQ accepting my geometry input?](#why-isnt-chronusq-accepting-my-geometry-input)

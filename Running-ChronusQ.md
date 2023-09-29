@@ -1,5 +1,4 @@
 ## Table of contents
-
  
 - [Docker Image](#docker-image)
 - [Compiled from source](#compiled-from-source)

@@ -1,7 +1,5 @@
 ## Table of contents
-
  
-- [Table of contents](#table-of-contents)
 - [Details](#details)
 - [Keywords](#keywords)
   - [The `NANG` Keyword](#the-nang-keyword)

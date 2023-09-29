@@ -1,5 +1,4 @@
 # Table of Contents
-
  
 - [The `Basis` Section](#the-basis-section)
   - [Details](#details)

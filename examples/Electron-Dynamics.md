@@ -1,5 +1,6 @@
-Electron dynamics can be used to simulate a variety of interesting chemical processes. Here we will use a couple of examples to get spectra from some chemical systems. While spectra are often easier to extract using response methods, this serves as an example to get you acquainted with electronic dynamic simulations in ChronusQ and a starting point for simulating more interesting phenomena.
+# Table of Contents
 
+- [Details](#details)
 - [Sodium D line splitting](#sodium-d-line-splitting)
   - [Input](#input)
   - [Output](#output)
@@ -8,6 +9,9 @@ Electron dynamics can be used to simulate a variety of interesting chemical proc
 - [Output](#output-1)
 - [References](#references)
 
+# Details 
+
+Electron dynamics can be used to simulate a variety of interesting chemical processes. Here we will use a couple of examples to get spectra from some chemical systems. While spectra are often easier to extract using response methods, this serves as an example to get you acquainted with electronic dynamic simulations in ChronusQ and a starting point for simulating more interesting phenomena.
 
 # Sodium D line splitting
 

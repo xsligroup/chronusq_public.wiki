@@ -1,6 +1,5 @@
 ## Table of contents
 
- 
 - [Details](#details)
 - [Keywords](#keywords)
   - [The `INTALG` Keyword](#the-intalg-keyword)

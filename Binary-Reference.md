@@ -1,5 +1,15 @@
 ## Table of contents
 
+- [Details](#details)
+- [Complex numbers](#complex-numbers)
+- [Datasets with spin symmetry](#datasets-with-spin-symmetry)
+- [The `INTS` Group](#the-ints-group)
+- [The `SCF` Group](#the-scf-group)
+- [The `RESP` Group](#the-resp-group)
+  - [The `RESIDUE` Group](#the-residue-group)
+  - [The `FDR` Group](#the-fdr-group)
+- [The `RT` Group](#the-rt-group)
+- [The `CC` Group](#the-cc-group)
 
 
 ## Details
