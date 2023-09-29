@@ -26,7 +26,7 @@
 
 #### [FAQ](faq)
 
-#### [Examples](examples/sections)
+#### [Examples](examples)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [HF Energy](hf-energy) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Relativistic DFT Energy](Relativistic-DFT-Energy) <br>
