@@ -8,7 +8,7 @@
 
 <!--<br>-->
 
-#### [Input sections](sections)
+#### [Input Sections](sections)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Overview](overview) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [QM](qm) <br>
