@@ -11,18 +11,18 @@
 #### [Input sections](sections)
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Overview](overview) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [QM](input-sections/qm) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Molecule](input-sections/molecule) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Basis and DFBasis](input-sections/basis-and-dfbasis) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Ints](input-sections/ints) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [DFTInts](input-sections/dftints) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [SCF](input-sections/scf) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Dynamics](input-sections/dynamics) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [RT](input-sections/rt) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Response](input-sections/response) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [CC](input-sections/cc) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](input-sections/mcscf) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [Misc](input-sections/misc) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [QM](qm) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Molecule](molecule) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Basis and DFBasis](basis-and-dfbasis) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Ints](ints) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [DFTInts](dftints) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [SCF](scf) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Dynamics](dynamics) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [RT](rt) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Response]response) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [CC](cc) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](mcscf) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [Misc](misc) <br>
 
 #### [FAQ](faq)
 
