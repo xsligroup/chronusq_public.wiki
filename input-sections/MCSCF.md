@@ -10,16 +10,13 @@
   - [The `SwapMO` Keyword](#the-swapmo-keyword)
 - [Keywords to control CI diagonalization](#keywords-to-control-ci-diagonalization)
   - [The `CIDiagAlg` Keyword](#the-cidiagalg-keyword)
-  - [The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords](#the-maxciiter-ciconv-and-energyspecific-keywords)
-  - [The `ReadCI` Keywords](#the-readci-keywords)
+  - [The `MaxCIIter` and `CIConv` Keywords](#the-maxciiter-and-ciconv-keywords)
 - [Keywords to control orbital rotations](#keywords-to-control-orbital-rotations)
   - [The `SCFAlg` Keyword](#the-scfalg-keyword)
   - [The `SAWeights` Keywords](#the-saweights-keywords)
   - [The `MaxSCFIter`, `SCFEneConv` and `SCFGradConv` Keywords](#the-maxscfiter-scfeneconv-and-scfgradconv-keywords)
   - [The `HessDiagScale` Keyword](#the-hessdiagscale-keyword)
 - [Other Keywords](#other-keywords)
-  - [The `OsciStren` KeyWord](#the-oscistren-keyword)
-  - [The `GenIVO` KeyWord](#the-genivo-keyword)
   - [The `PRINTMOS` Keyword](#the-printmos-keyword)
   - [The `PRINTRDMS` Keyword](#the-printrdms-keyword)
 - [Example](#example)
@@ -57,18 +54,13 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
 | MaxDavidsonSpace | integer | Maximum number of Davidson sub space per root | 50 | No |
 | NDavidsonGuess | integer | Guess multiplier for Davidson solver (per root) | 3 | No |
-| EnergySpecific | Multiline string | Define high energy threshold(s) and number(s) of roots | N/A | No |
-| ReadCI  | bool | Read in CI vectors and state energies from bin file | false | No |
 | SCFAlg  | String | Algorithm to do orbital rotation| AQ2nd | No|
 | MaxSCFIter  | integer | Maximum number of SCF iterations (orbital rotation) | 128| No|
 | SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
 | SCFGradConv  | Double precision float | Convergence threshold for orbital gradient during orbital rotation | $`10^{-4}`$| No|
 | HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
-| OsciStren  | integer | Compute oscillator strength among transitions of all states to first N number of states | 0 | No|
-| GenIVO | bool | Generate improved virtual orbitals if true | false | No|
 | PRINTMOS | Integer | Control printing of MO information after MCSCF procedure | $`0`$ | No | 
 | PRINTRDMS | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |  No|
-| PRINTMULT | bool | Control printing of multipole moments | false |  No|
 
 ## The `JobType` Keyword
 The `JobType` keyword basically specifies the intended computation in the input file, and keywords not related to the specified `JobType` will be ignored. Currently available `JobType`s includes:
@@ -125,31 +117,9 @@ The `CIDiagAlg` keyword specifies the algorithm to diagonalize CI Hamiltonian. A
 * `FullMatrix`: form full CI matrix in core and then use BLAS function to perform diagonalization. This option is not implemented for `RAS` jobs at this moment. 
 * `Davidson`: use davidson algorithm to iteratively diagonalize the lowest `NRoots` number of states. This is very usefully where only ground state and a few excited states are of interest in  large CI calculations. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is actually slower than `FullMatrix`.
 
-### The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords
+### The `MaxCIIter` and `CIConv` Keywords
 
-The `MaxCIIter`, `CIConv` and `EnergySpecific` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. As shown below in the example, each line following `EnergySpecific` keyword defines one high energy threshold (in Hartree; the first entry) above ground state and the number of roots requested (the second entry) above the specific threshold. Multiple energy thresholds can be set by multiple lines. Note: when energy specific setting is specified, `NRoots` keyword will define the number of low energy states requested. The total number of roots requested will be the sum of the numbers of low energy roots and roots above each energy level.
-
-Sample:
-```
-[MCSCF]
-NRoots = 2
-ENERGYSPECIFIC:
- 18.0 18
- 44.0 10
-```
-The output is
-```
-    Number of Roots Requested:               30
-    ......
-    Energy specific settings:
-    Energy threshold:                        1.800e+01   #Roots:18
-    Energy threshold:                        4.400e+01   #Roots:10
-    Number of low energy roots:              2
-```
-
-### The `ReadCI` Keywords
-
-It is used to read in CI eigenvectors and eigenvalues from bin file(s) to avoid solving the CI problem again. Please make sure the space partitions are the same and the number of roots requested to be not larger than the one used in the previous calculations (bin file).
+The `MaxCIIter` and `CIConv` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. 'MaxCIIter' controls the max number of Davidson iterations. Requesting N roots will return the lowest energy N roots.
 
 ## Keywords to control orbital rotations
 
@@ -193,14 +163,6 @@ Use to control orbital rotation iterations. Program finishes when both energy ch
 Use to scale Hessian diagonal elements when doing orbital rotation, and it's only valid for `AQ2nd` and `Q2nd`. A larger `HessDiagScale` will result in a smaller step size during orbital rotations. Sometimes, it helps convergence when using those approximated Hessians.
 
 ## Other Keywords
-
-### The `OsciStren` KeyWord
-
-Request oscillator strength calculations between computed CI states. Input is an integer `N`, and transitions of all states to the first `N` number of states will be computed. **Currently only two component calculations are supported.**
-
-### The `GenIVO` KeyWord
-
-Whether to generate improved virtual orbitals after MCSCF completes. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form a less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in a latter MRCI or RASCI calculations. 
 
 ### The `PRINTMOS` Keyword
 
