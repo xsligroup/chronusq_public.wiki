@@ -24,8 +24,8 @@ The `DFTINT` input section specifies details of the integration grid used in den
 | `NANG` | Integer | Number of angular points in DFT grid | $`302`$ |
 | `NRAD` | Integer | Number of radial points in DFT grid | $`100`$ |
 | `NMACRO` | Integer | Number of radial shells in each DFT batch | $`4`$ |
-| `"INHOUSE"` | Boolean | Whether to use CQ's in-house DFT engine | $`TRUE`$ |
-| `"GAUXC"` | Boolean | Whether to use GauXC as the DFT engine | $`FALSE`$ |
+| `"INHOUSE"` | Boolean | Whether to use CQ's in-house DFT engine | TRUE |
+| `"GAUXC"` | Boolean | Whether to use GauXC as the DFT engine | FALSE |
 
 ### The `NANG` Keyword
 
