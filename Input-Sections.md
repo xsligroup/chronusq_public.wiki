@@ -6,6 +6,7 @@
 - [Basis](basis): Specification of the basis used for the calculation
 - [Ints](ints): Options to control integral computation
 - [DFTInts](dftints): Options to control DFT grid evaluation
+- [GauXC](gauxc): Options to control GauXC DFT Engine 
 - [Dynamics](dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient
 - [SCF](scf): Options to control SCF procedure
 - [RT](rt): Options to control real time electron dynamics procedure
