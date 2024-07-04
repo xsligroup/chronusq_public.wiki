@@ -19,10 +19,10 @@ This is a quick list of keywords and defaults across all sections of ChronusQ. T
 | `INTS` | `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` | No |
 | `INTS` | `CDRI_THRESHOLD` | Double precision float | Criterion for inclusion in Cholesky decomposition based RI | $`10^{-4}`$ | No |
 | `INTS` | `FINITE_NUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | No |
-| `DFTINTS` | `EPS` | Double precision float | Screening tolerance on the DFT grid | $`10^{-12}`$ | No |
-| `DFTINTS` | `NANG` | Integer | Number of angular points in DFT grid | $`302`$ | No |
-| `DFTINTS` | `NRAD` | Integer | Number of radial points in DFT grid | $`100`$ | No |
-| `DFTINTS` | `NMACRO` | Integer | Number of radial shells in each DFT batch | $`4`$ | No |
+| `DFTINT` | `EPS` | Double precision float | Screening tolerance on the DFT grid | $`10^{-12}`$ | No |
+| `DFTINT` | `NANG` | Integer | Number of angular points in DFT grid | $`302`$ | No |
+| `DFTINT` | `NRAD` | Integer | Number of radial points in DFT grid | $`100`$ | No |
+| `DFTINT` | `NMACRO` | Integer | Number of radial shells in each DFT batch | $`4`$ | No |
 | `SCF` | `GUESS` | String | Initial guess for reference wave function | `SAD` | No |
 | `SCF` | `FIELD` | Multiline string | Static external field specification in which to perform optimization | None | No |
 | `SCF` | `ALG` | String | Algorithm for SCF procedure | `CONVENTIONAL` | No |
