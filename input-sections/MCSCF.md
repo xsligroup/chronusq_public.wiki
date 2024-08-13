@@ -26,6 +26,7 @@
   - [CAS(3,8)-CI with solving lowest 6 roots](#cas38-ci-with-solving-lowest-6-roots)
   - [SA6-CAS(3,8)-SCF with state averaging on lowest 6 roots](#sa6-cas38-scf-with-state-averaging-on-lowest-6-roots)
   - [RAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots](#ras1126-28210-cisd-with-solving-lowest-6-roots)
+  - [DAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots](#das1126-28210-cisd-with-solving-lowest-6-roots)
 - [Citations](#citations)
 
 
@@ -248,8 +249,29 @@ RAS1MaxHole = 2
 RAS3MaxElec = 2
 CIDiagAlg = Davidson
 ```
-Input explained: 
+#### Input explained: 
+
 Doing a RASCI calculation with 8 orbitals in RAS I, 8 orbitals in RAS II, and 10 orbitals in RAS III. There are a total of 11 electrons in these orbitals. We are looking to get 6 roots. For RAS I it will have a maximum of 2 holes and for RAS III it will have a maximum of 2 electrons. We are going to but using the Davidson algorithm in this calculation.
+
+### DAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots
+```
+[CI]
+JOBTYPE = CASCI
+NACTORB = 26
+NACTELEC = 11
+DAS = 7
+ {[4e,4o,"RAS I",2x],2+}
+ {[3e,4o,"RAS IIa"],[0e,4o,"RAS IIb"]}
+ {[0e,4o,"RAS IIIa",2x],[0e,2o,"RAS IIIb"],2-}
+NRoots = 6
+CIDiagAlg = Davidson
+CISIGMA2EALG = KnowlesHandy
+```
+#### Input explained: 
+
+Doing a DASCI calculation with a total of 26 orbitals and 11 electrons. There are a total of 7 DAS spaces. The first two DAS spaces are label as "RAS I" and make up a group denoted by the {}. These spaces both have 4 electrons and 4 orbitals. The group allows a maximum of 2 holes denoted as (2+). The following two DAS spaces are label as "RAS IIa" and "RAS IIb". "RAS IIa" has 3 electrons and 4 orbitals and "RAS IIb" has 0 electrons and 4 orbitals. This group is equalivant to a CAS space. The last three DAS spaces are label as "RAS IIIa" and "RAS IIIb". The first two of the DAS spaces of this group both have 0 electrons and 4 orbitals and the last DAS space of this group has 0 electrons and 2 orbitals. The group allows a maximum of 2 electrons denoted as (2-). We are looking to get 6 roots. We are going to but using the Davidson algorithm in this calculation.
+
+NOTE: This is equlivant to doing the above RASCI input example calculation wise
 
 ## Citations
 
