@@ -251,7 +251,7 @@ CIDiagAlg = Davidson
 ```
 #### Input explained: 
 
-Doing a RASCI calculation with 8 orbitals in RAS I, 8 orbitals in RAS II, and 10 orbitals in RAS III. There are a total of 11 electrons in these orbitals. We are looking to get 6 roots. For RAS I it will have a maximum of 2 holes and for RAS III it will have a maximum of 2 electrons. We are going to but using the Davidson algorithm in this calculation.
+Doing a RASCI calculation with 8 orbitals in RAS I, 8 orbitals in RAS II, and 10 orbitals in RAS III. There are a total of 11 electrons in these orbitals. We are looking to get 6 roots. For RAS I it will have a maximum of 2 holes and for RAS III it will have a maximum of 2 electrons. We are going to be using the Davidson algorithm in this calculation.
 
 ### DAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots
 ```
@@ -269,7 +269,7 @@ CISIGMA2EALG = KnowlesHandy
 ```
 #### Input explained: 
 
-Doing a DASCI calculation with a total of 26 orbitals and 11 electrons. There are a total of 7 DAS spaces. The first two DAS spaces are label as "RAS I" and make up a group denoted by the {}. These spaces both have 4 electrons and 4 orbitals. The group allows a maximum of 2 holes denoted as (2+). The following two DAS spaces are label as "RAS IIa" and "RAS IIb". "RAS IIa" has 3 electrons and 4 orbitals and "RAS IIb" has 0 electrons and 4 orbitals. This group is equalivant to a CAS space. The last three DAS spaces are label as "RAS IIIa" and "RAS IIIb". The first two of the DAS spaces of this group both have 0 electrons and 4 orbitals and the last DAS space of this group has 0 electrons and 2 orbitals. The group allows a maximum of 2 electrons denoted as (2-). We are looking to get 6 roots. We are going to but using the Davidson algorithm in this calculation.
+Doing a DASCI calculation with a total of 26 orbitals and 11 electrons. There are a total of 7 DAS spaces. The first two DAS spaces are label as "RAS I" and make up a group denoted by the {}. These spaces both have 4 electrons and 4 orbitals. The group allows a maximum of 2 holes denoted as (2+). The following two DAS spaces are label as "RAS IIa" and "RAS IIb". "RAS IIa" has 3 electrons and 4 orbitals and "RAS IIb" has 0 electrons and 4 orbitals. This group is equalivant to a CAS space. The last three DAS spaces are label as "RAS IIIa" and "RAS IIIb". The first two of the DAS spaces of this group both have 0 electrons and 4 orbitals and the last DAS space of this group has 0 electrons and 2 orbitals. The group allows a maximum of 2 electrons denoted as (2-). We are looking to get 6 roots. We are going to be using the Davidson algorithm in this calculation.
 
 NOTE: This is equlivant to doing the above RASCI input example calculation wise
 
