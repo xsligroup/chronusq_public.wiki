@@ -248,6 +248,9 @@ RAS1MaxHole = 2
 RAS3MaxElec = 2
 CIDiagAlg = Davidson
 ```
+Input explained: 
+Doing a RASCI calculation with 8 orbitals in RAS I, 8 orbitals in RAS II, and 10 orbitals in RAS III. There are a total of 11 electrons in these orbitals. We are looking to get 6 roots. For RAS I it will have a maximum of 2 holes and for RAS III it will have a maximum of 2 electrons. We are going to but using the Davidson algorithm in this calculation.
+
 ## Citations
 
 1. Andrew J. Jenkins, Hongbin Liu, Joseph M. Kasper, Michael J. Frisch, and Xiaosong Li (2019). [Variational Relativistic Two-Component Complete-Active-Space Self-Consistent Field Method](https://pubs.acs.org/doi/10.1021/acs.jctc.9b00011) *Journal of Chemical Theory and Computation*, 2019, 15, 5, 2974–2982.
