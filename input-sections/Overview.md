@@ -48,9 +48,11 @@ There are currently 9 supported input sections in the ChronusQ input file. Three
 - [Basis](/input-sections/basis): Specification of the basis used for the calculation. **Required.**
 - [QM](/input-sections/qm): Specification of the Hamiltonian, wavefunction, and type of calculation. **Required.**
 - [Ints](/input-sections/ints): Options to control integral computation. Optional.
-- [DFTInts](/input-sections/dftints): Options to control DFT grid evaluation. Optional.
+- [DFTInt](/input-sections/dftint): Options to control DFT grid evaluation. Optional.
+- [GauXC](/input-sections/gauxc): Options to control GauXC DFT engine. Optional.
 - [SCF](/input-sections/scf): Options to control SCF procedure. Optional.
 - [RT](/input-sections/rt): Options to control real time electron dynamics procedure. *Required for RT jobs.*
+- [Dynamics](/input-sections/dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
 - [Response](/input-sections/resp): Options to control response theory procedures. *Required for Resp jobs.*
 - [Misc](/input-sections/misc): Options to specify computational model. (parallelism, memory) Optional.
 

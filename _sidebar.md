@@ -15,11 +15,13 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [Molecule](molecule) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Basis and DFBasis](basis-and-dfbasis) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Ints](ints) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [DFTInts](dftints) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [DFTInt](dftint) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [GauXC](gauxc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [SCF](scf) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Dynamics](dynamics) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [RT](rt) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Response](response) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [CC](cc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](mcscf) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Misc](misc) <br>
 

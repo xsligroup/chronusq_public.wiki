@@ -61,6 +61,7 @@ The `GUESS` keyword defines the method for producing the initial one-particle re
 3. `READMO`: Read MO coefficients from ChronusQ restart file (specified with `-b`) or old restart file (specified with `-z`).
 4. `READDEN`: Read 1PDM from ChronusQ restart file (specified with `-b`), old restart file (specified with `-z`), or scratch file (specified with `-s`). If restarting from 1PDM of different size or type, use `-s` to avoid errors with overwriting datasets of different size or type.
 5. `FCHKMO`: Read MO coefficients from ChronusQ scratch file (specified with `-s`), where the scratch file should be an fchk file from the Gaussian software package. ChronusQ does not match the default underlying basis representation in Gaussian (e.g., orthogonalization, primitive deletion, etc.) and we recommend using the following Gaussian IOp: IOp(3/60=-1).
+6. `TIGHT` : Occupy the tightest orbital(s) for the 1PDM
 ### The `SWAPMO` Keyword
 The `SWAPMO` keyword is an optional keyword to be used in conjunction with `SCF.GUESS=READMO`. It swaps the ordering of MOs, which can be useful when trying to converge to a specific state. Below is a basic example that swaps the ordering of MOs 2 and 3.
 ```

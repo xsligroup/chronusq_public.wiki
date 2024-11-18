@@ -10,19 +10,23 @@
   - [The `SwapMO` Keyword](#the-swapmo-keyword)
 - [Keywords to control CI diagonalization](#keywords-to-control-ci-diagonalization)
   - [The `CIDiagAlg` Keyword](#the-cidiagalg-keyword)
-  - [The `MaxCIIter` and `CIConv` Keywords](#the-maxciiter-and-ciconv-keywords)
+  - [The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords](#the-maxciiter-ciconv-and-energyspecific-keywords)
+  - [The `ReadCI` Keywords](#the-readci-keywords)
 - [Keywords to control orbital rotations](#keywords-to-control-orbital-rotations)
   - [The `SCFAlg` Keyword](#the-scfalg-keyword)
   - [The `SAWeights` Keywords](#the-saweights-keywords)
   - [The `MaxSCFIter`, `SCFEneConv` and `SCFGradConv` Keywords](#the-maxscfiter-scfeneconv-and-scfgradconv-keywords)
   - [The `HessDiagScale` Keyword](#the-hessdiagscale-keyword)
 - [Other Keywords](#other-keywords)
+  - [The `OsciStren` KeyWord](#the-oscistren-keyword)
+  - [The `GenIVO` KeyWord](#the-genivo-keyword)
   - [The `PRINTMOS` Keyword](#the-printmos-keyword)
   - [The `PRINTRDMS` Keyword](#the-printrdms-keyword)
 - [Example](#example)
   - [CAS(3,8)-CI with solving lowest 6 roots](#cas38-ci-with-solving-lowest-6-roots)
   - [SA6-CAS(3,8)-SCF with state averaging on lowest 6 roots](#sa6-cas38-scf-with-state-averaging-on-lowest-6-roots)
   - [RAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots](#ras1126-28210-cisd-with-solving-lowest-6-roots)
+  - [DAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots](#das1126-28210-cisd-with-solving-lowest-6-roots)
 - [Citations](#citations)
 
 
@@ -54,13 +58,18 @@ The `MCSCF` section handles the Multi-Configurational Self-Consistent Field para
 | CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
 | MaxDavidsonSpace | integer | Maximum number of Davidson sub space per root | 50 | No |
 | NDavidsonGuess | integer | Guess multiplier for Davidson solver (per root) | 3 | No |
+| EnergySpecific | Multiline string | Define high energy threshold(s) and number(s) of roots | N/A | No |
+| ReadCI  | bool | Read in CI vectors and state energies from bin file | false | No |
 | SCFAlg  | String | Algorithm to do orbital rotation| AQ2nd | No|
 | MaxSCFIter  | integer | Maximum number of SCF iterations (orbital rotation) | 128| No|
 | SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
 | SCFGradConv  | Double precision float | Convergence threshold for orbital gradient during orbital rotation | $`10^{-4}`$| No|
 | HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
+| OsciStren  | integer | Compute oscillator strength among transitions of all states to first N number of states | 0 | No|
+| GenIVO | bool | Generate improved virtual orbitals if true | false | No|
 | PRINTMOS | Integer | Control printing of MO information after MCSCF procedure | $`0`$ | No | 
 | PRINTRDMS | Integer | Control printing of RDM information after MCSCF procedure | $`0`$ |  No|
+| PRINTMULT | bool | Control printing of multipole moments | false |  No|
 
 ## The `JobType` Keyword
 The `JobType` keyword basically specifies the intended computation in the input file, and keywords not related to the specified `JobType` will be ignored. Currently available `JobType`s includes:
@@ -117,9 +126,31 @@ The `CIDiagAlg` keyword specifies the algorithm to diagonalize CI Hamiltonian. A
 * `FullMatrix`: form full CI matrix in core and then use BLAS function to perform diagonalization. This option is not implemented for `RAS` jobs at this moment. 
 * `Davidson`: use davidson algorithm to iteratively diagonalize the lowest `NRoots` number of states. This is very usefully where only ground state and a few excited states are of interest in  large CI calculations. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is actually slower than `FullMatrix`.
 
-### The `MaxCIIter` and `CIConv` Keywords
+### The `MaxCIIter`, `CIConv` and `EnergySpecific` Keywords
 
-The `MaxCIIter` and `CIConv` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. 'MaxCIIter' controls the max number of Davidson iterations. Requesting N roots will return the lowest energy N roots.
+The `MaxCIIter`, `CIConv` and `EnergySpecific` keywords are only used in `Davidson` algorithm. `CIConv` is measured by the norm of CI vector residues. As shown below in the example, each line following `EnergySpecific` keyword defines one high energy threshold (in Hartree; the first entry) above ground state and the number of roots requested (the second entry) above the specific threshold. Multiple energy thresholds can be set by multiple lines. Note: when energy specific setting is specified, `NRoots` keyword will define the number of low energy states requested. The total number of roots requested will be the sum of the numbers of low energy roots and roots above each energy level.
+
+Sample:
+```
+[MCSCF]
+NRoots = 2
+ENERGYSPECIFIC:
+ 18.0 18
+ 44.0 10
+```
+The output is
+```
+    Number of Roots Requested:               30
+    ......
+    Energy specific settings:
+    Energy threshold:                        1.800e+01   #Roots:18
+    Energy threshold:                        4.400e+01   #Roots:10
+    Number of low energy roots:              2
+```
+
+### The `ReadCI` Keywords
+
+It is used to read in CI eigenvectors and eigenvalues from bin file(s) to avoid solving the CI problem again. Please make sure the space partitions are the same and the number of roots requested to be not larger than the one used in the previous calculations (bin file).
 
 ## Keywords to control orbital rotations
 
@@ -163,6 +194,14 @@ Use to control orbital rotation iterations. Program finishes when both energy ch
 Use to scale Hessian diagonal elements when doing orbital rotation, and it's only valid for `AQ2nd` and `Q2nd`. A larger `HessDiagScale` will result in a smaller step size during orbital rotations. Sometimes, it helps convergence when using those approximated Hessians.
 
 ## Other Keywords
+
+### The `OsciStren` KeyWord
+
+Request oscillator strength calculations between computed CI states. Input is an integer `N`, and transitions of all states to the first `N` number of states will be computed. **Currently only two component calculations are supported.**
+
+### The `GenIVO` KeyWord
+
+Whether to generate improved virtual orbitals after MCSCF completes. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form a less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in a latter MRCI or RASCI calculations. 
 
 ### The `PRINTMOS` Keyword
 
@@ -210,6 +249,30 @@ RAS1MaxHole = 2
 RAS3MaxElec = 2
 CIDiagAlg = Davidson
 ```
+#### Input explained: 
+
+Doing a RASCI calculation with 8 orbitals in RAS I, 8 orbitals in RAS II, and 10 orbitals in RAS III. There are a total of 11 electrons in these orbitals. We are looking to get 6 roots. For RAS I it will have a maximum of 2 holes and for RAS III it will have a maximum of 2 electrons. We are going to be using the Davidson algorithm in this calculation.
+
+### DAS(11,26)-(2,8,2,10)-CISD with solving lowest 6 roots
+```
+[CI]
+JOBTYPE = CASCI
+NACTORB = 26
+NACTELEC = 11
+DAS = 7
+ {[4e,4o,"RAS I",2x],2+}
+ {[3e,4o,"RAS IIa"],[0e,4o,"RAS IIb"]}
+ {[0e,4o,"RAS IIIa",2x],[0e,2o,"RAS IIIb"],2-}
+NRoots = 6
+CIDiagAlg = Davidson
+CISIGMA2EALG = KnowlesHandy
+```
+#### Input explained: 
+
+Doing a DASCI calculation with a total of 26 orbitals and 11 electrons. There are a total of 7 DAS spaces. The first two DAS spaces are label as "RAS I" and make up a group denoted by the {}. These spaces both have 4 electrons and 4 orbitals. The group allows a maximum of 2 holes denoted as (2+). The following two DAS spaces are label as "RAS IIa" and "RAS IIb". "RAS IIa" has 3 electrons and 4 orbitals and "RAS IIb" has 0 electrons and 4 orbitals. This group is equalivant to a CAS space. The last three DAS spaces are label as "RAS IIIa" and "RAS IIIb". The first two of the DAS spaces of this group both have 0 electrons and 4 orbitals and the last DAS space of this group has 0 electrons and 2 orbitals. The group allows a maximum of 2 electrons denoted as (2-). We are looking to get 6 roots. We are going to be using the Davidson algorithm in this calculation.
+
+NOTE: This is equlivant to doing the above RASCI input example calculation wise
+
 ## Citations
 
 1. Andrew J. Jenkins, Hongbin Liu, Joseph M. Kasper, Michael J. Frisch, and Xiaosong Li (2019). [Variational Relativistic Two-Component Complete-Active-Space Self-Consistent Field Method](https://pubs.acs.org/doi/10.1021/acs.jctc.9b00011) *Journal of Chemical Theory and Computation*, 2019, 15, 5, 2974–2982.

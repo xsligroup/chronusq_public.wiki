@@ -11,7 +11,7 @@ Chronus Quantum is an <i>ab initio</i> computational chemistry software package 
 ## Get the code
 
 There are two main ways to start using Chronus Quantum:
-1. Build from [source code](https://github.com/xsligroup/chronusq_public)
+1. Build from [source code](https://urania.chem.washington.edu/chronusq/chronusq_public)
 2. Pull Docker image from [DockerHub](https://hub.docker.com/r/uwligroup/chronusq) 
 
 More detailed information on building Chronus Quantum can be found in the [**Getting ChronusQ**](getting-chronusq) section

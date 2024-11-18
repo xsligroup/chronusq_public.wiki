@@ -41,7 +41,7 @@ To run the docker image, see [running ChronusQ](running-chronusq#docker-image).
 
 If you have all the prerequisites, all you have to do is:
 ```
-git clone https://github.com/xsligroup/chronusq_public.git
+git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
 mkdir chronusq_public/build && cd chronusq_public/build
 cmake ..
 cmake --build .
@@ -81,7 +81,6 @@ During the build process, if ChronusQ cannot find a previously built version of 
 
 - [Libint2](https://github.com/evaleev/libint/) [1] GTO integral library.
 - [LibXC](http://octopus-code.org/wiki/Libxc) [2] for exchange-correlation kernel evaluation
-- [Libcint](https://github.com/sunqm/libcint) [3] GTO integral library.
 - [GTest](https://github.com/abseil/googletest) Unit testing framework.
 - [OpenBLAS](http://www.openblas.net) for threaded linear algebra (only compiled if MKL is not found)
 
@@ -165,7 +164,3 @@ invocation.
 [2] Miguel A. L. Marques; Micael J. T. Oliveira; and Tobias Burnus; Libxc: a
       library of exchange and correlation functionals for density functional 
       theory; Comput. Phys. Commun. 183, 2272 (2012) OAI: arXiv:1203.1739
-
-[3] Shiming Sun; Libcint: An efficient general integral library for Gaussian basis functions; J. Comp. Chem. 36, 1664 (2015) DOI: 10.1002/jcc.23981
-
-

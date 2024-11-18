@@ -3,13 +3,18 @@
 - [Details](#details)
 - [Keywords](#keywords)
   - [The `ALG` Keyword](#the-alg-keyword)
+  - [The `TPITRANSALG` Keyword](#the-tpitransalg-keyword)
   - [The `SCHWARTZ` Keyword](#the-schwartz-keyword)
   - [The `RI` Keyword for `INTS` or `PINTS` Section](#the-ri-keyword-for-ints-or-pints-section)
+  - [The `RI` Keyword for `EPINTS` Section](#the-ri-keyword-for-epints-section)
   - [The `FINITENUCLEI` Keyword](#the-finitenuclei-keyword)
   - [The `LIBCINT` Keyword](#the-libcint-keyword)
+  - [Four-component integral keywords](#four-component-integral-keywords)
 - [Example](#example)
   - [Auxiliary basis RI with all ERIs stored](#auxiliary-basis-ri-with-all-eris-stored)
   - [Cholesky decomposition RI with ERIs formed on the fly](#cholesky-decomposition-ri-with-eris-formed-on-the-fly)
+  - [NEO Cholesky decomposition, and obtain aux basis from (pp|pp) integrals](#neo-cholesky-decomposition-and-obtain-aux-basis-from-pppp-integrals)
+  - [NEO Cholesky decomposition using aux for (ee|ee) and (pp|pp), and print out integral error](#neo-cholesky-decomposition-using-aux-for-eeee-and-pppp-and-print-out-integral-error)
 - [References](#references)
 
 
@@ -29,8 +34,10 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | ------- | ---- | ----------- | ------- |
 | `ALG` | String | ERI contraction algorithm | `DIRECT` |
 | `GRADALG` | String | ERI contraction algorithm for gradient integrals| `DIRECT` |
+| `TPITRANSALG` | String | TPI AO to MO transformation algorithm | `N6` |
 | `SCHWARZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
-| `RI` | String | Method for the resolution of identity approximation (RI) | `FALSE` |
+| `RI` (For INTS/PINTS Section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
+| `RI` (For EPINTS Section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
 | `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-2}`$ |
 | `RIMINSHRINK` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
@@ -40,6 +47,13 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RIPRINTERROR` | Boolean | Do Error Analysis for NEO Integrals | `FALSE` |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | Cholesky RI explicitly build 4-index | `FALSE`|
 | `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
+| `BARECOULOMB` | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `FALSE` |
+| `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
+| `SSSS` | Boolean | Include the SSSS Dirac-Coulumb terms in four-component calculation | `FALSE` |
+| `BREIT` | Boolean | `DC` + `GAUNT` + `GAUGE` | `FALSE` |
+| `GAUNT` | Boolean | Include Gaunt terms in four-component calculation | `FALSE` |
+| `GAUGE` | Boolean | Include Gauge terms in four-component calculation  | `FALSE` |
+
 
 
 ### The `ALG` Keyword
@@ -50,6 +64,11 @@ ChronusQ currently supports two types of ERI contraction algorithms:
   * This is the default in ChronusQ due to the negligible memory requirement and efficiency through screening. However, if the memory required to store the ERI tensor in core is readily available, the INCORE integral contraction will often be much more efficient
 * `INCORE`: In-Core ERI contraction
   * The integral contraction is performed in-core using optimized level-3 BLAS operations. The option is wildly memory intensive, but if the memory can be afforded, the option is highly efficient. If this option is chosen and there is not enough memory specified, the job will end and the amount of memory required for the ERI storage will be written to the log file.
+
+### The `TPITRANSALG` Keyword
+* `N6`: can be `INCORE` or `DIRECT`. 
+  * The first half transformation uses same functions to build Fock matrix in SingleSlater. In the case with `DIRECT` algorithm, Schwartz screening will be applied with transformation.
+* `N5`: currently only `INCORE` is implemented. 
 
 ### The `SCHWARTZ` Keyword
 
@@ -81,6 +100,66 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
   - Individual ERI and CD vectors are all dynamically controlled
 - `TRADITIONAL`
   - The traditional one-step algorithm
+
+
+### The `RI` Keyword for `EPINTS` Section
+
+For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|pp) can be Cholesky decomposed, using either electronic or protonic auxiliary basis, or both at the same time.  
+
+For now, CQ has 3 options to approximate (ee|pp) integrals.
+
+Option 1: Using electronic aux basis (using M,N as index), formed from (ee|ee)
+```math
+\left( ee \vert pp \right) \approx \sum_M L_{ee}^{M} L_{pp}^{M}
+````
+
+where
+```math
+L_{ee}^M = \sum_N  \left( ee \vert N \right) \left( N \vert M \right)^{-1/2} \\
+L_{pp}^M = \sum_N  \left( pp \vert N \right) \left( N \vert M \right)^{-1/2} 
+```
+
+Option 2: Using protonic aux basis (using R,S as index), formed from (pp|pp)
+```math
+\left( ee \vert pp \right) \approx \sum_R L_{ee}^{R} L_{pp}^{R}
+````
+
+where
+```math
+L_{ee}^R = \sum_S  \left( ee \vert S \right) \left( S \vert R \right)^{-1/2} \\
+L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2} 
+```
+
+
+Option 3: Using both electronic aux basis (using M,N as index) and protonic aux basis (using R,S as index)
+```math
+\left( ee \vert pp \right) \approx \sum_M \sum_R L_{ee}^{M} A_{MR} L_{pp}^{R}
+````
+
+where
+```math
+L_{ee}^M = \sum_N  \left( ee \vert N \right) \left( N \vert M \right)^{-1/2} \\
+L_{pp}^R = \sum_S  \left( pp \vert S \right) \left( S \vert R \right)^{-1/2} \\
+A_{MR} =  \left( M \vert N \right)^{-1/2} \left( N \vert S \right)  \left( S \vert R \right)^{-1/2} 
+```
+
+The user have the following options to set for (ee|pp) Cholesky decomposition.
+
+- `AUTO` (**Default**)
+  - Check and see if there's any aux basis available from (ee|ee) and (pp|pp). If so, then use those to generate approximate (ee|pp). If there's no aux basis available, then default to 4-index.
+
+- `FALSE`
+  - Do not do any RI approximation method. Use 4-index
+
+- `ELEC_AUX`
+  - Use aux basis from (ee|ee) to approximate (ee|pp). If (ee|ee) is not a RI/CD object, then force generate one for this purpose. If (ee|ee) in determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
+
+- `PROT_AUX`
+  - Use aux basis from (pp|pp) to approximate (ee|pp). If (pp|pp) is not a RI/CD object, then force generate one for this purpose. If (pp|pp) in determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
+
+- `ELEC_AND_PROT_AUX`
+  - Use aux basis from (ee|ee) and (pp|pp) to approximate (ee|pp). If they are not RI/CD objects, then force generate one for this purpose. If they are determined to be incore 4-index, then will do CD using the precomputed 4-index TPI to bring some savings.
+
 
 ### The `FINITENUCLEI` Keyword
 
@@ -114,6 +193,10 @@ The options for `LIBCINT` are
 - `TRUE`
   - Use libcint library
 
+### Four-component integral keywords
+
+`BARECOULOMB`, `DIRACCOULOMB`, `SSSS`, `GAUNT`, `GAUGE` and `BREIT`. See description in the `Keywords` section.
+
 ## Example
 
 ### Auxiliary basis RI with all ERIs stored
@@ -128,8 +211,33 @@ ri = auxbasis
 
 ```
 [INTS]
-alg = incore
+alg = direct
 ri = dynamiceri
+```
+
+### NEO Cholesky decomposition, and obtain aux basis from (pp|pp) integrals
+```
+[INTS]
+alg = incore
+ri  = false
+ 
+[PINTS]
+alg = incore
+ri  = dynamiceri
+rithreshold = 1e-4
+ 
+[EPINTS]
+alg = incore
+#ri=auto can automatically detect what aux basis is available
+ri = auto
+```
+
+### NEO Cholesky decomposition using aux for (ee|ee) and (pp|pp), and print out integral error
+```
+[EPINTS]
+alg = incore
+ri = elec_and_prot_aux
+riprinterror = true
 ```
 
 ## References

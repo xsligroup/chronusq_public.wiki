@@ -5,6 +5,7 @@
   - [The `NANG` Keyword](#the-nang-keyword)
   - [The `NRAD` Keyword](#the-nrad-keyword)
   - [The `NMACRO` Keyword](#the-nmacro-keyword)
+  - [The `GAUXC` Keyword or The `INHOUSE` Keyword](#The-gauxc-keyword-or-the-inhouse-keyword)
 - [Example](#example)
   - [High accuracy grid](#high-accuracy-grid)
   - [Small grid](#small-grid)
@@ -23,6 +24,8 @@ The `DFTINT` input section specifies details of the integration grid used in den
 | `NANG` | Integer | Number of angular points in DFT grid | $`302`$ |
 | `NRAD` | Integer | Number of radial points in DFT grid | $`100`$ |
 | `NMACRO` | Integer | Number of radial shells in each DFT batch | $`4`$ |
+| `"INHOUSE"` | Boolean | Whether to use CQ's in-house DFT engine | TRUE |
+| `"GAUXC"` | Boolean | Whether to use GauXC as the DFT engine | FALSE |
 
 ### The `NANG` Keyword
 
@@ -41,6 +44,11 @@ ChronusQ uses an Euler-Maclaurin scheme for radial integration. This scheme uses
 ### The `NMACRO` Keyword
 
 The `NMACRO` keyword controls the number of radial shells per parallel batch during the integration. **For most cases, the default is sufficient.** If specifying number of radial shells with `NRAD`, the user should be sure that `NRAD` is evenly divisible by `NMACRO` for highest efficiency.
+
+### The `GAUXC` Keyword or The `INHOUSE` Keyword
+
+These keywords controls whether to use CQ's in-house DFT engine or use GauXC as the DFT engine. CQ's in-house DFT engine is used by default. Setting `GAUXC=TRUE` or `INHOUSE=FALSE` will enable GauXC engine, which offers speedup in XC due to efficient batching and has GPU capability.
+Note that specific GauXC options should be set in `[GAUXC]` section. GauXC will try to use the grid specified in `[DFTINT]` if possible. If grid in `[DFTINT]` section is not set or not available in GauXC, then GauXC will use `ULTRAFINE` grid (NRAD=99,NANG=590) by default.
 
 ## Example
 
