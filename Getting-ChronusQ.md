@@ -41,7 +41,7 @@ To run the docker image, see [running ChronusQ](running-chronusq#docker-image).
 
 If you have all the prerequisites, all you have to do is:
 ```
-git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
+git clone https://github.com/xsligroup/chronusq_public.git 
 mkdir chronusq_public/build && cd chronusq_public/build
 cmake ..
 cmake --build .
@@ -86,9 +86,9 @@ During the build process, if ChronusQ cannot find a previously built version of 
 
 ### Libint2 for ChronusQ
 
-A Libint2 library has been generated specifically for ChronusQ, and can be found [here](https://urania.chem.washington.edu/chronusq/libint-cq). This library includes up to first order integral gradients for basis functions up to angular momentum 5 (H functions), so there are a large number of routines to compile. Because the compilation may take a while, it is recommended to install this separately if you plan to compile ChronusQ regularly. To do this, follow the procedure below:
+A Libint2 library has been generated specifically for ChronusQ, and can be found [here](https://github.com/xsligroup/libint-cq). This library includes up to first order integral gradients for basis functions up to angular momentum 5 (H functions), so there are a large number of routines to compile. Because the compilation may take a while, it is recommended to install this separately if you plan to compile ChronusQ regularly. To do this, follow the procedure below:
 ```
-git clone https://urania.chem.washington.edu/chronusq/libint-cq.git
+git clone https://github.com/xsligroup/libint-cq.git
 cd libint-cq
 mkdir build && cd build
 cmake ..
@@ -144,17 +144,11 @@ In most cases, the defaults set by ChronusQ are sufficient. For those that wish 
 The following toolchains are regularly tested in the compilation of ChronusQ.
 
 **SMP only toolchains**
-- GCC 8.2.0, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2
-- Intel 19.1, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2
+- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9
+- Intel oneAPI 2023, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2
 
 **SMP + MPI toolchain**
-- GCC 8.2.0, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2, MPICH 3.2.1, SCALAPACK 2.0.2
-
-*Note:* For best performance on Intel CPUs, we highly recommend compiling ChronusQ with the 
-[Intel](https://software.intel.com/en-us/intel-compilers) compilers and linking to
-[MKL](https://software.intel.com/en-us/mkl) for threaded linear algebra.
-If the Intel compilers are specified, MKL will automatically be added to the compiler
-invocation.
+- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9, SCALAPACK 2.0.2, MPICH 3.2.1
 
 ## Citations
 

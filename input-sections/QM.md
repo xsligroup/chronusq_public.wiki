@@ -61,7 +61,7 @@ ChronusQ supports the following DFT functionals (10/9/2020):
 | `BHANDHLYP` | Hybrid GGA Exchange/Correlation | BHandHLYP functional |
 | `BHANDH` | Hybrid GGA Exchange/Correlation | BHandH functional |
 
-Addition of more functionals is possible - if a specific functional is required for your research, please [open an issue!](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues)
+Addition of more functionals is possible - if a specific functional is required for your research, please [open an issue!](https://github.com/xsligroup/chronusq_public/issues)
 
 ### The `JOB` Keyword
 

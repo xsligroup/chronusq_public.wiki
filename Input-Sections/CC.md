@@ -21,7 +21,7 @@ To run a GHF/X2C-CCSD calculation, `Job = CC` must be specified in the `[QM]` se
 To use CC code, ChronusQ must be compiled with TiledArray.[^1] Currently, only the GCC compiler with MPICH and OpenMPI is tested. There is a known issue trying to use the Intel compilers. If you have all the prerequisites, the following commands show how to compile ChronusQ with TiledArray. 
 
 ```
-git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
+git clone https://github.com/xsligroup/chronusq_public.git
 mkdir chronusq_public/build && cd chronusq_public/build
 cmake \
       -DCQ_ENABLE_MPI=ON \

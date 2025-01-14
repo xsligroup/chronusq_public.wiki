@@ -67,7 +67,7 @@ where $`\mathbf{B}`$ is the perturbing operator, $`\mathbf{A}`$ is the output ob
 
 ### The `PROPAGATOR` Keyword
 
-ChronusQ supports both the polarization (particle-hole) propagator (`PARTICLEHOLE`) and the particle-particle propagator. (`PARTICLEPARTICLE`) The polarization propagator gives rise to single excitations, and the particle-particle propagator gives rise to effective "double" excitations by adding two electrons. Note that this does not correspond to double excitations from a neutral reference. *Particle-particle propagators are currently considered an expert feature and are controlled by undocumented keywords.* If this application is important for your research, please [open an issue!](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues)
+ChronusQ supports both the polarization (particle-hole) propagator (`PARTICLEHOLE`) and the particle-particle propagator. (`PARTICLEPARTICLE`) The polarization propagator gives rise to single excitations, and the particle-particle propagator gives rise to effective "double" excitations by adding two electrons. Note that this does not correspond to double excitations from a neutral reference. *Particle-particle propagators are currently considered an expert feature and are controlled by undocumented keywords.* If this application is important for your research, please [open an issue!](https://github.com/xsligroup/chronusq_public/issues)
 
 ### Iterative Keywords
 
