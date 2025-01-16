@@ -87,4 +87,4 @@ nsmp = 2
 mem = 4GB
 ```
 
-Further examples of input files are given in the [Examples](/examples) section of this documentation. If you would like even more examples, they can be found in the `tests/<type of test>/<serial or parallel>/<type of reference>` directories of the ChronusQ source code.
+Further examples of input files are given in the [Examples](https://github.com/xsligroup/chronusq_public/wiki/examples) section of this documentation. If you would like even more examples, they can be found in the `tests/<type of test>/<serial or parallel>/<type of reference>` directories of the ChronusQ source code.
