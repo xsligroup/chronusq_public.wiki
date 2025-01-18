@@ -44,17 +44,17 @@ The values in ChronusQ input may be expected to be a variety of types, listed in
 
 There are currently 9 supported input sections in the ChronusQ input file. Three of these sections are required for every calculation, and depending on the type of calculation, more may be required. For more information about their keywords and what they control, see the section pages specifically.
 
-- [Molecule](/input-sections/molecule): Specification of molecular information such as atoms, charge, and multiplicity. **Required.**
-- [Basis](/input-sections/basis): Specification of the basis used for the calculation. **Required.**
-- [QM](/input-sections/qm): Specification of the Hamiltonian, wavefunction, and type of calculation. **Required.**
-- [Ints](/input-sections/ints): Options to control integral computation. Optional.
-- [DFTInt](/input-sections/dftint): Options to control DFT grid evaluation. Optional.
-- [GauXC](/input-sections/gauxc): Options to control GauXC DFT engine. Optional.
-- [SCF](/input-sections/scf): Options to control SCF procedure. Optional.
-- [RT](/input-sections/rt): Options to control real time electron dynamics procedure. *Required for RT jobs.*
-- [Dynamics](/input-sections/dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
-- [Response](/input-sections/resp): Options to control response theory procedures. *Required for Resp jobs.*
-- [Misc](/input-sections/misc): Options to specify computational model. (parallelism, memory) Optional.
+- [Molecule](Molecule.md): Specification of molecular information such as atoms, charge, and multiplicity. **Required.**
+- [Basis](Basis-and-DFBasis.md): Specification of the basis used for the calculation. **Required.**
+- [QM](QM.md): Specification of the Hamiltonian, wavefunction, and type of calculation. **Required.**
+- [Ints](Ints.md): Options to control integral computation. Optional.
+- [DFTInt](DFTInt.md): Options to control DFT grid evaluation. Optional.
+- [GauXC](GauXC.md): Options to control GauXC DFT engine. Optional.
+- [SCF](SCF.md): Options to control SCF procedure. Optional.
+- [RT](RT.md): Options to control real time electron dynamics procedure. *Required for RT jobs.*
+- [Dynamics](Dynamics.md): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
+- [Response](Response.md): Options to control response theory procedures. *Required for Resp jobs.*
+- [Misc](Misc.md): Options to specify computational model. (parallelism, memory) Optional.
 
 ## Example
 
