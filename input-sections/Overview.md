@@ -44,17 +44,17 @@ The values in ChronusQ input may be expected to be a variety of types, listed in
 
 There are currently 9 supported input sections in the ChronusQ input file. Three of these sections are required for every calculation, and depending on the type of calculation, more may be required. For more information about their keywords and what they control, see the section pages specifically.
 
-- [Molecule](Molecule.md): Specification of molecular information such as atoms, charge, and multiplicity. **Required.**
-- [Basis](Basis-and-DFBasis.md): Specification of the basis used for the calculation. **Required.**
-- [QM](QM.md): Specification of the Hamiltonian, wavefunction, and type of calculation. **Required.**
-- [Ints](Ints.md): Options to control integral computation. Optional.
-- [DFTInt](DFTInt.md): Options to control DFT grid evaluation. Optional.
-- [GauXC](GauXC.md): Options to control GauXC DFT engine. Optional.
-- [SCF](SCF.md): Options to control SCF procedure. Optional.
-- [RT](RT.md): Options to control real time electron dynamics procedure. *Required for RT jobs.*
-- [Dynamics](Dynamics.md): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
-- [Response](Response.md): Options to control response theory procedures. *Required for Resp jobs.*
-- [Misc](Misc.md): Options to specify computational model. (parallelism, memory) Optional.
+- [Molecule](https://github.com/xsligroup/chronusq_public/wiki/molecule): Specification of molecular information such as atoms, charge, and multiplicity. **Required.**
+- [Basis](https://github.com/xsligroup/chronusq_public/wiki/basis): Specification of the basis used for the calculation. **Required.**
+- [QM](https://github.com/xsligroup/chronusq_public/wiki/qm): Specification of the Hamiltonian, wavefunction, and type of calculation. **Required.**
+- [Ints](https://github.com/xsligroup/chronusq_public/wiki/ints): Options to control integral computation. Optional.
+- [DFTInt](https://github.com/xsligroup/chronusq_public/wiki/dftint): Options to control DFT grid evaluation. Optional.
+- [GauXC](https://github.com/xsligroup/chronusq_public/wiki/gauxc): Options to control GauXC DFT engine. Optional.
+- [SCF](https://github.com/xsligroup/chronusq_public/wiki/scf): Options to control SCF procedure. Optional.
+- [RT](https://github.com/xsligroup/chronusq_public/wiki/rt): Options to control real time electron dynamics procedure. *Required for RT jobs.*
+- [Dynamics](https://github.com/xsligroup/chronusq_public/wiki/dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
+- [Response](https://github.com/xsligroup/chronusq_public/wiki/resp): Options to control response theory procedures. *Required for Resp jobs.*
+- [Misc](https://github.com/xsligroup/chronusq_public/wiki/misc): Options to specify computational model. (parallelism, memory) Optional.
 
 ## Example
 
