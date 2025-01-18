@@ -53,7 +53,7 @@ There are currently 9 supported input sections in the ChronusQ input file. Three
 - [SCF](https://github.com/xsligroup/chronusq_public/wiki/scf): Options to control SCF procedure. Optional.
 - [RT](https://github.com/xsligroup/chronusq_public/wiki/rt): Options to control real time electron dynamics procedure. *Required for RT jobs.*
 - [Dynamics](https://github.com/xsligroup/chronusq_public/wiki/dynamics): Options to do BOMD/Ehrenfest dynamics using energy gradient. *Required for Dynamics jobs.*
-- [Response](https://github.com/xsligroup/chronusq_public/wiki/resp): Options to control response theory procedures. *Required for Resp jobs.*
+- [Response](https://github.com/xsligroup/chronusq_public/wiki/response): Options to control response theory procedures. *Required for Resp jobs.*
 - [Misc](https://github.com/xsligroup/chronusq_public/wiki/misc): Options to specify computational model. (parallelism, memory) Optional.
 
 ## Example
