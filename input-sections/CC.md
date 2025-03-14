@@ -36,7 +36,7 @@ The `CC` section handles parameters for coupled-cluster (CC) calculations. This 
 
 To run a GHF/X2C-CC calculation, `Job = CC` must be specified in the `[QM]` section.
 
-Excited states are available through the equation-of-motion (EOM) formalism. Please check the corresponding page for the list of EOMCC keywords and capabilities.
+Excited states are available through the equation-of-motion (EOM) formalism. Please check the [EOMCC](eomcc) page for the list of EOMCC keywords and capabilities.
 
 ## Compilation notes
 
@@ -125,7 +125,7 @@ Both methods can be run at the same time. As of the time of this page being writ
 
 ### The `LOOPABC` keyword
 
-By setting the keyword `LOOPABC` to true or false, the triples correction algorithm will loop over virtual (abc) and occupied (ijk) tiles, respectively. Assuming a usual run where $n_{occ} < $n_{vir}$, then
+By setting the keyword `LOOPABC` to true or false, the triples correction algorithm will loop over virtual (abc) and occupied (ijk) tiles, respectively. Assuming a usual run where $n_{occ} < n_{vir}$, then
 
 * `LOOPABC = TRUE`: ChronusQ will loop over a>=b>=c, constructing $block^{3} o^{3}$ objects in each step.
 * `LOOPABC = FALSE`: ChronusQ will loop over i>=j>=k, constructing $block^{3} v^{3}$ objects in each step.
