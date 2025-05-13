@@ -47,10 +47,10 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `RIPRINTERROR` | Boolean | Do Error Analysis for NEO Integrals | `FALSE` |
 | `FINITENUCLEI` | String | Toggles use of Gaussian charge distribution instead of point charges to represent nuclei | `DEFAULT` | Cholesky RI explicitly build 4-index | `FALSE`|
 | `LIBCINT` | Boolean | Use libcint library to compute integrals | `FALSE` |
-| `BARECOULOMB` | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `FALSE` |
+| `BARECOULOMB` | Boolean | Do bare Coulomb only in Restricted-Kinetic balance (RKB) | `TRUE` |
 | `DIRACCOULOMB`/`DC` | Boolean | Include Dirac-Coulumb terms in four-component calculation | `FALSE` |
 | `SSSS` | Boolean | Include the SSSS Dirac-Coulumb terms in four-component calculation | `FALSE` |
-| `BREIT` | Boolean | `DC` + `GAUNT` + `GAUGE` | `FALSE` |
+| `BREIT` | Boolean | `GAUNT` + `GAUGE` | `FALSE` |
 | `GAUNT` | Boolean | Include Gaunt terms in four-component calculation | `FALSE` |
 | `GAUGE` | Boolean | Include Gauge terms in four-component calculation  | `FALSE` |
 
