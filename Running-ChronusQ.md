@@ -66,3 +66,14 @@ where `<invocation command>` is either `chronusq` for source builds or the `dock
 
 ### Different types of restart files
 If you are reading in a guess for the same type of calculation (e.g., an SCF restart), then we recommend using the `-b` or `-z` flags. The `-b` or `-z` options assume you are reading in a ChronusQ bin file of the same size and type of the current calculation. If you are reading from a .fchk file or ChronusQ bin file of different size or type, then they should be specified as a scratch file (`-s`) to avoid being written to during the ChronusQ run.
+
+**NOTE:** When restarting with `-z` and `-b`, you should _not_ name the bin file the same as the automatically generated bin file.
+For example in the above example:
+```
+<invocation command> -i molecule_new.inp -s molecule_old.bin
+```
+not 
+```
+<invocation command> -i molecule_new.inp -s molecule_new.bin
+```
+Since the scratch bin file is never written to, it cannot be named the same thing as the bin file.
