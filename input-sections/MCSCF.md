@@ -205,7 +205,7 @@ Whether to generate improved virtual orbitals after MCSCF completes. Virtual blo
 
 ### The `PRINTMOS` Keyword
 
-The `PRINTMOS` keyword controls printing of MO information after an MCSCF calculation. This keyword functions identically to [SCF.PRINTMOS](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/SCF#the-printmos-keyword). 
+The `PRINTMOS` keyword controls printing of MO information after an MCSCF calculation. This keyword functions identically to [SCF.PRINTMOS](https://github.com/xsligroup/chronusq_dev/wiki/scf#the-printmos-keyword). 
 
 ### The `PRINTRDMS` Keyword
 
