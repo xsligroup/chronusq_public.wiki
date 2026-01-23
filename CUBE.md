@@ -2,6 +2,7 @@
  
 - [Details](#details)
 - [Keywords](#keywords)
+  - [The `RES` Keyword](#the-res-keyword)
 - [Example](#example)
 
 ## Details
@@ -21,6 +22,9 @@ ChrounsQ applies a built-in Cubegen functionality to visualize particle density 
 | `PADDING`  | Double precision float | Maximum reachout of cube space from molecule dimensions. | No | `3.0` | 
 | `POINTS`  | Integer*3 | Manual override of cube meshs | No | Defined by `RES` | 
 | `STEPS`  | Double*3 | Manual override of grid steplength | No | Defined by `RES` | 
+
+### The `RES` Keyword
+The `RES` keyword has 3 default options: `COARSE`, `MEDIUM` and `FINE`, corresponding to 3/6/12 steps in 1 Å.
 
 ## Example
 
