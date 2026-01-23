@@ -24,6 +24,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [CC](cc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [EOMCC](eomcc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](mcscf) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [CUBE](cube) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Misc](misc) <br>
 
 #### [FAQ](faq)
