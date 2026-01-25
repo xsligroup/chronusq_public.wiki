@@ -14,3 +14,4 @@
 - [Misc](misc): Options to specify computational model (parallelism, memory)
 - [CC](CC): Options to control Coupled-cluster calculations
 - [MCSCF](MCSCF): Options to control Multi-Configurational Self-Consistent Field calculations
+- [CUBE](cube): Options to control density/MO contour generations in .cube format
