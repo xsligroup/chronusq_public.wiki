@@ -86,9 +86,9 @@ During the build process, if ChronusQ cannot find a previously built version of 
 
 ### Libint2 for ChronusQ
 
-A Libint2 library has been generated specifically for ChronusQ, and can be found [here](https://urania.chem.washington.edu/chronusq/libint-cq). This library includes up to first order integral gradients for basis functions up to angular momentum 5 (H functions), so there are a large number of routines to compile. Because the compilation may take a while, it is recommended to install this separately if you plan to compile ChronusQ regularly. To do this, follow the procedure below:
+A Libint2 library has been generated specifically for ChronusQ, and can be found [here](https://github.com/xsligroup/libint-cq.git). This library includes up to first order integral gradients for basis functions up to angular momentum 5 (H functions), so there are a large number of routines to compile. Because the compilation may take a while, it is recommended to install this separately if you plan to compile ChronusQ regularly. To do this, follow the procedure below:
 ```
-git clone https://urania.chem.washington.edu/chronusq/libint-cq.git
+git clone https://github.com/xsligroup/libint-cq.git
 cd libint-cq
 mkdir build && cd build
 cmake ..
