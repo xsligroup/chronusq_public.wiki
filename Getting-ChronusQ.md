@@ -41,7 +41,7 @@ To run the docker image, see [running ChronusQ](running-chronusq#docker-image).
 
 If you have all the prerequisites, all you have to do is:
 ```
-git clone https://urania.chem.washington.edu/chronusq/chronusq_public.git
+git clone https://github.com/xsligroup/chronusq_public.git
 mkdir chronusq_public/build && cd chronusq_public/build
 cmake ..
 cmake --build .
