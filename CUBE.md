@@ -19,7 +19,7 @@ These keywords control global settings for how Cubes are generated, and must be 
 
 | Keyword | Type | Description | Required? | Default |
 | ------ | ------ | ----------- | ---------- | ----------- |
-| `RES`  | String | Resolution of the cube file. | Yes (unless `POINTS` and `STEPS` are specified) | `COARSE` | 
+| `RES`  | String | Resolution of the cube file. | No | `COARSE` | 
 | `PADDING`  | Double precision float | Maximum reachout of cube space from molecule dimensions. | No | `3.0` | 
 | `POINTS`  | Integer*3 | Manual override of cube meshs | No | Defined by `RES` | 
 | `STEPS`  | Double*3 | Manual override of grid steplength | No | Defined by `RES` | 
@@ -97,6 +97,14 @@ DEN = TRUE
 ROOTS = 1-3,5,6
 ```
 
+Generate cubes with a custom resolution.  These resolution settings provide a 1-D cut through the Z axis, with 1000 points spaced 0.01 apart
+```
+[CUBE]
+POINTS = 1,1,1000
+STEPS  = 0.0,0.0,0.01
+ORB = TRUE
+DEN = TRUE
+```
 
 Generate cubes during `RT`:
 ```
