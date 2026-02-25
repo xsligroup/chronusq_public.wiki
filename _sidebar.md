@@ -21,6 +21,7 @@
 &nbsp;&nbsp;&nbsp;&nbsp; [Dynamics](dynamics) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [RT](rt) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Response](response) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [MP2](mp2) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [CC](cc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [EOMCC](eomcc) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [MCSCF](mcscf) <br>
