@@ -15,7 +15,7 @@ ChrounsQ applies a built-in Cubegen functionality to visualize particle density 
 ## Keywords
 
 ### Resolution Settings
-These keywords control global settings for how Cubes are generated, and must be specified once in the `[CUBE]` input section.  The `[CUBE]` section is **REQUIRED** for generating cubes.
+These keywords control global settings for how Cubes are generated.
 
 | Keyword | Type | Description | Required? | Default |
 | ------ | ------ | ----------- | ---------- | ----------- |
@@ -88,10 +88,8 @@ ROOTS = 1-3,5,6
 ```
 this can alternatively be achieved with
 ```
-[CUBE]
-RES = FINE
-
 [MCSCF.CUBE]
+RES = FINE
 NAME = FILENAME
 DEN = TRUE
 ROOTS = 1-3,5,6
