@@ -8,6 +8,7 @@
   - [The `ALG` Keyword](#the-alg-keyword)
   - [The `INCFOCK` and `NINCFOCK` Keywords](#the-incfock-and-nincfock-keywords)
   - [The `PRINTMOS` Keyword](#the-printmos-keyword)
+  - [The `DENMODIFIER` Keyword](#the-denmodifier-keyword)
   - [Extrapolation Keywords](#extrapolation-keywords)
     - [The `DIIS` and `NKEEP` Keywords](#the-diis-and-nkeep-keywords)
     - [The `DAMP`, `DAMPPARAM`, and `DAMPERROR` Keywords](#the-damp-dampparam-and-damperror-keywords)
@@ -50,6 +51,7 @@ optimization.
 | `NRAPPROX` | String | Which algorithm to approximate the Hessian (e.g. FULL, BFGS, SR1, GradDescent) | BFGS |
 | `NRTRUST` | Double precision float | Maximum displacement along search direction | 0.1 |
 | `NRLEVELSHIFT` | Double precision float | Amount to add to the diagonal Hessian | 0.0|
+| `DENMODIFIER` | String | Which algorithm for construction of the SCF density matrix | `AUFBAU` |
 
 
 
@@ -121,6 +123,17 @@ The `PRINTMOS` Keyword controls the printing of MO information, which may includ
 |`7`| :white_check_mark: | :white_check_mark: |:x: |:white_check_mark: |
 |`8`| :x: | :white_check_mark: |:white_check_mark: |:white_check_mark: |
 |`9`| :white_check_mark: | :white_check_mark: |:white_check_mark: |:white_check_mark: |
+
+### The `DENMODIFIER` Keyword
+The `DENMODIFIER` keyword allows for the SCF density to be constructed from different electron fillings.  The most common use case of this keyword is for performing excited state calculations from $\Delta$-SCF calculations.
+
+Two options are currently implemented for `DENMODIFIER`:
+
+1. `AUFBAU` (default): Build the SCF density by occupying the lowest energy orbitals (the standard choice for ground state calculations)
+2. `MOM`: Use the Maximum Overlap Method (MOM) to form the SCF density.  Using `MOM` **REQUIRES** the use of `GUESS = READMO` from a previous calculation.  While not required, typically `SWAPMO` should be used as well, swapping occupied and virtual from the previous calculation.  MOM is currently implemented and tested for 1C UHF and 2C GHF/X2C references.  Other references will throw an error.
+
+In addition to `DENMODIFIER`, for NEO calculations `PROT_DENMODIFIER` may be specified, which will analogously alter the construction of the protonic density.  The same options that are available to `DENMODIFIER` and also available to `PROT_DENMODIFIER`.
+
 
 ### Extrapolation Keywords
 
