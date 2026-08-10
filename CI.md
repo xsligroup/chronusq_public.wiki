@@ -3,6 +3,7 @@
 - [Details](#details)
 - [Keywords Summary](#keywords-summary)
 - [The `JobType` Keyword](#the-jobtype-keyword)
+- [The `NRoots` Keyword](#the-nroots-keyword)
 - [Keywords to partition correlation space](#keywords-to-partition-correlation-space)
   - [The `NActOrb` and `NActElec` Keywords](#the-nactorb-and-nactelec-keywords)
   - [The `DAS` Keyword and the DAS spaces](#the-das-keyword-and-the-das-spaces)
@@ -47,13 +48,13 @@ The `CI` section handles the Configurational interaction parameters for solving 
  Keyword | Type | Description | Default | Required |
 | ------- | ---- | ----------- | ------- |---------|
 | JobType | String | Specific CI job | N/A| Yes| 
-| NRoots  | Integer | Number of states to compute | 1 | No|
+| NRoots  | Multiline string | Number of states to compute | 1 | No|
 | NActOrb   | Integer | Number of active orbitals  | N/A | Yes|
 | NActElec   | Integer | Number of active electrons  | N/A | Yes|
 | DAS | Multiline string | The partitioning of the active sapce into DAS spaces | N/A | Yes|
 | MaxInterSpaceEx | integer | The maximium allowed excitations between DAS groups | N/A | Yes|
 | SwapMO    | Multiline string | Swaps the ordering of the MOs before a DAS calclation | N/A | No |
-| CIDiagAlg | String | Diagonalization algorithm to solve CI| FullMatrix | No|
+| CIDiagAlg | String | Diagonalization algorithm to solve CI| Davidson | No|
 | CISigma2EALG | String | Sigma two-electron contraction algorithm | Naive | No|
 | MaxCIIter | integer | Maximum number of CI iterations in Davidson | 128| No|
 | CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
@@ -84,6 +85,9 @@ The `JobType` keyword specifies the type of CI (DAS) calculation to be performed
 
 * `CASCI`: complete active space configuration interactions 
 * `CASSCF`: complete active space self-consistent field
+
+## The `NRoots` Keyword
+The `NRoots` keyword controls the number of roots requested. When only an `integer` is provided, that many roots are solved for starting from the ground state. It is also possible to perform an energy specicifc Davdison by providing the floating-point excitation energy in Hartree followed by the integer of the number of roots requested. Multiple energy windows can be specified in a single calculation. Note that for property calculations you usually want to include a few ground state excitations to properly calculate excitation energy.
 
 ## Keywords to partition correlation space 
 ### The `NActOrb` and `NActElec` Keywords
@@ -124,6 +128,8 @@ The `SwapMO` keyword is the same as [SwapMO](https://urania.chem.washington.edu/
 The `CIDiagAlg` keyword specifies the algorithm to diagonalize the CI Hamiltonian. Valid algorithms are:
 * `FullMatrix`: form the full CI matrix in-core and diagonalize using BLAS.
 * `Davidson`: use the Davidson algorithm to diagonalize the lowest `NRoots` number of states iteratively. This is useful when only the ground state or a small number of roots are requested. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is slower than `FullMatrix`.
+
+The default is `Davidson` when fewer than 750 roots are requested; otherwise, the default is `FullMatrix`.
 
 ### The `CISigma2EALG` Keyword
 The `CISigma2EALG` keyword specifies the sigma two-electron contraction algorithm. Valid algorithms are:
