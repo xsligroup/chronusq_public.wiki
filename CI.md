@@ -10,6 +10,7 @@
   - [The `MaxInterSpaceEx` Keyword and the DAS spaces](#the-maxinterspaceex-keyword)
   - [The `SwapMO` Keyword](#the-swapmo-keyword)
 - [Keywords to control CI diagonalization](#keywords-to-control-ci-diagonalization)
+  - [The `SparseDavidson` Keyword](#the-sparsedavidson-keyword)
   - [The `CIDiagAlg` Keyword](#the-cidiagalg-keyword)
   - [The `CISigma2EALG` Keyword](#the-cisigma2ealg-keyword)
   - [The `MaxCIIter` and `CIConv` Keywords](#the-maxciiter-and-ciconv-keywords)
@@ -52,31 +53,32 @@ The `CI` section handles the Configurational interaction parameters for solving 
 | NActOrb   | Integer | Number of active orbitals  | N/A | Yes|
 | NActElec   | Integer | Number of active electrons  | N/A | Yes|
 | DAS | Multiline string | The partitioning of the active sapce into DAS spaces | N/A | Yes|
-| MaxInterSpaceEx | integer | The maximium allowed excitations between DAS groups | N/A | Yes|
+| MaxInterSpaceEx | Integer | The maximium allowed excitations between DAS groups | N/A | Yes|
 | SwapMO    | Multiline string | Swaps the ordering of the MOs before a DAS calclation | N/A | No |
-| CIDiagAlg | String | Diagonalization algorithm to solve CI| Davidson | No|
-| CISigma2EALG | String | Sigma two-electron contraction algorithm | Naive | No|
-| MaxCIIter | integer | Maximum number of CI iterations in Davidson | 128| No|
-| CIConv  | Double precision float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
-| MaxDavidsonSpace | integer | Maximum number of Davidson sub spaces per root | 50 | No |
-| NDavidsonGuess | integer | Guess multiplier for Davidson solver (per root) | 3 | No |
+| SparseDavidson | Bool | Sparse Davidson sigma build | False | No|
+| CIDiagAlg | String | Diagonalization algorithm to solve CI| Default | No|
+| CISigma2EALG | String | Sigma two-electron contraction algorithm | Default | No|
+| MaxCIIter | Integer | Maximum number of CI iterations in Davidson | 128| No|
+| CIConv  | Double float | Convergence threshold for CI vectors in Davidson| $`10^{-6}`$| No|
+| MaxDavidsonSpace | Integer | Maximum number of Davidson sub spaces per root | 50 | No |
+| NDavidsonGuess | Integer | Guess multiplier for Davidson solver (per root) | 3 | No |
 | SCFAlg  | String | Orbital rotation algrithm | AQ2nd | No|
-| StateAverage | bool| Use state average density for orbital rotation | true | No|
-| SAWeights | Double precision float(s) | Manually set weights for state averaging | 1/NRoots | No |
-| MaxSCFIter  | integer | Maximum number of SCF iterations (orbital rotations) | 128| No|
-| SCFEneConv  | Double precision float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
-| SCFGradConv  | Double precision float | Convergence threshold for orbital gradient during orbital rotation | $`10^{-4}`$| No|
-| HessDiagScale | Double precision float | Scale factor for orbital-orbital Hessian | 2.0| No|
+| StateAverage | Bool| Use state average density for orbital rotation | True | No|
+| SAWeights | Double float(s) | Manually set weights for state averaging | 1/NRoots | No |
+| MaxSCFIter  | Integer | Maximum number of SCF iterations (orbital rotations) | 128| No|
+| SCFEneConv  | Double float | Convergence threshold for state energies during orbital rotation | $`10^{-8}`$| No|
+| SCFGradConv  | Double float | Convergence threshold for orbital gradient during orbital rotation | $`10^{-4}`$| No|
+| HessDiagScale | Double float | Scale factor for orbital-orbital Hessian | 2.0| No|
 | RotateNegOrbs | Bool | Turns on the negative-positive orbital rotations for four-component references | True | No|
-| OsciStren | bool | Compute oscillator strength for each state | false | No |
-| OsciStren_Order  | integer| Order of the oscillator strengths | 0 | No |
-| OsciStren_InitStates | integer | Number of ground states | 1 | No |
-| PrintSpin | bool | Print the spin analysis for each state | false | No |
-| Population | bool | Print the population analysis for each state | false | No |
-| GenIVO | bool | Generate improved virtual orbitals | false | No|
+| OsciStren | Bool | Compute oscillator strength for each state | False | No |
+| OsciStren_Order  | Integer| Order of the oscillator strengths | 0 | No |
+| OsciStren_InitStates | Integer | Number of ground states | 1 | No |
+| PrintSpin | Bool | Print the spin analysis for each state | False | No |
+| Population | Bool | Print the population analysis for each state | False | No |
+| GenIVO | Bool | Generate improved virtual orbitals | false | No|
 | PrintMOs | Integer | Printing of MO information after the DAS calculation | $`0`$ | No | 
 | PrintRDMs | Integer, Double precision float | Printing of the RDM information after the DAS calculation | $`0`$ | No |
-| SaveOnePDMs | Bool, Double precision float | Saving of PDM information to the bin file after the DAS calculations | false | No |
+| SaveOnePDMs | Bool, Double precision float | Saving of PDM information to the bin file after the DAS calculations | False | No |
 | CUBE | Multiline | Generates a CUBE file after the DAS calculation | N/A | No |
 
 
@@ -124,16 +126,20 @@ The `MaxInterSpaceEx` keyword is used to set a maximum excitation level between 
 The `SwapMO` keyword is the same as [SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword) in the SCF section. The MOs are swapped before the DAS calculation but after the SCF calculation. If MOs are swapped, it is advised to read in the MO coefficients from a previous SCF calculation and to set `SCF/Guess=ReadMO` and `SCF/ALG=Skip` to prevent orbital rotations before the MOs are swapped.
 
 ## Keywords to control CI diagonalization
+### The `SparseDavidson` Keyword
+The `SparseDavidson` keyword specifies if the sparse Davidson sigma build is used. `CIDiagAlg` needs to be `Default` or `Davidson` and `CISigma2EALG` needs to be `Default` or `Simple`.
+This should only be used for extremely large number of determinants.
+
 ### The `CIDiagAlg` Keyword
 The `CIDiagAlg` keyword specifies the algorithm to diagonalize the CI Hamiltonian. Valid algorithms are:
-* `FullMatrix`: form the full CI matrix in-core and diagonalize using BLAS.
-* `Davidson`: use the Davidson algorithm to diagonalize the lowest `NRoots` number of states iteratively. This is useful when only the ground state or a small number of roots are requested. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is slower than `FullMatrix`.
-
-The default is `Davidson` when fewer than 750 roots are requested; otherwise, the default is `FullMatrix`.
+* `Default`: `FullMatrix` if the number of determinants is less than 1,000 otherwise `Davidson`. If `SparseDavidson` is True always `Davidson`
+* `FullMatrix`: form the full CI matrix in-core and diagonalize using BLAS
+* `Davidson`: use the Davidson algorithm to diagonalize the lowest `NRoots` number of states iteratively. This is useful when only the ground state or a small number of roots are requested. Note that when `NRoots` is larger than half of the total number of configurations, `Davidson` is slower than `FullMatrix`
 
 ### The `CISigma2EALG` Keyword
 The `CISigma2EALG` keyword specifies the sigma two-electron contraction algorithm. Valid algorithms are:
-* `Naive`
+* `Default`: `KnowlesHandy` except when SparseDavidson is True then `Simple`
+* `Simple`
 * `KnowlesHandy`
 * `OlsenRoos`
 * `FrischLi`
