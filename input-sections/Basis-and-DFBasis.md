@@ -104,6 +104,27 @@ Below is the list of bases that ChronusQ currently provides. If there is a basis
 | cc-pVDZ-X2C  | `CC-PVDZ-X2C` | Dunning |
 | cc-pVTZ-X2C  | `CC-PVTZ-X2C` | Dunning |
 | cc-pVQZ-X2C  | `CC-PVQZ-X2C` | Dunning |
+| Dyall-2zp   | `DYALL-2ZP`   | Dyall |
+| Dyall-3zp   | `DYALL-3ZP`   | Dyall |
+| Dyall-4zp   | `DYALL-4ZP`   | Dyall |
+| Dyall-aae2z | `DYALL-AAE2Z` | Dyall |
+| Dyall-aae3z | `DYALL-AAE3Z` | Dyall |
+| Dyall-aae4z | `DYALL-AAE4Z` | Dyall |
+| Dyall-acv2z | `DYALL-ACV2Z` | Dyall |
+| Dyall-acv3z | `DYALL-ACV3Z` | Dyall |
+| Dyall-acv4z | `DYALL-ACV4Z` | Dyall |
+| Dyall-ae2z  | `DYALL-AE2Z`  | Dyall |
+| Dyall-ae3z  | `DYALL-AE3Z`  | Dyall |
+| Dyall-ae4z  | `DYALL-AE4Z`  | Dyall |
+| Dyall-av2z  | `DYALL-AV2Z`  | Dyall |
+| Dyall-av3z  | `DYALL-AV3Z`  | Dyall |
+| Dyall-av4z  | `DYALL-AV4Z`  | Dyall |
+| Dyall-cv2z  | `DYALL-CV2Z`  | Dyall |
+| Dyall-cv3z  | `DYALL-CV3Z`  | Dyall |
+| Dyall-cv4z  | `DYALL-CV4Z`  | Dyall |
+| Dyall-v2z   | `DYALL-V2Z`   | Dyall |
+| Dyall-v3z   | `DYALL-V3Z`   | Dyall |
+| Dyall-v4z   | `DYALL-V4Z`   | Dyall |
 | Sapporo-DKH3-DZP-SP-diffuse | `SAPPORO-DKH3-DZP-SP` | Relativistic Sapporo |
 | Sapporo-DKH3-DZP-diffuse | `SAPPORO-DKH3-DZP-ALL` | Relativistic Sapporo |
 | Sapporo-DKH3-TZP | `SAPPORO-DKH3-TZP-NO` | Relativistic Sapporo |
