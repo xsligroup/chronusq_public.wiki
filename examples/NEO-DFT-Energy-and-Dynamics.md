@@ -1,3 +1,0 @@
-This example will give a guide for using Nuclear-Electronic Orbital (NEO) Theory within CQ. To begin, we will obtain the SCF energy from a NEO calculation at the B3LYP level of theory with the electron-proton correlation functional given by Hammes-Schiffer (ref), EPC-17. After the SCF energy, both linear response and real-time dynamics will be showcased.
-
-For this example, we will use HCN to capture the hydrogen bend and stretch modes via NEO. This system is often selected for benchmarking purposes within NEO methods.

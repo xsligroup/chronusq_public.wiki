@@ -12,6 +12,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [Overview](overview) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [QM](qm) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [NEO](neo) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Molecule](molecule) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Basis and DFBasis](basis-and-dfbasis) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Ints](ints) <br>
@@ -35,7 +36,7 @@
 
 &nbsp;&nbsp;&nbsp;&nbsp; [HF Energy](hf-energy) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Relativistic DFT Energy](Relativistic-DFT-Energy) <br>
-&nbsp;&nbsp;&nbsp;&nbsp; [NEO DFT Energy](NEO-DFT-Energy) <br>
+&nbsp;&nbsp;&nbsp;&nbsp; [NEO Energy and Dynamics](NEO-Energy-and-Dynamics) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Linear Response TDDFT](Linear-Response-TDDFT) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Frequency dependent TDHF](Frequency-Dependent-Response-TDHF) <br>
 &nbsp;&nbsp;&nbsp;&nbsp; [Model Order Reduction of TDDFT](Model-Order-Reduction-of-TDDFT) <br>

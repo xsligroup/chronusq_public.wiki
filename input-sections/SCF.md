@@ -28,8 +28,11 @@ optimization.
 | Keyword | Type | Description | Default |
 | ------- | ---- | ----------- | ------- |
 | `GUESS` | String | Initial guess for reference wave function | `SAD` |
-|`NEO` | Boolean | Whether quantum nuclei are included. See Example NEO calculation for more details | `False` |
-| `PROTGUESS` | String | Initial guess for reference NEO wave function | `TIGHT`|
+|`NEO` | Boolean | Whether quantum particles are included, enabling the multicomponent framework. See the [NEO](neo) section | `False` |
+| `<LABEL>_GUESS` | String | Initial guess for the quantum subsystem `<LABEL>`, e.g. `QP_GUESS` | `TIGHT` for particle subsystems |
+| `NEOSTEPWISEOPTIMIZE` | Boolean | Optimize subsystems alternately rather than simultaneously (requires exactly two subsystems) | `FALSE` |
+| `NEOOPTIMIZEFIRST` | String | Subsystem stepwise optimization starts from (`ELECTRONIC`, `PROTONIC`, `QP`) | `QP` |
+| `NEOOPTIMIZEONLY` | String | Optimize only this subsystem (`ELECTRONIC`, `PROTONIC`, `QP`) | None |
 | `FIELD` | Multiline string | Static external field specification in which to perform optimization | None |
 | `ALG` | String | Algorithm for SCF procedure (e.g. NR, Conventional, Skip) | `CONVENTIONAL` |
 | `ENETOL` | Double precision float | Convergence tolerance for the change in total energy | $`10^{-10}`$ |
@@ -132,7 +135,7 @@ Two options are currently implemented for `DENMODIFIER`:
 1. `AUFBAU` (default): Build the SCF density by occupying the lowest energy orbitals (the standard choice for ground state calculations)
 2. `MOM`: Use the Maximum Overlap Method (MOM) to form the SCF density.  Using `MOM` **REQUIRES** the use of `GUESS = READMO` from a previous calculation.  While not required, typically `SWAPMO` should be used as well, swapping occupied and virtual from the previous calculation.  MOM is currently implemented and tested for 1C UHF and 2C GHF/X2C references.  Other references will throw an error.
 
-In addition to `DENMODIFIER`, for NEO calculations `PROT_DENMODIFIER` may be specified, which will analogously alter the construction of the protonic density.  The same options that are available to `DENMODIFIER` and also available to `PROT_DENMODIFIER`.
+A `PROT_DENMODIFIER` keyword exists in the source to alter the construction of the protonic density analogously, but it is **not currently usable**: it is absent from the list of keywords the `SCF` section accepts, so supplying it aborts the job with *"Keywords in section SCF are not recognized."* before it takes effect. The same applies to `NEOSTATEAVERAGESTATES` and `NEOFINITET`.
 
 
 ### Extrapolation Keywords

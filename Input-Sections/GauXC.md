@@ -21,7 +21,7 @@ GauXC is a external, open-source DFT-engine that supports RKS, UKS, X2C, and NEO
 | `GPUMEMFRAC`    | double  |  Float between 0 and 1 | $0.95$   
 | `BATCHSIZE`     | size_t  |  Size of each batch    | $4096$
 | `BASISTOL`      | double  |  Basis screening threshold | $1e^{10}$
-| `PBASISTOL`     | double  |  Protonic Basis screening threshold when doing NEO | $1e^{10}$
+| `OTHERBASISTOL` | double  |  Basis screening threshold applied to every non-electronic subsystem when doing NEO (legacy alias `PBASISTOL`) | $1e^{10}$
 | `GRID`          | string  |  fine, ultrafine, superfine, GM3, GM5  | ULTRAFINE
 | `PRUNINGSCHEME` | string  |  unpruned, robust, treutler | UNPRUNED
 | `XCWEIGHTALG`   | string  |  Becke, SSF, LKO  | BECKE
@@ -75,14 +75,14 @@ charge = +1
 mult = 2
 geom: 
  O               0.  -0.07579184359              0.
- H     0.866811829    0.6014357793               0. Q
- H    -0.866811829    0.6014357793               0. Q
+ H     0.866811829    0.6014357793               0. QP
+ H    -0.866811829    0.6014357793               0. QP
 
 [QM]
 reference = Real UB3LYP
 job = SCF
 
-[PROTQM]
+[QPQM]
 reference = REAL UEPC17
 
 [DFTINT]
@@ -102,7 +102,7 @@ accuracy = 1e-10
 [BASIS]
 basis = sto-3g
 
-[PBASIS]
+[QPBASIS]
 basis = prot-sp
 
 [MISC]

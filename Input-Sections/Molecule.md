@@ -5,6 +5,7 @@
   - [The `GEOM` Keyword](#the-geom-keyword)
   - [The `READGEOM` Keyword](#the-readgeom-keyword)
   - [User-Specified Nuclear Charge](#user-specified-nuclear-charge)
+  - [Quantum Particle Labels](#quantum-particle-labels)
 - [Example](#example)
 
 
@@ -38,6 +39,35 @@ geom:
   H   -0.31160   -0.38951   -0.89427
 ```
 **Note that the geometry must be indented relative to the `GEOM` keyword.**
+
+An optional fifth column may be added to declare a nucleus as a quantum particle for
+multicomponent (NEO) calculations. See [Quantum Particle Labels](#quantum-particle-labels).
+
+### Quantum Particle Labels
+
+An optional **fifth column** on a `GEOM` line declares that nucleus to be treated quantum
+mechanically, as part of a nuclear-electronic orbital (NEO) calculation:
+
+```
+  ATOMIC_SYMBOL  POSITION_X  POSITION_Y  POSITION_Z  LABEL
+```
+
+The label names the quantum subsystem that the particle belongs to. All atoms sharing a label form
+one subsystem of indistinguishable particles; different labels create separate subsystems. Labels
+must begin with a letter and may contain only letters, digits and underscores, and are case
+insensitive. The label `E` is reserved for the electrons.
+
+```
+geom:
+ O     0.0     -0.076    0.0
+ H     0.867    0.601    0.0  QP
+ H    -0.867    0.601    0.0  QP
+```
+
+Each label used here requires a matching set of input sections, such as `[QPQM]` and `[QPBASIS]`,
+and requires `SCF.NEO = TRUE`. Using a fifth column without enabling NEO is an error. Ghost centers
+(symbol `GH`) must also carry a label saying which subsystem's basis they belong to. See the
+[NEO](neo) input section page for the full description.
 
 ### The `READGEOM` Keyword
 

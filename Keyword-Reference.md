@@ -38,6 +38,20 @@ This is a quick list of keywords and defaults across all sections of ChronusQ. T
 | `SCF` | `DAMPPARAM` | Double precision float | Damping parameter | $`0.7`$ | No |
 | `SCF` | `DAMPERROR` | Double precision float | Energy difference after which to turn off Fock damping | $`10^{-3}`$ | No |
 | `SCF` | `PRINTMOS` | Boolean | Whether or not to print MO coefficients after SCF procedure | `FALSE` | No |
+| `SCF` | `NEO` | Boolean | Enable the multicomponent (NEO) framework | `FALSE` | Yes, for NEO jobs |
+| `SCF` | `<LABEL>_GUESS` | String | Initial guess for the quantum subsystem `<LABEL>` | `TIGHT` for particle subsystems | No |
+| `SCF` | `NEOSTEPWISEOPTIMIZE` | Boolean | Optimize subsystems alternately instead of simultaneously | `FALSE` | No |
+| `SCF` | `NEOOPTIMIZEFIRST` | String | Subsystem that stepwise optimization starts from (`ELECTRONIC`, `PROTONIC`, `QP`) | `QP` | No |
+| `SCF` | `NEOOPTIMIZEONLY` | String | Optimize only this subsystem (`ELECTRONIC`, `PROTONIC`, `QP`) | None | No |
+| `<LABEL>QM` | `REFERENCE` | String | Reference wavefunction for quantum subsystem `<LABEL>` | N/A | Yes |
+| `<LABEL>QM` | `DISTINGUISHABLE` | Boolean | Expand each particle of this label into its own subsystem | `FALSE` | No |
+| `<LABEL>QM` | `PARTICLECHARGE` | Double precision float | Override particle charge (a.u.) | Inferred from geometry | No |
+| `<LABEL>QM` | `PARTICLEMASS` | Double precision float | Override particle mass (electron masses) | Inferred from geometry | No |
+| `<LABEL>QM` | `ONECENTERK` | Boolean | Use the one-center approximation for exchange | `FALSE` | No |
+| `<A><B>INTS` | `RI` | String | Auxiliary basis scheme for a pair interaction (`AUTO`, `INT1_AUX`, `INT2_AUX`, `CONNECTOR`, `COMBINEAUXBASIS`, `COMBINEMATRIX`) | `AUTO` | No |
+| `<LABEL>MCSCF` | `NACTP` | Integer | Number of active particles for a non-electronic subsystem | N/A | Yes, for NEO CI |
+| `RT` | `<LABEL>_INTALG` | String | Propagation algorithm for quantum subsystem `<LABEL>` | `RT.INTALG` | No |
+| `DYNAMICS` | `TPB` | Boolean | Traveling proton basis during Ehrenfest/BOMD | `FALSE` | No |
 | `RT` | `TMAX` | Double precision float | Maximum time to which to propagate in A.U. | N/A | Yes |
 | `RT` | `DELTAT` | Double precision float | Time between each propagation step in A.U. | N/A | Yes |
 | `RT` | `INTALG` | String | Propagation algorithm | `MMUT` | No |
