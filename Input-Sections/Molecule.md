@@ -41,7 +41,7 @@ geom:
 **Note that the geometry must be indented relative to the `GEOM` keyword.**
 
 An optional fifth column may be added to declare a nucleus as a quantum particle for
-multicomponent (NEO) calculations. See [Quantum Particle Labels](#quantum-particle-labels).
+multiparticle (NEO) calculations. See [Quantum Particle Labels](#quantum-particle-labels).
 
 ### Quantum Particle Labels
 

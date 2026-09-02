@@ -5,8 +5,8 @@
   - [The `ALG` Keyword](#the-alg-keyword)
   - [The `TPITRANSALG` Keyword](#the-tpitransalg-keyword)
   - [The `SCHWARTZ` Keyword](#the-schwartz-keyword)
-  - [The `RI` Keyword for `INTS` or `PINTS` Section](#the-ri-keyword-for-ints-or-pints-section)
-  - [The `RI` Keyword for `EPINTS` Section](#the-ri-keyword-for-epints-section)
+  - [The `RI` Keyword for a Subsystem Section](#the-ri-keyword-for-a-subsystem-section)
+  - [The `RI` Keyword for a Pair Interaction Section](#the-ri-keyword-for-a-pair-interaction-section)
   - [The `FINITENUCLEI` Keyword](#the-finitenuclei-keyword)
   - [The `LIBCINT` Keyword](#the-libcint-keyword)
   - [Four-component integral keywords](#four-component-integral-keywords)
@@ -22,11 +22,18 @@
 
 The `INTS` section handles the specification of parameters relevant to the evaluation / contraction of the operator integrals. The `INTS` section is optional, and the default parameters are often sufficient. The defaults are often overly conservative for some applications, and the performance of e.g. the direct electron repulsion integral (ERI) contraction can be drastically altered by a proper toggling of these parameters.
 
-If the calculation is NEO, then the user will have the option to specify a `PINTS` section and a `EPINTS` section:
- 
-- For `PINTS` section, all the keywords from `INTS` sections still apply. 
+If the calculation is NEO, each quantum subsystem has its own integral section named after its
+label, and each *pair* of subsystems has an interaction section named by concatenating the two
+labels. For a proton subsystem labelled `QP` these are `[QPINTS]` and `[EQPINTS]`. See the
+[NEO](neo) section page for how labels and sections are resolved.
 
-- For `EPINTS` section, the `RI` keyword has different values due to the asymmetric nature of (ee|pp) coulomb integrals. Details descriptions can be found below.
+- For a subsystem section such as `[QPINTS]`, all the keywords from the `INTS` section still apply.
+
+- For a pair section such as `[EQPINTS]`, the `RI` keyword takes different values due to the
+  asymmetric nature of the (ee|pp) Coulomb integrals. Detailed descriptions can be found below.
+
+Note that only the `[INTS]` section has its keywords validated. A misspelled keyword inside a
+subsystem or pair section is silently ignored.
 
 ## Keywords
 
@@ -36,8 +43,8 @@ If the calculation is NEO, then the user will have the option to specify a `PINT
 | `GRADALG` | String | ERI contraction algorithm for gradient integrals| `DIRECT` |
 | `TPITRANSALG` | String | TPI AO to MO transformation algorithm | `N6` |
 | `SCHWARZ` | Double precision float | Criterion for ERI schwartz screening | $`10^{-12}`$ |
-| `RI` (For INTS/PINTS Section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
-| `RI` (For EPINTS Section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
+| `RI` (For a subsystem section) | String | Method for the resolution of identity approximation (RI) | `FALSE` |
+| `RI` (For a pair interaction section) | String | Method for the resolution of identity approximation (RI) | `AUTO` |
 | `RITHRESHOLD` | Double precision float | Criterion for inclusion in the Cholesky decomposition of ERI | $`10^{-4}`$ |
 | `RISIGMA` | Double precision float | Cholesky RI sigma for span factor algorithm | $`10^{-2}`$ |
 | `RIMINSHRINK` | size_t | Cholesky RI min # of iterations between shrinks for dynamic-all algorithm | $`10`$ |
@@ -78,7 +85,7 @@ An upper bound to the magnitude of elements within the ERI tensor is given by:[^
 ```
 This can be used to prescreen the evaluation of $`(\mu\nu|\kappa\lambda)`$ if the left hand side of the equation is below a certain value. The `SCHWARTZ` keyword gives the user control over this cutoff value.
 
-### The `RI` Keyword for `INTS` or `PINTS` Section
+### The `RI` Keyword for a Subsystem Section
 
 Because the ERI tensor is rank 4, adding more basis functions will cause the number of significant ERIs to scale as $`\mathcal{O}(n^4)`$ where $`n`$ is the number of basis functions. For large systems or large basis sets, this may be computationally intractable. In these cases, one may use an auxiliary basis fit to reproduce the four index ERIs from three and two index integrals, reducing the scaling to $`\mathcal{O}(n^3)`$:[^2]<sup>,</sup>[^3]
 ```math
@@ -102,7 +109,7 @@ Where $`t`$ and $`u`$ are auxiliary basis functions. There are two main ways to 
   - The traditional one-step algorithm
 
 
-### The `RI` Keyword for `EPINTS` Section
+### The `RI` Keyword for a Pair Interaction Section
 
 For NEO calculations, electron-quantum proton Coulomb attraction integrals (ee|pp) can be Cholesky decomposed, using either electronic or protonic auxiliary basis, or both at the same time.  
 
@@ -221,12 +228,12 @@ ri = dynamiceri
 alg = incore
 ri  = false
  
-[PINTS]
+[QPINTS]
 alg = incore
 ri  = dynamiceri
 rithreshold = 1e-4
  
-[EPINTS]
+[EQPINTS]
 alg = incore
 #ri=auto can automatically detect what aux basis is available
 ri = auto
@@ -234,10 +241,10 @@ ri = auto
 
 ### NEO Cholesky decomposition using aux for (ee|ee) and (pp|pp), and print out integral error
 ```
-[EPINTS]
+[EQPINTS]
 alg = incore
-ri = elec_and_prot_aux
-riprinterror = true
+ri = combineauxbasis
+rireporterror = true
 ```
 
 ## References

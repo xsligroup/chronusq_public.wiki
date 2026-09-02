@@ -88,11 +88,11 @@ Run it as usual:
 ./chronusq water_neo.inp
 ```
 
-Before any real work happens, ChronusQ echoes the multicomponent setup it derived from your input.
+Before any real work happens, ChronusQ echoes the multiparticle setup it derived from your input.
 This block is the single most useful debugging tool in NEO, so it is worth learning to read:
 
 ```
-  Multicomponent quantum setup:
+  multiparticle quantum setup:
 
   Quantum subsystems:
     E  inputLabel=E, particleIndex=-, charge=-1.0000e+00, mass=1.0000e+00 me
@@ -116,7 +116,7 @@ Since we asked for the classical guess, a complete conventional SCF runs first:
 SCF Completed: E(R-RHF) = -74.9420603846 Eh after 8 SCF Iterations
 ```
 
-and then the NEO SCF proper, with the `+ NEO` tag marking it as multicomponent:
+and then the NEO SCF proper, with the `+ NEO` tag marking it as multiparticle:
 
 ```
 SCF Completed: E(R-RHF + NEO) = -74.7371260764 Eh after 11 SCF Iterations
@@ -437,6 +437,6 @@ writes these cubes periodically along the trajectory, named like `NEOCUBE_RT_0_Q
 ## Where to go next
 
 The [NEO input section page](neo) documents every keyword used above, along with ghost basis
-centers, multicomponent CI active spaces, the RI options available for pair integrals, and the
+centers, multiparticle CI active spaces, the RI options available for pair integrals, and the
 current list of unsupported job types. Note in particular that `MP2`, `CC` and response calculations
-are not available for multicomponent wavefunctions.
+are not available for multiparticlewavefunctions.

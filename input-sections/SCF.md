@@ -28,7 +28,7 @@ optimization.
 | Keyword | Type | Description | Default |
 | ------- | ---- | ----------- | ------- |
 | `GUESS` | String | Initial guess for reference wave function | `SAD` |
-|`NEO` | Boolean | Whether quantum particles are included, enabling the multicomponent framework. See the [NEO](neo) section | `False` |
+|`NEO` | Boolean | Whether quantum particles are included, enabling the multiparticle framework. See the [NEO](neo) section | `False` |
 | `<LABEL>_GUESS` | String | Initial guess for the quantum subsystem `<LABEL>`, e.g. `QP_GUESS` | `TIGHT` for particle subsystems |
 | `NEOSTEPWISEOPTIMIZE` | Boolean | Optimize subsystems alternately rather than simultaneously (requires exactly two subsystems) | `FALSE` |
 | `NEOOPTIMIZEFIRST` | String | Subsystem stepwise optimization starts from (`ELECTRONIC`, `PROTONIC`, `QP`) | `QP` |

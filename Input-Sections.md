@@ -2,6 +2,7 @@
 
 - [Overview](overview): Provides an overview of the input file structure and sections
 - [QM](qm): Specification of the Hamiltonian, wavefunction, and type of calculation
+- [NEO](neo): Specification of quantum particle subsystems for multiparticle (NEO) calculations
 - [Molecule](molecule): Specification of molecular information such as atoms, charge, and multiplicity
 - [Basis](basis): Specification of the basis used for the calculation
 - [Ints](ints): Options to control integral computation

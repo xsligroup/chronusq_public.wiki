@@ -9,7 +9,7 @@
 
 A simple MP2 implementation is available in CQ. RHF references are currently supported.
 
-**NEO-MP2 is not currently available.** Requesting an `MP2` job on a multicomponent (NEO) wavefunction stops with *"NEO/multicomponent post-Hartree-Fock (MP2) is not yet implemented."* See the [NEO](neo) section for the job types that do support multicomponent wavefunctions.
+**NEO-MP2 is not currently available.** Requesting an `MP2` job on a multiparticle (NEO) wavefunction stops with *"NEO/multiparticle post-Hartree-Fock (MP2) is not yet implemented."* See the [NEO](neo) section for the job types that do support multiparticle wavefunctions.
 
 ### Integral Handling
 For RHF references, both `INCORE` and `DIRECT` options for integrals are supported. If Natural Orbitals are requested, integrals must all be `INCORE`.

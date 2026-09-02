@@ -38,7 +38,7 @@ This is a quick list of keywords and defaults across all sections of ChronusQ. T
 | `SCF` | `DAMPPARAM` | Double precision float | Damping parameter | $`0.7`$ | No |
 | `SCF` | `DAMPERROR` | Double precision float | Energy difference after which to turn off Fock damping | $`10^{-3}`$ | No |
 | `SCF` | `PRINTMOS` | Boolean | Whether or not to print MO coefficients after SCF procedure | `FALSE` | No |
-| `SCF` | `NEO` | Boolean | Enable the multicomponent (NEO) framework | `FALSE` | Yes, for NEO jobs |
+| `SCF` | `NEO` | Boolean | Enable the multiparticle (NEO) framework | `FALSE` | Yes, for NEO jobs |
 | `SCF` | `<LABEL>_GUESS` | String | Initial guess for the quantum subsystem `<LABEL>` | `TIGHT` for particle subsystems | No |
 | `SCF` | `NEOSTEPWISEOPTIMIZE` | Boolean | Optimize subsystems alternately instead of simultaneously | `FALSE` | No |
 | `SCF` | `NEOOPTIMIZEFIRST` | String | Subsystem that stepwise optimization starts from (`ELECTRONIC`, `PROTONIC`, `QP`) | `QP` | No |
