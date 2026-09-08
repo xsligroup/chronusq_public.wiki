@@ -35,12 +35,12 @@ The `QM` section handles the reference and ChronusQ job type specification. **Th
 The `QM.REFERENCE` keyword allows for specification of the reference wave function for SCF and post-SCF ChronusQ calculations. ChronusQ currently supports Hartree-Fock and Kohn-Sham reference choices. The `REFERENCE` keyword may be constructed systematically as
 
 ```
-REFERENCE = [ REAL/COMPLEX ] <R/RO/U/G/2C/4C><HF/FUNCTIONAL>
+REFERENCE = [ REAL/COMPLEX ] <R/RO/U/G/X2C/4C><HF/FUNCTIONAL>
 ```
 
 The `REAL/COMPLEX` specification is optional, and a canonical choice will be chosen for the user should it not be specified (`COMPLEX` for 2-Component / GIAO references, `REAL` otherwise). The second two keyword fields in the above template are required, and may be combined freely.
 
-`R/RO/U/G/X2C/4C` specifies the desired spin symmetry of the reference wave function: Restricted (S<sup>2</sup> eigenfunction, even number of particles), Restricted Open (S<sup>2</sup> eigenfunction, any number of particles), Unrestricted (S<sub>z</sub> eigenfunction), Generalized (2-Component, no spin symmetry), X2C (deprecated, "Exact" 2-Component Relativistic, with one-body spin-orbit coupling, no spin symmetry), 4C (4-component fully relativistic) respectively.
+`R/RO/U/G/X2C/4C` specifies the desired spin symmetry of the reference wave function: Restricted (S<sup>2</sup> eigenfunction, even number of particles), Restricted Open (S<sup>2</sup> eigenfunction, any number of particles), Unrestricted (S<sub>z</sub> eigenfunction), Generalized (2-Component, no spin symmetry), X2C ("Exact" 2-Component Relativistic, with one-body spin-orbit coupling, no spin symmetry), 4C (4-Component, fully relativistic) respectively.
 
 `HF` will generate a Hartree-Fock wave function, and `FUNCTIONAL` is a place holder to specify a Kohn-Sham wave function with the `FUNCTIONAL` DFT functional. (See below) **`RO` is currently only compatible with `HF`, not Kohn-Sham.**
 
