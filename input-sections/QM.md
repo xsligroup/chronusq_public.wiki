@@ -4,6 +4,7 @@
 - [Keywords](#keywords)
   - [The `REFERENCE` Keyword](#the-reference-keyword)
     - [DFT Functionals](#dft-functionals)
+    - [DFT Kernels](#dft-kernels)
   - [The `JOB` Keyword](#the-job-keyword)
   - [The `X2CTYPE` Keyword](#the-x2ctype-keyword)
   - [The `ATOMICX2C` Keyword](#the-atomicx2c-keyword)
@@ -34,34 +35,62 @@ The `QM` section handles the reference and ChronusQ job type specification. **Th
 The `QM.REFERENCE` keyword allows for specification of the reference wave function for SCF and post-SCF ChronusQ calculations. ChronusQ currently supports Hartree-Fock and Kohn-Sham reference choices. The `REFERENCE` keyword may be constructed systematically as
 
 ```
-REFERENCE = [ REAL/COMPLEX ] <R/RO/U/G/2C><HF/FUNCTIONAL>
+REFERENCE = [ REAL/COMPLEX ] <R/RO/U/G/2C/4C><HF/FUNCTIONAL>
 ```
 
 The `REAL/COMPLEX` specification is optional, and a canonical choice will be chosen for the user should it not be specified (`COMPLEX` for 2-Component / GIAO references, `REAL` otherwise). The second two keyword fields in the above template are required, and may be combined freely.
 
-`R/RO/U/G/X2C` specifies the desired spin symmetry of the reference wave function: Restricted (S<sup>2</sup> eigenfunction, even number of particles), Restricted Open (S<sup>2</sup> eigenfunction, any number of particles), Unrestricted (S<sub>z</sub> eigenfunction), Generalized (2-Component, no spin symmetry), X2C (deprecated, "Exact" 2-Component Relativistic, with one-body spin-orbit coupling, no spin symmetry), respectively.
+`R/RO/U/G/X2C/4C` specifies the desired spin symmetry of the reference wave function: Restricted (S<sup>2</sup> eigenfunction, even number of particles), Restricted Open (S<sup>2</sup> eigenfunction, any number of particles), Unrestricted (S<sub>z</sub> eigenfunction), Generalized (2-Component, no spin symmetry), X2C (deprecated, "Exact" 2-Component Relativistic, with one-body spin-orbit coupling, no spin symmetry), 4C (4-component fully relativistic) respectively.
 
 `HF` will generate a Hartree-Fock wave function, and `FUNCTIONAL` is a place holder to specify a Kohn-Sham wave function with the `FUNCTIONAL` DFT functional. (See below) **`RO` is currently only compatible with `HF`, not Kohn-Sham.**
 
 #### DFT Functionals
 
-ChronusQ supports the following DFT functionals (10/9/2020):
+ChronusQ supports the following DFT functionals (9/8/2026):
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| `SLATER` | Pure LDA Exchange | Slater exchange |
-| `LSDA`/`LDA` | Pure LDA Exchange/Correlation | Slater exchange + VWN3 correlation |
-| `SVWN5` | Pure LDA Exchange/Correlation | Slater exchange + VWN5 correlation |
-| `B88` | Pure GGA Exchange | B88 exchange |
-| `BLYP` | Pure GGA Exchange/Correlation | B88 exchange + LYP correlation |
-| `PBEXPBEC` | Pure GGA Exchange/Correlation | PBE exchange + PBE correlation |
-| `B3LYP` | Hybrid GGA Exchange/Correlation | B3LYP functional |
-| `B3PW91` | Hybrid GGA Exchange/Correlation | B3PW91 functional |
-| `PBE0` | Hybrid GGA Exchange/Correlation | PBE0 functional |
-| `BHANDHLYP` | Hybrid GGA Exchange/Correlation | BHandHLYP functional |
-| `BHANDH` | Hybrid GGA Exchange/Correlation | BHandH functional |
+| Name | Type | Description | $$\Large *$$ GauXC Only |
+| ---- | ---- | ----------- | ---------- |
+| `SLATER` | Pure LDA Exchange | Slater exchange |  |
+| `LSDA`/`LDA` | Pure LDA Exchange/Correlation | Slater exchange + VWN3 correlation | |
+| `SVWN5` | Pure LDA Exchange/Correlation | Slater exchange + VWN5 correlation | |
+| `B88` | Pure GGA Exchange | B88 exchange | |
+| `BLYP` | Pure GGA Exchange/Correlation | B88 exchange + LYP correlation | |
+| `PBEXPBEC` | Pure GGA Exchange/Correlation | PBE exchange + PBE correlation | |
+| `B3LYP` | Hybrid GGA Exchange/Correlation | B3LYP functional | |
+| `B3PW91` | Hybrid GGA Exchange/Correlation | B3PW91 functional | |
+| `PBE0` | Hybrid GGA Exchange/Correlation | PBE0 functional | |
+| `BHANDHLYP` | Hybrid GGA Exchange/Correlation | BHandHLYP functional | |
+| `BHANDH` | Hybrid GGA Exchange/Correlation | BHandH functional | |
+| `CAMB3LYP` | RSH GGA Exchange/Correlation | Coulomb-Attenuating Method B3LYP functional | $$\Large *$$ |
+| `HSE06` | RSH GGA Exchange/Correlation | SR PBE0; LR PBE functional | $$\Large *$$ |
+| `LRCWPBE` | RSH GGA Exchange/Correlation | SR PBE; LR 100% HFX + PBE correlation ; $\omega$ = .3| $$\Large *$$ |
+| `LCWPBE` | RSH GGA Exchange/Correlation | SR PBE; LR 100% HFX + PBE correlation ; $\omega$ = .4 | $$\Large *$$ |
+| `WB97` | RSH GGA Exchange/Correlation | SR 0% HFX; LR 100% HFX $\omega$B97 functional | $$\Large *$$ |
+| `WB97X` | RSH GGA Exchange/Correlation | SR 15.77% HFX; LR 100% HFX $\omega$B97 functional | $$\Large *$$ |
+| `CUSTOM` | Custom Exchange/Correlation | See Kernels section | $$\Large *$$ |
 
 Addition of more functionals is possible - if a specific functional is required for your research, please [open an issue!](https://github.com/xsligroup/chronusq_public/issues)
+
+#### DFT Kernels
+
+With CUSTOM selected as the reference a DFT functional may be constructed out of the following kernels.
+The construction of the custom functional is described in [GauXC](https://github.com/xsligroup/chronusq_public/wiki/gauxc).
+
+| Name | Type |
+| ---- | ---- |
+| PBE_X | Exchange Kernel |
+| PBE_C | Correlation Kernel |
+| B88 | Exchange Kernel |
+| LYP | Correlation Kernel |
+| SLATEREXCHANGE | Exchange Kernel |
+| VWN3 | Correlation Kernel |
+| VWN5 | Correlation Kernel |
+| VWN | Correlation Kernel |
+| REVPBE_X | Exchange Kernel |
+| OPT_X | Exchange Kernel |
+| PW91_X | Exchange Kernel |
+
+Addition of more kernels is possible - if a specific kernel is required for your research, please [open an issue!](https://github.com/xsligroup/chronusq_public/issues)
 
 ### The `JOB` Keyword
 
