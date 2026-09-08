@@ -5,6 +5,7 @@
 - [Example](#example)
   - [X2CB3LYP](#X2CB3LYP)
   - [NEOUKS](#NEOUKS)
+  - [Custom Functional](#CUSTOMFUNCTIONAL)
 - [References](#references)
 
 
@@ -28,7 +29,6 @@ GauXC is a external, open-source DFT-engine that supports RKS, UKS, X2C, and NEO
 | `RADIALQUAD`    | string  |  MuraKnowles,MurrayHandyLaming,TreutlerAldrichs | MURRAYHANDYLAMING
 | `XCBACKEND`     | string  |  libxc, builtin  | LIBXC
 | `INTKERNEL`     | string  |  default, shellbatched (gpu only), incore (gpu only), reference (cpu only) | DEFAULT
-
 
 ## Example
 
@@ -108,6 +108,24 @@ basis = prot-sp
 [MISC]
 nsmp = 1
 mem = 100 MB
+```
+
+### Custom Functional (B3LYP)
+```python
+[QM]
+reference = Real UCUSTOM
+job = SCF
+
+[DFTINT]
+GAUXC = true
+
+[GAUXC]
+XHFX=0.2
+FUNCTIONAL:
+SLATEREXCHANGE 0.08
+B88 0.72
+VWN5 0.19
+LYP 0.81
 ```
 
 
