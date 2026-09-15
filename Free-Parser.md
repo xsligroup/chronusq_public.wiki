@@ -59,7 +59,7 @@ QM:
 
 ### 2.2 Specify DFT Functionals and Basis Sets
 
-You can also specify other DFT functionals basis sets. Chronus Quantum supported functionals can be found in CQ wiki at [DFT-Functionals](https://github.com/xsligroup/chronusq_public/wiki/qm#dft-functionals). The built-in basis sets are listed in [List of Built-in Basis Sets](https://github.com/xsligroup/chronusq_public/wiki/basis-and-dfbasis#list-of-built-in-basis-sets). Here is an example:
+You can also specify other DFT functionals basis sets. Chronus Quantum supported functionals can be found in CQ wiki at [DFT-Functionals](qm#dft-functionals). The built-in basis sets are listed in [List of Built-in Basis Sets](basis-and-dfbasis#list-of-built-in-basis-sets). Here is an example:
 
 ```
 #Example input RB3LYP SCF job

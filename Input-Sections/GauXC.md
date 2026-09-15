@@ -5,6 +5,7 @@
 - [Example](#example)
   - [X2CB3LYP](#X2CB3LYP)
   - [NEOUKS](#NEOUKS)
+  - [Custom Functional](#CUSTOMFUNCTIONAL)
 - [References](#references)
 
 
@@ -109,6 +110,25 @@ basis = prot-sp
 nsmp = 1
 mem = 100 MB
 ```
+
+### Custom Functional (B3LYP)
+```python
+[QM]
+reference = Real UCUSTOM
+job = SCF
+
+[DFTINT]
+GAUXC = true
+
+[GAUXC]
+XHFX=0.2
+FUNCTIONAL:
+SLATEREXCHANGE 0.08
+B88 0.72
+VWN5 0.19
+LYP 0.81
+```
+
 
 
 ## References

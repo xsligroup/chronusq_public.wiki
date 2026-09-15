@@ -123,7 +123,7 @@ The total number of electrons and orbitals specified in the DAS spaces must matc
 The `MaxInterSpaceEx` keyword is used to set a maximum excitation level between DAS groups (`{}`). This can be used to disallow all excitations between DAS groups (CAS spaces) when set to 0.
 
 ### The `SwapMO` Keyword
-The `SwapMO` keyword is the same as [SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword) in the SCF section. The MOs are swapped before the DAS calculation but after the SCF calculation. If MOs are swapped, it is advised to read in the MO coefficients from a previous SCF calculation and to set `SCF/Guess=ReadMO` and `SCF/ALG=Skip` to prevent orbital rotations before the MOs are swapped.
+The `SwapMO` keyword is the same as [SwapMO](SCF#the-swapmo-keyword) in the SCF section. The MOs are swapped before the DAS calculation but after the SCF calculation. If MOs are swapped, it is advised to read in the MO coefficients from a previous SCF calculation and to set `SCF/Guess=ReadMO` and `SCF/ALG=Skip` to prevent orbital rotations before the MOs are swapped.
 
 ## Keywords to control CI diagonalization
 ### The `SparseDavidson` Keyword
@@ -216,7 +216,7 @@ The `Population` keyword is used to compute and print a population analysis for 
 The `GenIVO` keyword controls whether to generate improved virtual orbitals after the DAS calculation. Virtual block Fock matrix, with contribution coming from a 'cationic' active space (electron density scaled by $`\frac{n_{e} - 1}{n_{e}}`$), is diagonalized to form less diffusive virtual orbitals. This is useful and recommended for truncating virtual orbitals in later MRCI or RASCI calculations. 
 
 ### The `PrintMOs` Keyword
-The `PrintMOs` keyword controls printing of MO information after the DAS calculation. This keyword is the same as the [PrintMOs](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/SCF#the-PrintMOs-keyword) in the `SCF` section. 
+The `PrintMOs` keyword controls printing of MO information after the DAS calculation. This keyword is the same as the [PrintMOs](SCF#the-printmos-keyword) in the `SCF` section. 
 
 ### The `PrintRDMs` Keyword
 The `PrintRDMs` keyword controls printing of the 1-electron reduced density matrix (RDM) after an DAS calculation. The first integer controls the print level, with valid options being:

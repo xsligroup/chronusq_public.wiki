@@ -39,7 +39,7 @@ section is a required section for all ChronusQ jobs** and must include either th
 ### The `BASIS` Keyword
 
 The `BASIS` keyword may specify a supported basis set (see below) or a path to a file containing a Gaussian94 formatted basis set definition. **Note that when specifying a path rather than a keyword, the path is case sensitive.**
-Currently, multiple basis sets cannot be used for the same atom type. If this feature is important for your usage of ChronusQ, please [open an issue](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues).
+Currently, multiple basis sets cannot be used for the same atom type. If this feature is important for your usage of ChronusQ, please [open an issue](https://github.com/xsligroup/chronusq_public/issues).
 
 ### The `BASISTYPE` Keyword
 
@@ -50,7 +50,7 @@ One may set the magnetic field using the `SCF.FIELD` or `RT.FIELD` keywords. (Se
 
 ## List of Built-in Basis Sets
 
-Below is the list of bases that ChronusQ currently provides. If there is a basis that you would like added to the collection, please [open an issue](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues)!
+Below is the list of bases that ChronusQ currently provides. If there is a basis that you would like added to the collection, please [open an issue](https://github.com/xsligroup/chronusq_public/issues)!
 
 ### Non-relativistic Bases
 

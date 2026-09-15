@@ -144,11 +144,10 @@ In most cases, the defaults set by ChronusQ are sufficient. For those that wish 
 The following toolchains are regularly tested in the compilation of ChronusQ.
 
 **SMP only toolchains**
-- GCC 8.2.0, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2
-- Intel 19.1, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2
+- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9
 
 **SMP + MPI toolchain**
-- GCC 8.2.0, Eigen 3.3.7, HDF5 1.10.5, CMake 3.14.2, MPICH 3.2.1, SCALAPACK 2.0.2
+- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9, SCALAPACK 2.0.2, MPICH 3.2.1
 
 *Note:* For best performance on Intel CPUs, we highly recommend compiling ChronusQ with the 
 [Intel](https://software.intel.com/en-us/intel-compilers) compilers and linking to

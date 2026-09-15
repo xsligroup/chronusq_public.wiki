@@ -115,7 +115,7 @@ will results as:
 
 ### The `SwapMO` Keyword
 
-Same as [SCF.SwapMO](https://urania.chem.washington.edu/chronusq/chronusq_dev/-/wikis/input-sections/scf#the-swapmo-keyword). Unlike SCF.SwapMO, MCSCF.SwapMO does swapping after SCF procedure but before MCSCF computations. 
+Same as [SCF.SwapMO](SCF#the-swapmo-keyword). Unlike SCF.SwapMO, MCSCF.SwapMO does swapping after SCF procedure but before MCSCF computations. 
 
 
 ## Keywords to control CI diagonalization
@@ -205,7 +205,7 @@ Whether to generate improved virtual orbitals after MCSCF completes. Virtual blo
 
 ### The `PRINTMOS` Keyword
 
-The `PRINTMOS` keyword controls printing of MO information after an MCSCF calculation. This keyword functions identically to [SCF.PRINTMOS](https://github.com/xsligroup/chronusq_dev/wiki/scf#the-printmos-keyword). 
+The `PRINTMOS` keyword controls printing of MO information after an MCSCF calculation. This keyword functions identically to [SCF.PRINTMOS](SCF#the-printmos-keyword). 
 
 ### The `PRINTRDMS` Keyword
 

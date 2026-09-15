@@ -104,7 +104,7 @@ For `RESTARTSTEP`, both `MAGNUS2` and `FORWARDEULER` are accepted, but the `FORW
 
 ### The `RESTART` Keyword
 
-`RESTART` will trigger an attempt to restart from the last recorded checkpoint on the binary ChronusQ file. It will load the last time dependent density saved and propagate to the final time. **`RESTART` cannot currently be used to extend the simulation time specified in the original input file.** If this is important for your work, please [open an issue!](https://urania.chem.washington.edu/chronusq/chronusq_public/-/issues)
+`RESTART` will trigger an attempt to restart from the last recorded checkpoint on the binary ChronusQ file. It will load the last time dependent density saved and propagate to the final time. **`RESTART` cannot currently be used to extend the simulation time specified in the original input file.** If this is important for your work, please [open an issue!](https://github.com/xsligroup/chronusq_public/issues)
 
 ## Examples
 
