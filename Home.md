@@ -20,12 +20,14 @@ More detailed information on building Chronus Quantum can be found in the [**Get
 
 Highlighted features include:
 
-- Restricted, Unrestricted, and Generalized Hartree-Fock (HF) and Density Functional Theory (DFT) wavefunctions
-- Relativistic calculations with the Exact Two Component (X2C) approach
-- Hamiltonians including various electric or magnetic fields using gauge-including atomic orbitals
-- Real-time electronic dynamics (RT-TDHF/TDDFT)
-- Response theory calculations (LR-TDHF/TDDFT)
-- High-performance design employing SMP and MPI parallelism
+- Molecular 4-component Dirac–Coulomb–Breit Hamiltonian
+- Exact two-component (X2C) methods
+- Small-Tensor Product Distributed Active Space (STP-DAS) multiconfigurational methods
+- Nuclear–electronic orbital (NEO) methods
+- Multi-component Cholesky-decomposed atomic-orbital integrals
+- Finite-magnetic-field calculations with gauge-including atomic orbitals (GIAO)
+- Relativistic coupled-cluster (CC) theory
+- Real-time quantum dynamics
 
 For more features, visit the "Input Sections" section of this wiki!
 
