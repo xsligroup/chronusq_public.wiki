@@ -12,6 +12,9 @@
     - [CMake invocation](#cmake-invocation)
   - [CMake options](#cmake-options)
   - [Tested Toolchains](#tested-toolchains)
+  - [Sample Scripts](#sample-scripts)
+    - [Ubuntu 26.04 / WSL: all modules](#ubuntu-2604--wsl-all-modules)
+    - [macOS with Homebrew: all modules](#macos-with-homebrew-all-modules)
   - [Citations](#citations)
 
 
@@ -133,9 +136,9 @@ In most cases, the defaults set by ChronusQ are sufficient. For those that wish 
 | Option | Type | Description |
 | ------ | ---- | ----------- |
 | `CQ_ENABLE_MPI` | Boolean | Whether to build ChronusQ with MPI |
-| `CQ_LINALG_USESYSTEM` | Boolean | Whether to use the system BLAS/LAPACK (**Note: not recommended**) |
-| `CQ_EXTERNAL_OPENMP` | Boolean | Force linking to an external OpenMP library. This may be necessary on macOS systems |
-| `ENABLE_COVERAGE` | Boolean | Enable code coverage. This gives a huge performance penalty, and is not recommended for general use |
+| `CQ_ENABLE_TA` | Boolean | Enable TA (TiledArray) based modules |
+| `CQ_ENABLE_SPARSE` | Boolean | Enable the sparse STP-DAS treatment. Requires `CQ_ENABLE_MPI=ON`; oneTBB is fetched if not found |
+| `CQ_ENABLE_D3` | Boolean | Enable Grimme D3 dispersion via simple-dftd3 |
 
 <br>
 
@@ -144,16 +147,93 @@ In most cases, the defaults set by ChronusQ are sufficient. For those that wish 
 The following toolchains are regularly tested in the compilation of ChronusQ.
 
 **SMP only toolchains**
-- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9
+- GCC 11.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9
 
 **SMP + MPI toolchain**
-- GCC 10.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9, SCALAPACK 2.0.2, MPICH 3.2.1
+- GCC 11.2.0, Eigen 3.3.7, HDF5 1.14.4, CMake 3.29.2, OpenBLAS 0.3.9, SCALAPACK 2.0.2, MPICH 3.2.1
 
-*Note:* For best performance on Intel CPUs, we highly recommend compiling ChronusQ with the 
-[Intel](https://software.intel.com/en-us/intel-compilers) compilers and linking to
+*Note:* For best performance on Intel CPUs, we highly recommend linking ChronusQ to
 [MKL](https://software.intel.com/en-us/mkl) for threaded linear algebra.
-If the Intel compilers are specified, MKL will automatically be added to the compiler
-invocation.
+
+## Sample Scripts
+
+### Ubuntu 26.04 / WSL: all modules
+
+On a fresh Ubuntu 26.04.1 LTS installation, including Ubuntu running under Windows WSL, install the build dependencies and compile ChronusQ with MPI, TA, and sparse support enabled:
+
+```bash
+sudo apt update
+sudo apt install -y build-essential cmake git gfortran pkg-config wget zlib1g-dev libeigen3-dev libboost-dev
+sudo apt install -y libhdf5-dev
+sudo apt install -y libopenblas-dev
+sudo apt install -y libopenmpi-dev libscalapack-openmpi-dev libboost-random-dev
+
+git clone https://github.com/xsligroup/chronusq_public.git
+cd chronusq_public/
+mkdir build_ubuntu_release
+cd build_ubuntu_release/
+cmake -DCMAKE_BUILD_TYPE=Release \
+      -DCQ_ENABLE_MPI=ON \
+      -DCQ_ENABLE_TA=ON \
+      -DCQ_ENABLE_SPARSE=ON \
+      -DCQ_ENABLE_D3=ON \
+      -DBUILD_TESTING=OFF \
+      -DTA_TENSOR_MEM_PROFILE=ON \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      ..
+make
+```
+
+This configuration builds a Release version with MPI, TA, and sparse modules enabled. Testing is disabled, and TA tensor memory profiling is enabled.
+
+### macOS with Homebrew: all modules
+
+On a fresh macOS installation with Homebrew, install the dependencies:
+
+```bash
+brew install scalapack libomp eigen boost hdf5 cmake
+```
+
+Homebrew installs OpenMPI and OpenBLAS as dependencies of `scalapack`.
+
+The following compatibility links make the Homebrew OpenMP headers and libraries available in the Homebrew prefix. The paths are taken from `brew --prefix`, which is `/opt/homebrew/opt` on Apple Silicon and `/usr/local/opt` on Intel Macs:
+
+```bash
+LIBOMP=$(brew --prefix libomp)
+cd /usr/local/lib
+ln -s $LIBOMP/lib/libomp.a libomp.a
+ln -s $LIBOMP/lib/libomp.dylib libomp.dylib
+cd ../include/
+ln -s $LIBOMP/include/omp.h omp.h
+ln -s $LIBOMP/include/ompt.h ompt.h
+ln -s $LIBOMP/include/omp-tools.h omp-tools.h
+```
+
+Clone ChronusQ, then configure and build from the directory containing the checkout:
+
+```bash
+git clone https://github.com/xsligroup/chronusq_public.git
+cd chronusq_public/
+mkdir build_mac_release
+cd build_mac_release/
+OPENBLAS=$(brew --prefix openblas)
+cmake -DCMAKE_BUILD_TYPE=Release \
+      -DCMAKE_C_COMPILER=mpicc \
+      -DCMAKE_CXX_COMPILER=mpic++ \
+      -DCMAKE_Fortran_COMPILER=mpifort \
+      -DCQ_ENABLE_MPI=ON \
+      -DCQ_ENABLE_TA=ON \
+      -DCQ_ENABLE_SPARSE=ON \
+      -DCQ_ENABLE_D3=ON \
+      -DBUILD_TESTING=OFF \
+      -DTA_TENSOR_MEM_PROFILE=ON \
+      -DBLAS_PREFERENCE_LIST=OpenBLAS \
+      -DOpenBLAS_INCLUDE_DIR=$OPENBLAS/include \
+      -DOpenBLAS_LIBRARIES=$OPENBLAS/lib/libopenblas.dylib \
+      -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
+      ..
+make
+```
 
 ## Citations
 
